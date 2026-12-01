@@ -1,9 +1,13 @@
-const CACHE_NAME = 'lpn-root-v2026-11-25';
+const CACHE_NAME = 'lpn-root-v2026-12-02-v01';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './111.jpg',
-  './qr.jpg',
+  './assets/css/lpn-core.min.css',
+  './assets/js/lpn-data.min.js',
+  './assets/js/lpn-app.min.js',
+  './assets/img/avatar-360.webp',
+  './assets/img/avatar-96.webp',
+  './assets/img/qr-320.webp',
   './favicon.svg',
   './icon-192.png',
   './manifest.webmanifest'
@@ -29,7 +33,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Chỉ áp dụng cho trang gốc & tài nguyên cấp 1 để không can thiệp SW riêng của các trang con
   const relPath = url.pathname.replace(/^\/+/, '');
   if (relPath.includes('/') && !relPath.startsWith('assets/')) return;
 
