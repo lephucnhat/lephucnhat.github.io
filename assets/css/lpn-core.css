@@ -824,7 +824,7 @@ main {
 }
 
 .hero-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: clamp(2rem, 3.6vw, 2.85rem);
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -882,7 +882,7 @@ main {
   position: absolute;
   left: 12px;
   top: 6px;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: 2.3rem;
   color: var(--accent-gold);
   opacity: 0.8;
@@ -1005,7 +1005,7 @@ main {
 }
 
 .section-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: clamp(1.55rem, 2.6vw, 2.15rem);
   font-weight: 800;
   color: var(--text-primary);
@@ -1041,7 +1041,7 @@ main {
 }
 
 .metric-inline-num {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: 1.85rem;
   font-weight: 800;
   color: var(--accent-gold);
@@ -1116,7 +1116,7 @@ main {
 }
 
 .compass-lane-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -1187,7 +1187,7 @@ main {
 }
 
 .journey-year {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: 1.18rem;
   font-weight: 800;
   color: var(--accent-gold);
@@ -1220,7 +1220,7 @@ main {
 }
 
 .journey-stage-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: clamp(1.25rem, 2.2vw, 1.58rem);
   font-weight: 800;
   color: var(--text-primary);
@@ -1278,7 +1278,7 @@ main {
 }
 
 .webverse-heading {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: clamp(1.38rem, 2.5vw, 1.88rem);
   font-weight: 800;
   color: #ffffff;
@@ -1455,7 +1455,7 @@ main {
 }
 
 .showcase-shelf-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: 1.3rem;
   font-weight: 800;
   color: var(--accent-gold-light);
@@ -1638,7 +1638,7 @@ main {
 }
 
 .spotlight-4d-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: clamp(1.22rem, 2.2vw, 1.5rem);
   font-weight: 800;
   color: var(--text-primary);
@@ -1948,7 +1948,7 @@ main {
 }
 
 .my-web-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: 1.16rem;
   font-weight: 700;
   line-height: 1.35;
@@ -2279,7 +2279,7 @@ main {
     padding: 28px 30px;
   }
   #wisdomGrid .wisdom-card.editorial-lead .wisdom-title {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
     font-size: 1.5rem;
     line-height: 1.32;
   }
@@ -2580,7 +2580,7 @@ main {
 }
 
 .footer-quote {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: 1.12rem;
   color: var(--accent-gold-light);
   font-weight: 700;
@@ -2592,7 +2592,7 @@ main {
 }
 
 .footer-signature {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
   font-size: 0.98rem;
   color: var(--accent-emerald);
   font-weight: 700;
@@ -3345,16 +3345,40 @@ select.form-control { background-color: var(--select-bg); color: var(--select-te
   .mobile-theme-cycle-btn {
     display: inline-flex;
   }
-  .cmd-search-trigger {
-    width: 44px;
-    min-width: 44px;
+  .header-inner {
+    padding: 6px 10px;
+    gap: 5px;
+  }
+  .brand-mini {
+    gap: 7px;
+  }
+  .brand-mini img {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-mini-name {
+    font-size: 13.5px;
+  }
+  .brand-mini-domain {
+    font-size: 12px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .cmd-search-trigger,
+  .mobile-theme-cycle-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
     padding: 0;
     justify-content: center;
   }
   .font-step-btn {
-    min-width: 40px;
-    padding: 0 7px;
-    font-size: 0.82rem;
+    min-width: 35px;
+    min-height: 40px;
+    padding: 0 5px;
+    font-size: 12.5px;
   }
   .mobile-quick-dock {
     display: flex;

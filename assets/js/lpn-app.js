@@ -154,9 +154,23 @@
     document.querySelectorAll('.js-font-scale-readout').forEach(el => {
       el.textContent = pct;
     });
+    document.querySelectorAll('[data-scale-btn]').forEach(btn => {
+      const target = parseFloat(btn.getAttribute('data-scale-btn') || '0');
+      const isAct = Math.abs(target - clamped) < 0.015;
+      btn.classList.toggle('active-scale', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
     syncComfortBannerState();
     if (announce) {
-      showToast(`🔠 Cỡ chữ hiển thị: ${pct} ${clamped > 1 ? '(Rõ nét, dễ đọc)' : ''}`);
+      showToast(`🔠 Cỡ chữ hiển thị: ${pct} ${clamped >= 1.24 ? '(A++ Cực rõ cho người lớn tuổi)' : clamped > 1 ? '(A+ Rõ nét, dễ đọc)' : ''}`);
+    }
+  }
+
+  function setExactFontScale(targetScale) {
+    if (Math.abs(currentFontScale - targetScale) < 0.015 && Math.abs(targetScale - 1.0) > 0.02) {
+      applyFontScale(1.0, true);
+    } else {
+      applyFontScale(targetScale, true);
     }
   }
 
@@ -173,11 +187,30 @@
 
   function syncComfortBannerState() {
     const curTheme = document.documentElement.getAttribute('data-theme') || 'royal-dark';
+    const isLight = (curTheme === 'warm-sepia' || curTheme === 'pearl-light');
     const isComfort = curTheme === 'warm-sepia' && currentFontScale >= 1.12;
     document.querySelectorAll('.js-eye-comfort-btn').forEach(btn => {
       btn.classList.toggle('active', isComfort);
       btn.setAttribute('aria-pressed', isComfort ? 'true' : 'false');
     });
+    document.querySelectorAll('.js-light-dark-btn').forEach(btn => {
+      btn.classList.toggle('active', isLight);
+      btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+      const lbl = btn.querySelector('.js-ld-label');
+      if (lbl) lbl.textContent = isLight ? 'Chuyển Nền Tối Dịu' : 'Chuyển Sáng Dịu Mắt';
+    });
+  }
+
+  function toggleLightDarkComfort() {
+    const curTheme = document.documentElement.getAttribute('data-theme') || 'royal-dark';
+    const isLight = (curTheme === 'warm-sepia' || curTheme === 'pearl-light');
+    if (!isLight) {
+      applyThemeEverywhere('warm-sepia', false);
+      showToast('☀️ Đã chuyển sang chế độ Sáng Giấy Dó Dịu Mắt (AAA 15.4:1)!');
+    } else {
+      applyThemeEverywhere('royal-dark', false);
+      showToast('🌙 Đã chuyển sang chế độ Tối Hoàng Gia dịu mắt ban đêm.');
+    }
   }
 
   function toggleEyeComfortMode() {
@@ -1981,9 +2014,11 @@
 
   /* --- Expose Global Handlers for HTML Inline Events --- */
   Object.assign(window, {
+    setExactFontScale,
     adjustFontScale,
     resetFontScale,
     toggleEyeComfortMode,
+    toggleLightDarkComfort,
     applyThemeEverywhere,
     cycleNextTheme,
     checkAdminPin,
