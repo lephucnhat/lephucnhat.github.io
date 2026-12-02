@@ -7,6 +7,34 @@
 (function () {
   'use strict';
 
+  function ensureLazyModalsMounted() {
+    const bc = document.getElementById('lpnBelowCss');
+    if (bc && bc.media !== 'all') bc.media = 'all';
+    const tpl = document.getElementById('lpnDeferredModals');
+    if (tpl && tpl.content) {
+      const frag = tpl.content.cloneNode(true);
+      document.body.appendChild(frag);
+      tpl.remove();
+      document.querySelectorAll('.modal-backdrop').forEach(modal => {
+        if (!modal._lpnBoundBackdrop) {
+          modal._lpnBoundBackdrop = true;
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+              if (modal.id === 'articleReaderModal') stopArticleSpeech();
+              modal.classList.remove('open');
+              syncBodyModalLock();
+            }
+          });
+        }
+      });
+    }
+  }
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evtName => {
+    document.addEventListener(evtName, ensureLazyModalsMounted, { once: true, capture: true, passive: true });
+  });
+  window.addEventListener('load', () => { setTimeout(ensureLazyModalsMounted, 3500); }, { once: true });
+
+
   const DEFAULT_LPN_AVATAR_SVG = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2296%22%20fill%3D%22%23064e3b%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%226%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fde68a%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22bold%22%20font-size%3D%2256%22%3ELPN%3C%2Ftext%3E%3C%2Fsvg%3E";
   const DEFAULT_QR_FALLBACK = "./assets/img/qr-320.webp";
   // SHA-256 digest of default owner PIN (never plaintext in DOM/source)
@@ -1214,6 +1242,7 @@
   }
 
   function openQrLightbox() {
+    ensureLazyModalsMounted();
     const qrSrc = document.querySelector('.js-qr-img')?.currentSrc || document.querySelector('.js-qr-img')?.src || DEFAULT_QR_FALLBACK;
     const lbImg = document.getElementById('lightboxImage');
     if (lbImg) lbImg.src = qrSrc;
@@ -1802,6 +1831,7 @@
   }
 
   async function openCommandPalette() {
+    ensureLazyModalsMounted();
     await Promise.all([ensureDataLoaded(), ensureAllWebCardsMounted(), ensureAllWisdomCardsMounted()]);
     buildCommandIndex();
     const bd = document.getElementById('cmdkBackdrop');
@@ -1990,6 +2020,7 @@
   }
 
   function openModal(modalId) {
+    ensureLazyModalsMounted();
     const modal = document.getElementById(modalId);
     if (modal) {
       modal.classList.add('open');
@@ -2145,8 +2176,8 @@
     updateClock();
     setInterval(updateClock, 15000);
     initVipAdminTrigger();
-    initAvatarAndQrAssets();
-    syncPhoneDisplay();
+    if (safeGetStorage('lpn_custom_avatar') || safeGetStorage('lpn_custom_qr')) initAvatarAndQrAssets();
+    if (safeGetStorage('lpn_custom_phone')) syncPhoneDisplay();
 
     const savedHearts = safeGetStorage('lpn_hearts');
     if (savedHearts) {
@@ -2154,7 +2185,7 @@
       if (counterEl) counterEl.textContent = parseInt(savedHearts, 10).toLocaleString('vi-VN');
     }
 
-    if (safeGetStorage('lpn_wishes') !== null || !document.querySelector('#wishesContainer .wish-item')) {
+    if (safeGetStorage('lpn_wishes') !== null) {
       renderAllWishes();
     }
     if (safeGetStorage('lpn_custom_posts')) {
@@ -2185,7 +2216,7 @@
         }
       });
     });
-    if ('IntersectionObserver' in window && navLinks.length > 0) {
+    if ('IntersectionObserver' in window && navLinks.length > 0) window.addEventListener('scroll', () => {
       const linkMap = new Map();
       navLinks.forEach(a => {
         const id = (a.getAttribute('href') || '').slice(1);
@@ -2204,7 +2235,7 @@
         const sec = document.getElementById(id);
         if (sec) spy.observe(sec);
       });
-    }
+    }, { once: true, passive: true });
 
     const hashMatch = (window.location.hash || '').match(/^#bai-(\d{1,2})$/i);
     if (hashMatch) {

@@ -1377,10 +1377,7 @@ main {
   margin-right: auto;
 }
 
-.webverse-subnote {
-  font-size: 0.84rem;
-  color: #cbd5e1;
-}
+
 
 .portal-play-btn {
   min-height: 50px;
@@ -1526,10 +1523,7 @@ main {
   color: var(--accent-gold);
 }
 
-.showcase-shelf-sub {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
+
 
 .showcase-grid {
   display: grid;
@@ -3550,5 +3544,17 @@ select.form-control { background-color: var(--select-bg); color: var(--select-te
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* ROUND 2 GPU 60FPS & ZERO-JANK MOBILE OVERRIDES */
+@media (max-width: 767px) {
+  .site-header, .modal-backdrop, .cmdk-backdrop, .quote-glass-box {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .border-beam-card, .my-web-card, .wisdom-card, .enterprise-card {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
   }
 }
