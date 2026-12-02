@@ -1582,7 +1582,7 @@
 
     const liveCards = Array.from(document.querySelectorAll('#myWebsitesGrid .my-web-card'));
     const totalAll = 35;
-    const featuredCount = 7;
+    const featuredCount = 6;
 
     let matchedCount = 0;
 
@@ -2165,6 +2165,46 @@
     }
     updateChatModeBadge();
     initDeferredAmbientCanvas();
+
+    // Scroll-Spy tự động sáng mục đang xem trên thanh Header cố định + đóng Modal ngay khi chuyển mục
+    const navLinks = Array.from(document.querySelectorAll('.header-nav-links .nav-pill-link[href^="#"]'));
+    document.querySelectorAll('.brand-mini[href^="#"], .header-nav-links .nav-pill-link[href^="#"], .mobile-quick-dock a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const openModals = document.querySelectorAll('.modal-backdrop.open');
+        if (openModals.length > 0) {
+          openModals.forEach(m => {
+            if (m.id === 'articleReaderModal') stopArticleSpeech();
+            m.classList.remove('open');
+          });
+          syncBodyModalLock();
+        }
+        document.getElementById('aiChatWindow')?.classList.remove('open');
+        if (link.classList.contains('nav-pill-link')) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    });
+    if ('IntersectionObserver' in window && navLinks.length > 0) {
+      const linkMap = new Map();
+      navLinks.forEach(a => {
+        const id = (a.getAttribute('href') || '').slice(1);
+        if (id) linkMap.set(id, a);
+      });
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(ent => {
+          if (ent.isIntersecting) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            const match = linkMap.get(ent.target.id);
+            if (match) match.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+      linkMap.forEach((_, id) => {
+        const sec = document.getElementById(id);
+        if (sec) spy.observe(sec);
+      });
+    }
 
     const hashMatch = (window.location.hash || '').match(/^#bai-(\d{1,2})$/i);
     if (hashMatch) {

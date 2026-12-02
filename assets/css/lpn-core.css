@@ -122,6 +122,7 @@
 html {
   font-size: calc(16px * var(--lpn-font-scale, 1));
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
   font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -133,12 +134,13 @@ html {
 body {
   min-height: 100vh;
   background-color: var(--bg-primary);
-  overflow-x: hidden;
+  padding-top: 72px;
   position: relative;
 }
 
 @media (min-width: 768px) {
   body {
+    padding-top: 74px;
     background:
       radial-gradient(circle at 14% 12%, var(--accent-gold-glow), transparent 36%),
       radial-gradient(circle at 86% 18%, var(--accent-emerald-glow), transparent 38%),
@@ -307,10 +309,13 @@ body.is-admin .admin-toolbar.admin-only {
 
 /* 5. STICKY HEADER + FONT SIZE SWITCHER (A- / A / A+) + 4 THEMES */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 950;
-  min-height: 64px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1260;
+  min-height: 60px;
   display: flex;
   align-items: center;
   background: var(--bg-glass);
@@ -319,8 +324,10 @@ body.is-admin .admin-toolbar.admin-only {
 
 @media (min-width: 768px) {
   .site-header {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    min-height: 64px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 }
 
@@ -328,7 +335,7 @@ body.is-admin .admin-toolbar.admin-only {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 6px 16px;
+  padding: 6px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -336,28 +343,17 @@ body.is-admin .admin-toolbar.admin-only {
   flex-wrap: nowrap;
 }
 
-@media (min-width: 1120px) {
-  .site-header {
-    max-width: 1280px;
-    margin: 10px auto 0;
-    top: 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-  }
-}
-
 .brand-mini {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  gap: 9px;
+  min-height: 40px;
   flex-shrink: 0;
 }
 
 .brand-mini img {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--accent-gold);
@@ -366,18 +362,18 @@ body.is-admin .admin-toolbar.admin-only {
 .brand-mini-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.22;
+  line-height: 1.2;
 }
 
 .brand-mini-name {
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 14px;
   color: var(--text-primary);
   white-space: nowrap;
 }
 
 .brand-mini-domain {
-  font-size: 0.82rem;
+  font-size: 12px;
   color: var(--accent-gold);
   font-weight: 700;
   white-space: nowrap;
@@ -389,17 +385,17 @@ body.is-admin .admin-toolbar.admin-only {
   gap: 2px;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 981px) {
   .header-nav-links {
     display: flex;
   }
 }
 
 .nav-pill-link {
-  min-height: 44px;
-  padding: 6px 8px;
+  min-height: 38px;
+  padding: 6px 10px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary);
   display: inline-flex;
@@ -407,9 +403,26 @@ body.is-admin .admin-toolbar.admin-only {
   white-space: nowrap;
 }
 
-.nav-pill-link:hover {
+@media (min-width: 981px) and (max-width: 1180px) {
+  .nav-pill-link {
+    padding: 6px 8px;
+    font-size: 12.5px;
+  }
+}
+
+.nav-pill-link[href="#vcardSection"] {
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.nav-pill-link:hover,
+.nav-pill-link.active {
   color: var(--accent-gold-light);
-  background: var(--bg-surface-soft);
+  background: rgba(245, 158, 11, 0.16);
+}
+
+[data-theme="pearl-light"] .nav-pill-link.active,
+[data-theme="warm-sepia"] .nav-pill-link.active {
+  color: var(--accent-gold);
 }
 
 .header-actions {
@@ -419,7 +432,7 @@ body.is-admin .admin-toolbar.admin-only {
   flex-shrink: 0;
 }
 
-/* Bộ chuyển đổi cỡ chữ A- / Chuẩn / A+ dành cho mọi lứa tuổi */
+/* Bộ chuyển đổi cỡ chữ A- / A+ / A++ khóa px trên thanh Header để không bao giờ tràn khung */
 .font-size-switcher {
   display: inline-flex;
   align-items: center;
@@ -431,11 +444,11 @@ body.is-admin .admin-toolbar.admin-only {
 }
 
 .font-step-btn {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 9px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 7px;
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--text-primary);
   display: inline-flex;
@@ -451,28 +464,13 @@ body.is-admin .admin-toolbar.admin-only {
 }
 
 .font-scale-readout {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 6px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--accent-gold-light);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-variant-numeric: tabular-nums;
-}
-
-[data-theme="pearl-light"] .font-scale-readout,
-[data-theme="warm-sepia"] .font-scale-readout {
-  color: var(--accent-gold);
+  display: none;
 }
 
 .cmd-search-trigger {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 12px;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0 11px;
   border-radius: 999px;
   background: var(--bg-surface-soft);
   border: 1px solid var(--border-subtle);
@@ -480,8 +478,8 @@ body.is-admin .admin-toolbar.admin-only {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  font-size: 0.86rem;
+  gap: 6px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -492,17 +490,17 @@ body.is-admin .admin-toolbar.admin-only {
 }
 
 .cmd-kbd-badge {
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 6px;
   background: var(--bg-surface-soft);
   border: 1px solid var(--border-subtle);
-  font-size: 0.82rem;
+  font-size: 12px;
   font-weight: 700;
   color: var(--accent-gold-light);
 }
 
 .theme-switcher {
-  display: inline-flex;
+  display: none;
   background: var(--bg-surface-soft);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
@@ -511,12 +509,18 @@ body.is-admin .admin-toolbar.admin-only {
   align-items: center;
 }
 
+@media (min-width: 1280px) {
+  .theme-switcher {
+    display: inline-flex;
+  }
+}
+
 .theme-btn,
 .header-icon-only-btn {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -539,17 +543,39 @@ body.is-admin .admin-toolbar.admin-only {
 }
 
 .mobile-theme-cycle-btn {
-  display: none;
+  display: inline-flex;
+}
+
+@media (min-width: 1280px) {
+  .mobile-theme-cycle-btn {
+    display: none;
+  }
+}
+
+@media (min-width: 981px) {
+  .header-actions .header-btn.primary-gold {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .cmd-search-label {
+    display: none;
+  }
+  .cmd-search-trigger {
+    padding: 0;
+    width: 38px;
+  }
 }
 
 .header-btn {
-  min-height: 44px;
+  min-height: 38px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 6px 13px;
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 13px;
   font-weight: 700;
   background: var(--bg-surface-soft);
   color: var(--text-primary);
@@ -824,7 +850,7 @@ main {
 }
 
 .hero-title {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(2rem, 3.6vw, 2.85rem);
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -842,9 +868,16 @@ main {
 .hero-subtitle {
   font-size: 1rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: var(--accent-gold);
   text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .hero-subtitle {
+    font-size: 0.84rem;
+    letter-spacing: 0.07em;
+  }
 }
 
 .role-badges-wrap {
@@ -883,7 +916,7 @@ main {
   position: absolute;
   left: 12px;
   top: 6px;
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 2.3rem;
   color: var(--accent-gold);
   opacity: 0.8;
@@ -1006,7 +1039,7 @@ main {
 }
 
 .section-title {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(1.55rem, 2.6vw, 2.15rem);
   font-weight: 700;
   color: var(--text-primary);
@@ -1042,7 +1075,7 @@ main {
 }
 
 .metric-inline-num {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.85rem;
   font-weight: 700;
   color: var(--accent-gold);
@@ -1117,7 +1150,7 @@ main {
 }
 
 .compass-lane-title {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -1188,7 +1221,7 @@ main {
 }
 
 .journey-year {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.18rem;
   font-weight: 700;
   color: var(--accent-gold);
@@ -1221,7 +1254,7 @@ main {
 }
 
 .journey-stage-title {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(1.25rem, 2.2vw, 1.58rem);
   font-weight: 700;
   color: var(--text-primary);
@@ -1305,7 +1338,7 @@ main {
 }
 
 .webverse-heading {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(1.38rem, 2.5vw, 1.88rem);
   font-weight: 700;
   color: #ffffff;
@@ -1482,7 +1515,7 @@ main {
 }
 
 .showcase-shelf-title {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--accent-gold-light);
@@ -1665,7 +1698,7 @@ main {
 }
 
 .spotlight-4d-title {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(1.22rem, 2.2vw, 1.5rem);
   font-weight: 700;
   color: var(--text-primary);
@@ -1852,14 +1885,7 @@ main {
 }
 
 .my-web-media {
-  height: 118px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle);
+  display: none !important;
 }
 
 .my-web-browser-chrome,
@@ -1957,7 +1983,7 @@ main {
 }
 
 .my-web-body {
-  padding: 20px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1965,36 +1991,76 @@ main {
 }
 
 .my-web-title {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
-  font-size: 1.16rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
   color: var(--text-primary);
 }
 
 .my-web-title a {
   display: inline-block;
-  padding: 4px 0;
-  min-height: 44px;
+  padding: 2px 0;
 }
 
 .my-web-role {
-  font-size: 0.88rem;
-  font-weight: 700;
+  order: -1;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--accent-emerald);
 }
 
 .my-web-desc {
-  font-size: 0.94rem;
-  line-height: 1.64;
+  font-size: 0.92rem;
+  line-height: 1.62;
   color: var(--text-secondary);
-  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .my-web-tags {
+  margin-top: auto;
+  padding-top: 4px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.my-web-tag:nth-child(n+3) {
+  display: none;
+}
+
+/* Hàng lối tắt nhanh phong cách Bento hiện đại (học hỏi tuantute.life) */
+.quick-portals-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.quick-portal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.quick-portal-pill:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-light);
+  transform: translateY(-1px);
 }
 
 .my-web-tag {
@@ -2308,7 +2374,7 @@ main {
     padding: 26px 30px;
   }
   #wisdomGrid .wisdom-card.editorial-lead .wisdom-title {
-    font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 1.5rem;
     line-height: 1.32;
   }
@@ -2609,7 +2675,7 @@ main {
 }
 
 .footer-quote {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.12rem;
   color: var(--accent-gold-light);
   font-weight: 700;
@@ -2621,7 +2687,7 @@ main {
 }
 
 .footer-signature {
-  font-family: 'Playfair Display', 'Times New Roman', 'Be Vietnam Pro', serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.98rem;
   color: var(--accent-emerald);
   font-weight: 700;
@@ -2647,26 +2713,30 @@ main {
 }
 
 /* 17. FLOATING AI LAUNCHER, CHATBOT & MOBILE DOCK */
+.site-footer {
+  padding-bottom: 108px;
+}
+
 .ai-floating-launcher {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: 18px;
+  bottom: 18px;
   z-index: 1000;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 20px 10px 12px;
+  gap: 10px;
+  padding: 8px 16px 8px 10px;
   border-radius: 999px;
   background: linear-gradient(135deg, #0f172a, #064e3b, #1e293b);
   border: 1.5px solid rgba(252, 211, 77, 0.55);
   color: #fff;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
   cursor: pointer;
 }
 
 .launcher-sparkle-box {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: linear-gradient(135deg, #f59e0b, #10b981);
   display: flex;
@@ -2679,12 +2749,12 @@ main {
   display: flex;
   flex-direction: column;
   text-align: left;
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 .launcher-title {
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 13.5px;
   color: #fef3c7;
 }
 
@@ -2956,7 +3026,7 @@ main {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 78px 16px 16px;
 }
 
 .modal-backdrop.open {
@@ -2971,7 +3041,7 @@ main {
   border-radius: 22px;
   padding: 24px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-  max-height: 90vh;
+  max-height: calc(100vh - 98px);
   overflow-y: auto;
 }
 
@@ -3316,7 +3386,7 @@ select.form-control { background-color: var(--select-bg); color: var(--select-te
 
 .toast-msg {
   position: fixed;
-  top: 22px;
+  top: 74px;
   left: 50%;
   transform: translateX(-50%) translateY(-16px);
   background: rgba(15, 23, 42, 0.96);
@@ -3353,11 +3423,28 @@ select.form-control { background-color: var(--select-bg); color: var(--select-te
   }
 }
 
+@media (min-width: 768px) and (max-width: 980px) {
+  .mobile-quick-dock {
+    display: flex;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .site-footer {
+    padding-bottom: 108px;
+  }
+}
+
 @media (max-width: 1480px) {
   .cmd-kbd-badge,
   .font-scale-readout,
   .header-share-btn {
     display: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-mini-domain {
+    display: none;
   }
 }
 
