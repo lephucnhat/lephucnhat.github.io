@@ -586,9 +586,12 @@
   let deferredWisdomPromise = null;
 
   function ensureAllWisdomCardsMounted() {
-    if (deferredWisdomMounted) return Promise.resolve();
-    if (deferredWisdomPromise) return deferredWisdomPromise;
     const grid = document.getElementById('wisdomGrid');
+    if (deferredWisdomMounted || (grid && grid.querySelectorAll('.wisdom-card').length >= 11)) {
+      deferredWisdomMounted = true;
+      return Promise.resolve();
+    }
+    if (deferredWisdomPromise) return deferredWisdomPromise;
     deferredWisdomPromise = fetch('./assets/js/lpn-deferred-wisdom.html')
       .then(r => r.ok ? r.text() : '')
       .then(html => {
@@ -1501,10 +1504,13 @@
   let deferredWebsFetchPromise = null;
 
   function ensureAllWebCardsMounted() {
-    if (deferredWebCardsMounted) return Promise.resolve();
+    const grid = document.getElementById('myWebsitesGrid');
+    if (deferredWebCardsMounted || (grid && grid.querySelectorAll('.my-web-card').length >= 35)) {
+      deferredWebCardsMounted = true;
+      return Promise.resolve();
+    }
     if (deferredWebsFetchPromise) return deferredWebsFetchPromise;
     const tpl = document.getElementById('deferredWebCardsTpl');
-    const grid = document.getElementById('myWebsitesGrid');
     const emptyState = document.getElementById('myWebsEmptyState');
     if (tpl && tpl.content && tpl.content.children.length > 0 && grid) {
       deferredWebCardsMounted = true;
