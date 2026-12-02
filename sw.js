@@ -1,12 +1,16 @@
-const CACHE_NAME = 'lpn-root-v2026-12-02-v01';
+const CACHE_NAME = 'lpn-root-v2026-12-02-v02';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './assets/css/lpn-core.min.css',
+  './assets/css/lpn-fonts.min.css',
   './assets/js/lpn-data.min.js',
   './assets/js/lpn-app.min.js',
+  './assets/js/lpn-deferred-webs.html',
+  './assets/js/lpn-deferred-wisdom.html',
   './assets/img/avatar-360.webp',
   './assets/img/avatar-96.webp',
+  './assets/img/qr-200.webp',
   './assets/img/qr-320.webp',
   './favicon.svg',
   './icon-192.png',
