@@ -32,7 +32,7 @@
   ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evtName => {
     document.addEventListener(evtName, ensureLazyModalsMounted, { once: true, capture: true, passive: true });
   });
-  window.addEventListener('load', () => { setTimeout(ensureLazyModalsMounted, 3500); }, { once: true });
+  window.addEventListener('load', () => { setTimeout(ensureLazyModalsMounted, 4800); }, { once: true });
 
 
   const DEFAULT_LPN_AVATAR_SVG = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2296%22%20fill%3D%22%23064e3b%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%226%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fde68a%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22bold%22%20font-size%3D%2256%22%3ELPN%3C%2Ftext%3E%3C%2Fsvg%3E";
@@ -2335,11 +2335,18 @@
     }
 
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      let swRegistered = false;
+      const registerSwOnce = () => {
+        if (swRegistered) return;
+        swRegistered = true;
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      };
       window.addEventListener('load', () => {
-        setTimeout(() => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        }, 1200);
-        ['pointerenter', 'touchstart'].forEach(ev => {
+        setTimeout(registerSwOnce, 3200);
+        ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+          window.addEventListener(ev, registerSwOnce, { once: true, passive: true });
+        });
+        ['pointerenter', 'touchstart', 'focus'].forEach(ev => {
           document.getElementById('homeSearchTriggerBtn')?.addEventListener(ev, loadSearchIndexJson, { once: true, passive: true });
           document.getElementById('headerSearchBtn')?.addEventListener(ev, loadSearchIndexJson, { once: true, passive: true });
         });
