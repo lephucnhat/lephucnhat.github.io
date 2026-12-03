@@ -3489,7 +3489,7 @@ select.form-control { background-color: var(--select-bg); color: var(--select-te
     justify-content: center;
   }
   .font-step-btn {
-    min-width: 35px;
+    min-width: 38px;
     min-height: 40px;
     padding: 0 5px;
     font-size: 12.5px;
