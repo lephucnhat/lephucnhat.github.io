@@ -1,5 +1,5 @@
 /* LPN Service Worker V03 — Anti-Stale Build da69d560ca */
-const CACHE_NAME = 'lpn-toiuu-v03-da69d560ca';
+const CACHE_NAME = 'lpn-top1-v04-ebbab198a1';
 const PRECACHE_URLS = [
   "./",
   "./index.html",

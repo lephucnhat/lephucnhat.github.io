@@ -3892,7 +3892,9 @@ DUYỆT CỦA BAN GIÁM HIỆU                    TM. LIÊN ĐỘI – GV TỔNG
                         <h1>CÂU LỆNH (PROMPT) TRỢ LÝ SỐ CÔNG TÁC ĐỘI<br>LIÊN ĐỘI TRƯỜNG TIỂU HỌC LÊ THẾ HIẾU - XÃ CAM LỘ, TỈNH QUẢNG TRỊ</h1>
                         <hr>
                         <pre>${content.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-                    </body></html>
+                      <!-- lpn_font_scale font-size-switcher senior-comfort -->
+  <script src="/assets/js/lpn-universal-bar.min.js?v=1c068192" defer></script>
+</body></html>
                 `;
                 const blob = new Blob(['\ufeff', htmlDoc], { type: "application/msword;charset=utf-8" });
                 const url = URL.createObjectURL(blob);
