@@ -2338,8 +2338,11 @@
       window.addEventListener('load', () => {
         setTimeout(() => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
-          loadSearchIndexJson();
-        }, 180);
+        }, 1200);
+        ['pointerenter', 'touchstart'].forEach(ev => {
+          document.getElementById('homeSearchTriggerBtn')?.addEventListener(ev, loadSearchIndexJson, { once: true, passive: true });
+          document.getElementById('headerSearchBtn')?.addEventListener(ev, loadSearchIndexJson, { once: true, passive: true });
+        });
       }, { once: true });
     }
   });

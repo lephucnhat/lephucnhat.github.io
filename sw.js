@@ -1,18 +1,11 @@
-/* LPN PWA & Instant Search Service Worker — Build 5be7808001 */
-const CACHE_NAME = 'lpn-pwa-v05-5be7808001';
+/* LPN PWA & Instant Search Service Worker — Build fa63ab89c6 */
+const CACHE_NAME = 'lpn-pwa-v05-fa63ab89c6';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./search-index.json",
-  "./assets/css/lpn-below.min.css?v=939765e8",
-  "./assets/js/lpn-app.min.js?v=70679297",
-  "./assets/js/lpn-data.min.js?v=9eb978a1",
-  "./assets/img/avatar-220.webp?v=0c4345e8",
-  "./assets/img/avatar-96.webp?v=07a83589",
-  "./assets/img/qr-200.webp?v=03f858d8",
   "./icon-192.png",
-  "./icon-512.png",
   "./favicon.svg"
 ];
 
