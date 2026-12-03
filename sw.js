@@ -1,5 +1,5 @@
-/* LPN PWA & Instant Search Service Worker — Build e80d8fa87a */
-const CACHE_NAME = 'lpn-pwa-v05-e80d8fa87a';
+/* LPN PWA & Instant Search Service Worker — Build 90c56c6f0f */
+const CACHE_NAME = 'lpn-pwa-v05-90c56c6f0f';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
