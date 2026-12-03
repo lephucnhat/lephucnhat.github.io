@@ -3578,3 +3578,103 @@ select.form-control { background-color: var(--select-bg); color: var(--select-te
   .hero-center-col > .quote-glass-box { order: 6; padding: 11px 14px 11px 36px; font-size: 0.88rem; }
   .quote-glass-box p:first-of-type { display: none; }
 }
+
+/* === PWA INSTALL & 18PX SENIOR-FRIENDLY INSTANT SEARCH UPGRADE === */
+.hero-quick-pwa-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  max-width: 100%;
+}
+.hero-search-open-btn {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-highlight);
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+.hero-search-open-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+.hero-search-placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.pwa-install-pill-btn {
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+}
+[data-theme="warm-sepia"] .pwa-install-pill-btn,
+[data-theme="pearl-light"] .pwa-install-pill-btn {
+  background: linear-gradient(135deg, #047857, #065f46);
+  color: #ffffff;
+}
+.cmdk-panel {
+  max-width: 720px;
+  max-height: 78vh;
+}
+.cmdk-input-row input#cmdkInput {
+  min-height: 60px;
+  font-size: max(18px, 1.125rem) !important;
+  font-weight: 600;
+}
+.cmdk-item {
+  min-height: 58px;
+  padding: 10px 14px;
+}
+.cmdk-item-title {
+  font-size: max(18px, 1.06rem) !important;
+  line-height: 1.38;
+  white-space: normal;
+}
+.cmdk-item-sub {
+  font-size: max(14.5px, 0.9rem) !important;
+  line-height: 1.42;
+  margin-top: 2px;
+}
+@media (max-width: 640px) {
+  .hero-quick-pwa-strip {
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .hero-search-open-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+  .pwa-install-pill-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 13.5px;
+  }
+  /* Tinh chỉnh nhẹ khoảng cách Hero Mobile để cả Thanh Tìm Kiếm + Cài App + Nút CTA chính đều nằm gọn trong 5 giây đầu (< 800px) */
+  .hero-topbar { margin-bottom: 6px; }
+  .avatar-halo-wrap { width: 102px; height: 102px; }
+  .hero-card { padding: 12px 13px 16px; }
+}

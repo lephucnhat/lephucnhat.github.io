@@ -1,13 +1,21 @@
 {
-  "name": "Lê Phúc Nhật • Hiểu Sâu Sống Tỉnh Hành Đúng",
+  "name": "Lê Phúc Nhật • Sổ Tay Tri Thức & Di Sản Số",
   "short_name": "Lê Phúc Nhật",
-  "description": "Không gian Tri thức, Hệ sinh thái 35 Chuyên trang 4D, 11 Bài Chiêm Nghiệm & Danh thiếp thông minh của Lê Phúc Nhật — Chủ tịch HĐQT HTX Lâm Nghiệp Bền Vững Keo Sơn.",
+  "description": "Sổ tay tri thức 37+ chuyên trang 4D, 11 bài chiêm nghiệm, lâm nghiệp & dược liệu sạch Xứ Cùa — Hiểu sâu • Sống tỉnh • Hành đúng.",
   "start_url": "./",
   "scope": "./",
+  "id": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#070b14",
-  "theme_color": "#070b14",
+  "theme_color": "#f59e0b",
   "lang": "vi-VN",
+  "categories": [
+    "education",
+    "books",
+    "lifestyle",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",

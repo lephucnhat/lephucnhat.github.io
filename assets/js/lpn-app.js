@@ -1734,13 +1734,70 @@
     product: '<svg class="lpn-ico" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>',
     cmd: '<svg class="lpn-ico" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></svg>'
   };
+  
+  /* === PWA 1-TAP INSTALL & SEARCH-INDEX.JSON ENGINE === */
+  let deferredPwaPrompt = null;
+  let externalSearchData = null;
+  let searchIndexPromise = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPwaPrompt = e;
+    document.querySelectorAll('.js-pwa-install-btn').forEach(b => b.classList.add('pwa-ready'));
+  });
+
+  function loadSearchIndexJson() {
+    if (externalSearchData) return Promise.resolve(externalSearchData);
+    if (searchIndexPromise) return searchIndexPromise;
+    searchIndexPromise = fetch('./search-index.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        externalSearchData = (d && Array.isArray(d.items)) ? d.items : [];
+        return externalSearchData;
+      })
+      .catch(() => {
+        externalSearchData = [];
+        return externalSearchData;
+      });
+    return searchIndexPromise;
+  }
+
+  async function triggerPwaInstall() {
+    ensureLazyModalsMounted();
+    if (deferredPwaPrompt) {
+      deferredPwaPrompt.prompt();
+      try {
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('📲 Đã cài đặt Sổ tay Lê Phúc Nhật lên màn hình chính!');
+        }
+      } catch (e) {}
+      deferredPwaPrompt = null;
+      return;
+    }
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      showToast('✅ Bạn đang mở trực tiếp từ Ứng dụng Lê Phúc Nhật!');
+      return;
+    }
+    openModal('pwaInstallModal');
+  }
+  window.triggerPwaInstall = triggerPwaInstall;
+
   let cmdkIndex = [];
   let cmdkFiltered = [];
   let cmdkActive = 0;
 
   function buildCommandIndex() {
-    ensureAllWebCardsMounted();
     const items = [];
+    items.push({
+      type: 'cmd',
+      group: 'Ứng dụng & Trợ năng nhanh',
+      title: '📲 Cài Đặt Ứng Dụng Lên Điện Thoại (PWA)',
+      sub: 'Thêm Sổ tay Lê Phúc Nhật ra màn hình chính • Đọc mượt cả khi mạng yếu',
+      _hay: 'cai dat ung dung pwa them vao man hinh chinh app dien thoai',
+      run: () => triggerPwaInstall()
+    });
     [
       { title: 'Chế độ Giấy Dó Dịu Mắt & Chữ Lớn (Đọc Sâu)', sub: 'Tối ưu cho người trung niên & cao tuổi', run: () => toggleEyeComfortMode() },
       { title: 'Tăng Cỡ Chữ (A+)', sub: 'Phóng to chữ toàn trang dễ đọc hơn', run: () => adjustFontScale(1) },
@@ -1787,8 +1844,39 @@
       });
     });
 
-    items.forEach(it => { it._hay = normalizeVi(`${it.title} ${it.sub} ${it.extra || ''}`); });
-    cmdkIndex = items;
+    const existingUrls = new Set();
+    items.forEach(it => {
+      if (!it._hay) it._hay = normalizeVi(`${it.title} ${it.sub} ${it.extra || ''}`);
+    });
+    if (Array.isArray(externalSearchData) && externalSearchData.length > 0) {
+      // Ưu tiên dữ liệu giàu từ khóa từ search-index.json cho toàn bộ 37+ chuyên trang
+      const nonWeb = items.filter(it => it.type === 'cmd');
+      const indexedMapped = externalSearchData.map(entry => ({
+        type: entry.type || 'web',
+        group: entry.group || 'Chuyên trang 4D',
+        title: entry.title,
+        sub: entry.desc || '',
+        extra: entry.keywords || '',
+        url: entry.url,
+        _hay: entry.norm || normalizeVi(`${entry.title} ${entry.desc || ''} ${entry.keywords || ''}`),
+        run: () => {
+          if (entry.articleId) {
+            ensureAllWisdomCardsMounted().then(() => {
+              const b = document.querySelector(`#wisdomGrid .wisdom-card[data-article-id="${entry.articleId}"] .read-more-btn`);
+              if (b) openArticleReader(b);
+              else window.location.hash = entry.url;
+            });
+          } else if (entry.url && entry.url.startsWith('#')) {
+            document.querySelector(entry.url)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (entry.url) {
+            window.location.href = entry.url;
+          }
+        }
+      }));
+      cmdkIndex = nonWeb.concat(indexedMapped);
+    } else {
+      cmdkIndex = items;
+    }
   }
 
   function renderCommandResults() {
@@ -1832,7 +1920,7 @@
 
   async function openCommandPalette() {
     ensureLazyModalsMounted();
-    await Promise.all([ensureDataLoaded(), ensureAllWebCardsMounted(), ensureAllWisdomCardsMounted()]);
+    await Promise.all([loadSearchIndexJson(), ensureDataLoaded(), ensureAllWebCardsMounted(), ensureAllWisdomCardsMounted()]);
     buildCommandIndex();
     const bd = document.getElementById('cmdkBackdrop');
     const input = document.getElementById('cmdkInput');
@@ -2250,7 +2338,8 @@
       window.addEventListener('load', () => {
         setTimeout(() => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
-        }, 3000);
+          loadSearchIndexJson();
+        }, 180);
       }, { once: true });
     }
   });
