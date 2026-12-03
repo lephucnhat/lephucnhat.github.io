@@ -29,7 +29,7 @@
       });
     }
   }
-  ['pointerdown', 'touchstart', 'mousemove', 'wheel', 'click', 'keydown'].forEach(evtName => {
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evtName => {
     document.addEventListener(evtName, ensureLazyModalsMounted, { once: true, capture: true, passive: true });
   });
   window.addEventListener('load', () => {
@@ -2346,7 +2346,7 @@
       };
       window.addEventListener('load', () => {
         setTimeout(registerSwOnce, 6500);
-        ['pointerdown', 'touchstart', 'mousemove', 'wheel', 'keydown'].forEach(ev => {
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => {
           window.addEventListener(ev, registerSwOnce, { once: true, passive: true });
         });
         ['pointerenter', 'touchstart', 'focus'].forEach(ev => {
