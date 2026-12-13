@@ -802,6 +802,279 @@
       outline: none;
     }
 
+    .text-input.is-error-highlight {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 4px rgba(183, 28, 28, 0.18);
+      background: #FFF9F9;
+    }
+
+    .inline-field-alert {
+      display: none;
+      margin-top: 0.42rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      border: 1px solid #F5C2C2;
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .inline-field-alert.is-visible {
+      display: block;
+    }
+
+    /* Member Products & Services Registration Card */
+    .products-card {
+      scroll-margin-top: 112px;
+      background: var(--bg-card);
+      border: 2px solid var(--forest-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.55rem;
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .product-empty-note {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .product-row {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .product-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .product-row-badge {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--forest-deep);
+      background: var(--forest-soft);
+      border: 1px solid var(--forest-border);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+    }
+
+    .product-remove-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid #EEB6B6;
+      background: var(--bg-card);
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .product-remove-btn:hover {
+      background: var(--danger-soft);
+    }
+
+    .product-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+
+    @media (min-width: 720px) {
+      .product-fields-grid {
+        grid-template-columns: 1.25fr 0.9fr 1.15fr;
+      }
+    }
+
+    .products-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    /* 3-Step Guide Modal & Floating FAQ Widget */
+    .modal-dialog-guide {
+      border-color: var(--forest-mid);
+      max-width: 540px;
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 0.95rem 0 1.15rem;
+    }
+
+    .guide-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.9rem;
+    }
+
+    .guide-step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--forest-deep);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .faq-fab {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1600;
+      min-height: 52px;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      border: 2px solid #FFE0B2;
+      background: linear-gradient(135deg, var(--forest-deep) 0%, #236B28 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 24px rgba(27, 94, 32, 0.32);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .faq-fab:hover {
+      background: var(--forest-mid);
+    }
+
+    .faq-popup {
+      position: fixed;
+      right: 1rem;
+      bottom: 4.85rem;
+      z-index: 1650;
+      width: calc(100vw - 2rem);
+      max-width: 440px;
+      max-height: min(76vh, 620px);
+      background: var(--bg-card);
+      border: 2px solid var(--forest-deep);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 44px rgba(15, 28, 18, 0.26);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .faq-popup.is-open {
+      display: flex;
+    }
+
+    .faq-head {
+      background: linear-gradient(90deg, var(--forest-deep) 0%, var(--forest-mid) 100%);
+      color: #FFFFFF;
+      padding: 0.9rem 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .faq-head-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .faq-close-btn {
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .faq-body {
+      padding: 0.95rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.75rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--forest-deep);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .faq-q::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item[open] .faq-q {
+      background: var(--forest-soft);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .faq-a {
+      padding: 0.75rem 0.85rem;
+      background: var(--bg-card);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.56;
+    }
+
+    .faq-proxy-box {
+      display: none;
+      margin-top: 0.35rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .faq-proxy-box.is-enabled {
+      display: block;
+    }
+
     /* Survey Groups & 20 Questions */
     .survey-group {
       scroll-margin-top: 112px;
@@ -1351,9 +1624,13 @@
       .top-toolbar,
       .chips-label,
       .chips-wrap,
+      .products-actions,
+      .product-remove-btn,
       .export-card,
       .director-station,
       .modal-backdrop,
+      .faq-fab,
+      .faq-popup,
       .exec-toggle-pill {
         display: none !important;
       }
@@ -1490,6 +1767,7 @@
         <strong>Chế độ Tự lưu nháp:</strong> Mọi ý kiến của anh/chị được giữ nguyên trên máy kể cả khi thoát&nbsp;Zalo.
       </div>
       <div class="toolbar-actions">
+        <button type="button" id="openGuideModalBtn" class="btn btn-amber">❓ Hướng dẫn 3&nbsp;bước</button>
         <button type="button" id="printPdfBtn" class="btn btn-outline">🖨️ In / Lưu PDF phiếu&nbsp;này</button>
         <button type="button" id="openResetModalBtn" class="btn btn-danger-outline">🗑️ Xóa làm&nbsp;lại</button>
       </div>
@@ -1537,7 +1815,7 @@
           <div class="stacked-svg-wrap">
             <svg viewBox="0 0 400 26" width="100%" height="26" role="img" aria-label="Thanh tỷ trọng 200 triệu vốn điều lệ: 37,5% gối đầu B2G, 23% nhân sự, 20% tiết kiệm ngân hàng, 13,25% bao bì, 6,25% số hóa">
               <rect x="0" y="2" width="150" height="22" rx="5" fill="#1B5E20"><title>Gối đầu đơn hàng B2G: 75tr (37,5%)</title></rect>
-              <rect x="151" y="2" width="91" height="22" fill="#2E7D32"><title>Dự phòng nhân sự &amp; vận hành: 46tr (23,0%)</title></rect>
+              <rect x="151" y="2" width="91" height="22" fill="#2E7D32"><title>Ngân sách nhân sự cố định (Giám đốc 36tr + Kế toán 10tr): 46tr (23,0%)</title></rect>
               <rect x="243" y="2" width="79" height="22" fill="#558B2F"><title>Tiết kiệm Ngân hàng: 40tr (20,0%)</title></rect>
               <rect x="323" y="2" width="52" height="22" fill="#C66900"><title>Bao bì 3 Bộ Quà OCOP: 26,5tr (13,25%)</title></rect>
               <rect x="376" y="2" width="24" height="22" rx="5" fill="#EF9A00"><title>Số hóa, HĐĐT &amp; QR: 12,5tr (6,25%)</title></rect>
@@ -1554,7 +1832,7 @@
             </div>
             <div>
               <div class="bar-row-top">
-                <span class="bar-row-name">2. Quỹ phụ cấp nhân sự &amp; vận hành ban đầu</span>
+                <span class="bar-row-name">2. Ngân sách nhân sự cố định (Giám đốc 36tr + Kế toán 10tr)</span>
                 <span class="bar-row-val">46,0 tr (23,0%)</span>
               </div>
               <div class="bar-track"><div class="bar-fill" style="width: 23.0%; background: #2E7D32;"></div></div>
@@ -1638,6 +1916,7 @@
           <div>
             <label class="field-label" for="memberName">Họ và tên thành viên <span class="req-star">*</span></label>
             <input type="text" id="memberName" class="text-input" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" required>
+            <div id="memberNameAlert" class="inline-field-alert" role="alert">⚠️ Vui lòng nhập Họ và tên thành viên tại đây rồi bấm lại nút Copy gửi&nbsp;Zalo!</div>
             <div id="memberNamePrint" class="print-mirror"></div>
           </div>
           <div>
@@ -1650,6 +1929,22 @@
 
       <!-- Dynamic 7 Groups & 20 Questions Container -->
       <div id="questionsRoot"></div>
+
+      <!-- Member Products / Services Registration Block (Right after Question 20) -->
+      <section id="dang-ky-san-pham" class="products-card" aria-labelledby="productsHeading">
+        <h2 id="productsHeading" class="section-heading">
+          <span>📦 Đăng ký Sản phẩm / Dịch vụ của Thành&nbsp;viên</span>
+        </h2>
+        <p class="section-desc">Nếu anh/chị hoặc gia đình đang có sản phẩm OCOP, dược liệu, nông sản, ẩm thực Gà Cùa hay lưu trú muốn đưa vào chuỗi cung ứng &amp; Bộ Quà HTX, hãy bấm <strong>+ Thêm sản phẩm</strong> bên dưới (tự động gộp vào phiếu Zalo, file JSON và Trạm Giám&nbsp;đốc).</p>
+
+        <div id="productListContainer" class="product-list"></div>
+        <div id="productsPrintMirror" class="print-mirror"></div>
+
+        <div class="products-actions">
+          <button type="button" id="addProductBtn" class="btn btn-primary">+ Thêm sản&nbsp;phẩm</button>
+          <a id="driveUploadLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">📸 Tải ảnh &amp; video lên Kho Google Drive&nbsp;chung</a>
+        </div>
+      </section>
     </form>
 
     <!-- (D) 1-Touch Export Hub for Zalo & JSON -->
@@ -1750,6 +2045,88 @@
     </footer>
   </main>
 
+  <!-- 3-Step Quick Guide Modal for Senior Members -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-dialog modal-dialog-guide">
+      <h2 id="guideModalTitle" class="section-heading" style="margin-bottom:0.25rem;">❓ Hướng dẫn 3 bước cực dễ trên điện&nbsp;thoại</h2>
+      <p style="font-size:0.93rem; color:var(--text-secondary);">Dành cho 10 thành viên sáng lập mở trực tiếp từ Zalo (không lo mất chữ khi đang&nbsp;làm):</p>
+      <div class="guide-steps">
+        <div class="guide-step-item">
+          <span class="guide-step-num">1</span>
+          <div>
+            <strong>Nhập Họ tên &amp; Số điện thoại:</strong> Điền ở ngay ô đầu trang. Nếu chữ hơi nhỏ, bấm nút <strong>A+</strong> trên thanh trên cùng để phóng chữ to&nbsp;rõ.
+          </div>
+        </div>
+        <div class="guide-step-item">
+          <span class="guide-step-num">2</span>
+          <div>
+            <strong>Chạm chọn nhanh 20 câu &amp; Sản phẩm:</strong> Bấm thẳng vào các nút gợi ý sẵn dưới mỗi câu (hoặc gõ thêm ý riêng) và bấm <strong>+ Thêm sản phẩm</strong> ở cuối câu 20 nếu có hàng hóa cung ứng. Máy tự lưu nháp từng&nbsp;giây.
+          </div>
+        </div>
+        <div class="guide-step-item">
+          <span class="guide-step-num">3</span>
+          <div>
+            <strong>Bấm Copy gửi nhóm Zalo:</strong> Kéo xuống cuối phiếu bấm nút xanh <strong>&ldquo;📋 Copy bản tóm tắt gửi Zalo&rdquo;</strong> &rarr; mở nhóm Zalo HTX bấm <strong>Dán (Paste)</strong> và gửi là hoàn&nbsp;tất!
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="closeGuideModalBtn" class="btn btn-primary" style="width:100%;">Đã hiểu &mdash; Bắt đầu điền phiếu&nbsp;ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Quick FAQ Button & Offline Popup -->
+  <button type="button" id="faqFabBtn" class="faq-fab" aria-expanded="false" aria-controls="faqPopup" title="Mở giải đáp nhanh 6 câu hỏi cốt lõi của HTX">
+    <span aria-hidden="true">💬</span>
+    <span>Hỏi nhanh&nbsp;HTX</span>
+  </button>
+
+  <section id="faqPopup" class="faq-popup" role="dialog" aria-modal="false" aria-labelledby="faqPopupTitle">
+    <div class="faq-head">
+      <div>
+        <h2 id="faqPopupTitle" class="faq-head-title">💬 Hỏi nhanh Chiến lược HTX&nbsp;V2.0</h2>
+        <div style="font-size:0.78rem; color:#E3F3E4;">Giải đáp tức thì 100% Offline &bull; Chuẩn Luật HTX&nbsp;2023</div>
+      </div>
+      <button type="button" id="closeFaqBtn" class="faq-close-btn" title="Đóng khung hỏi nhanh">&times;</button>
+    </div>
+    <div class="faq-body">
+      <details class="faq-item" open>
+        <summary class="faq-q"><span>1. Vì sao LNTT 2027 giảm từ 200tr xuống 160tr?</span><span>&#9662;</span></summary>
+        <div class="faq-a">Bản cũ 200tr chưa trừ đủ chi phí vận hành thực tế. Bản V2.0 tính đủ ngân sách nhân sự cố định (46tr), bao bì, số hóa và thuế TNDN để chốt <strong>LNTT 160tr (LNST thực nhận 136tr)</strong> &mdash; đảm bảo lãi thật, dòng tiền 4 quý luôn dương (cuối năm dư <strong>320,8tr</strong>).</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span>2. Quỹ KPI 28tr và chia lãi 60/40 tính thế nào?</span><span>&#9662;</span></summary>
+        <div class="faq-a">8 thành viên trực tiếp vận hành có <strong>Quỹ thưởng KPI 28tr</strong> theo đầu việc thực chất. Phần lợi nhuận sau thuế sau trích quỹ được chia <strong>60% theo công sức đóng góp</strong> và <strong>40% theo vốn góp đều</strong> để ai làm nhiều hưởng xứng đáng, ai góp vốn đều có cổ tức minh&nbsp;bạch.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span>3. Nguyên tắc &ldquo;3 KHÔNG&rdquo; Luật Du lịch là gì?</span><span>&#9662;</span></summary>
+        <div class="faq-a">Khi chưa xin giấy phép lữ hành riêng: <strong>(1) Không</strong> tự đứng tên bán tour trọn gói; <strong>(2) Không</strong> thu giá trọn gói lữ hành trái phép; <strong>(3) Không</strong> tự gánh rủi ro vận chuyển khách. HTX thu tiền <strong>Bộ Quà OCOP + Đại lý kết nối điểm đến hưởng hoa hồng 10%</strong> hợp pháp 100%.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span>4. Cách tính phí liên kết 10% qua E-Voucher?</span><span>&#9662;</span></summary>
+        <div class="faq-a">Khách cầm mã <strong>E-Voucher QR của HTX</strong> đến quán Gà Cùa, homestay, điểm trải nghiệm sẽ được tặng quà/giảm giá ưu đãi. Cơ sở liên kết đối soát hóa đơn thực tế hàng tháng và trích <strong>10% phí dẫn khách &amp; truyền thông</strong> về tài khoản&nbsp;HTX.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span>5. Cách gửi phiếu khảo sát lên nhóm Zalo?</span><span>&#9662;</span></summary>
+        <div class="faq-a">Nhập <strong>Họ tên + SĐT</strong> ở đầu trang &rarr; chạm chọn câu trả lời &rarr; kéo xuống bấm nút xanh <strong>&ldquo;📋 Copy bản tóm tắt gửi Zalo&rdquo;</strong> &rarr; mở nhóm Zalo HTX chạm giữ ô tin nhắn chọn <strong>Dán (Paste)</strong> và bấm Gửi là&nbsp;xong!</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span>6. Quyền lợi của Thành viên Liên kết là gì?</span><span>&#9662;</span></summary>
+        <div class="faq-a">Theo Luật HTX 2023, các hộ trồng dược liệu, tiêu Cùa, bếp Gà Cùa làm <strong>Thành viên Liên kết</strong> không cần góp 20tr vốn điều lệ; chỉ cần cung ứng sản phẩm/dịch vụ chuẩn để HTX bao tiêu &amp; dẫn khách, còn quyền biểu quyết chiến lược vẫn giữ trọn ở 10 thành viên sáng&nbsp;lập.</div>
+      </details>
+
+      <div id="faqAiProxyBox" class="faq-proxy-box">
+        <label class="field-label" for="faqCustomInput" style="font-size:0.86rem;">Hỏi thêm Trợ lý AI HTX (Cloudflare Proxy):</label>
+        <div style="display:flex; gap:0.4rem;">
+          <input type="text" id="faqCustomInput" class="text-input" style="min-height:40px; padding:0.45rem 0.7rem; font-size:0.9rem;" placeholder="Nhập câu hỏi ngắn...">
+          <button type="button" id="faqAskAiBtn" class="btn btn-primary" style="min-height:40px; padding:0 0.8rem;">Hỏi</button>
+        </div>
+        <div id="faqAiReply" style="margin-top:0.45rem; font-size:0.86rem; color:var(--text-secondary);"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 2-Step Confirmation Modal for Clearing Draft -->
   <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-dialog">
@@ -1774,6 +2151,18 @@
       var STORAGE_KEY_FONT = 'htx_camlo_v2_font_px';
       var STORAGE_KEY_THEME = 'htx_camlo_v2_theme';
       var SESSION_KEY_ZALO_HIDE = 'htx_camlo_v2_hide_zalo_tip';
+
+      // Configurable Endpoints (No API keys embedded in client code)
+      var DRIVE_UPLOAD_URL = "https://drive.google.com";
+      var AI_PROXY_URL = "";
+
+      var OCOP_STATUS_OPTIONS = [
+        'OCOP 3–4 sao & Có HĐĐT',
+        'Có HĐĐT (Chưa đăng ký OCOP)',
+        'Đạt chuẩn OCOP (Chưa có HĐĐT)',
+        'Cơ sở / HKD có giấy phép',
+        'Hộ SX truyền thống (Cần HTX hỗ trợ HĐĐT)'
+      ];
 
       var GROUPS = [
         {
@@ -2016,6 +2405,7 @@
         memberPhone: '',
         savedAt: '',
         answers: {}, // { "1": { text: "", chips: [] }, ... }
+        products: [], // Array of { name: "", price: "", status: "" }
         mergedBallots: [] // Array of normalized ballot objects for Director Mode
       };
 
@@ -2036,16 +2426,31 @@
       var fontIncBtn = document.getElementById('fontIncBtn');
       var sepiaToggleBtn = document.getElementById('sepiaToggleBtn');
       var printPdfBtn = document.getElementById('printPdfBtn');
+      var openGuideModalBtn = document.getElementById('openGuideModalBtn');
+      var guideModal = document.getElementById('guideModal');
+      var closeGuideModalBtn = document.getElementById('closeGuideModalBtn');
       var openResetModalBtn = document.getElementById('openResetModalBtn');
       var resetModal = document.getElementById('resetModal');
       var confirmResetCheckbox = document.getElementById('confirmResetCheckbox');
       var cancelResetBtn = document.getElementById('cancelResetBtn');
       var confirmResetBtn = document.getElementById('confirmResetBtn');
       var memberNameInput = document.getElementById('memberName');
+      var memberNameAlert = document.getElementById('memberNameAlert');
       var memberPhoneInput = document.getElementById('memberPhone');
       var memberNamePrint = document.getElementById('memberNamePrint');
       var memberPhonePrint = document.getElementById('memberPhonePrint');
       var questionsRoot = document.getElementById('questionsRoot');
+      var productListContainer = document.getElementById('productListContainer');
+      var productsPrintMirror = document.getElementById('productsPrintMirror');
+      var addProductBtn = document.getElementById('addProductBtn');
+      var driveUploadLink = document.getElementById('driveUploadLink');
+      var faqFabBtn = document.getElementById('faqFabBtn');
+      var faqPopup = document.getElementById('faqPopup');
+      var closeFaqBtn = document.getElementById('closeFaqBtn');
+      var faqAiProxyBox = document.getElementById('faqAiProxyBox');
+      var faqCustomInput = document.getElementById('faqCustomInput');
+      var faqAskAiBtn = document.getElementById('faqAskAiBtn');
+      var faqAiReply = document.getElementById('faqAiReply');
       var statMemberName = document.getElementById('statMemberName');
       var statAnsweredCount = document.getElementById('statAnsweredCount');
       var copyZaloBtn = document.getElementById('copyZaloBtn');
@@ -2481,6 +2886,93 @@
         memberPhonePrint.textContent = phoneVal || '(Chưa ghi SĐT)';
       }
 
+      // 3B. Member Products / Services Registration Management
+      function getValidProducts(list) {
+        var arr = Array.isArray(list) ? list : [];
+        var valid = [];
+        for (var i = 0; i < arr.length; i++) {
+          var item = arr[i] || {};
+          var nm = String(item.name || '').trim();
+          var pr = String(item.price || '').trim();
+          var st = String(item.status || '').trim();
+          if (nm || pr) {
+            valid.push({
+              name: nm || 'Sản phẩm chưa ghi tên',
+              price: pr || 'Chưa báo giá sỉ',
+              status: st || OCOP_STATUS_OPTIONS[0]
+            });
+          }
+        }
+        return valid;
+      }
+
+      function syncProductsPrintMirror() {
+        if (!productsPrintMirror) return;
+        var valid = getValidProducts(state.products);
+        if (valid.length === 0) {
+          productsPrintMirror.textContent = '(Chưa đăng ký sản phẩm / dịch vụ riêng)';
+          return;
+        }
+        var lines = [];
+        for (var i = 0; i < valid.length; i++) {
+          lines.push((i + 1) + '. ' + valid[i].name + ' — Giá sỉ: ' + valid[i].price + ' — Pháp lý: ' + valid[i].status);
+        }
+        productsPrintMirror.textContent = lines.join('\n');
+      }
+
+      function renderProductsList() {
+        if (!productListContainer) return;
+        if (!Array.isArray(state.products) || state.products.length === 0) {
+          productListContainer.innerHTML =
+            '<div class="product-empty-note">Chưa có sản phẩm/dịch vụ nào được thêm. Bấm <strong>+ Thêm sản phẩm</strong> nếu anh/chị có nguồn hàng OCOP, nông sản, dược liệu hoặc điểm ăn uống/lưu trú muốn liên kết cùng&nbsp;HTX.</div>';
+          syncProductsPrintMirror();
+          return;
+        }
+
+        var html = [];
+        for (var i = 0; i < state.products.length; i++) {
+          var p = state.products[i];
+          var optsHtml = [];
+          var matchedOpt = false;
+          for (var o = 0; o < OCOP_STATUS_OPTIONS.length; o++) {
+            var optVal = OCOP_STATUS_OPTIONS[o];
+            var sel = p.status === optVal ? ' selected' : '';
+            if (sel) matchedOpt = true;
+            optsHtml.push('<option value="' + escapeHtml(optVal) + '"' + sel + '>' + escapeHtml(optVal) + '</option>');
+          }
+          if (p.status && !matchedOpt) {
+            optsHtml.unshift('<option value="' + escapeHtml(p.status) + '" selected>' + escapeHtml(p.status) + '</option>');
+          }
+
+          html.push(
+            '<div class="product-row" data-prod-idx="' + i + '">' +
+              '<div class="product-row-head">' +
+                '<span class="product-row-badge">Sản phẩm / Dịch vụ #' + (i + 1) + '</span>' +
+                '<button type="button" class="product-remove-btn" data-remove-prod="' + i + '" title="Xóa dòng sản phẩm này">&times; Xóa</button>' +
+              '</div>' +
+              '<div class="product-fields-grid">' +
+                '<div>' +
+                  '<label class="field-label" style="font-size:0.86rem;" for="prod-name-' + i + '">Tên SP / Dịch vụ</label>' +
+                  '<input type="text" id="prod-name-' + i + '" class="text-input" data-prod-field="name" data-prod-idx="' + i + '" value="' + escapeHtml(p.name) + '" placeholder="VD: Cao Chè Vằng, Gà Cùa...">' +
+                '</div>' +
+                '<div>' +
+                  '<label class="field-label" style="font-size:0.86rem;" for="prod-price-' + i + '">Giá sỉ dự kiến cho HTX</label>' +
+                  '<input type="text" id="prod-price-' + i + '" class="text-input" data-prod-field="price" data-prod-idx="' + i + '" value="' + escapeHtml(p.price) + '" placeholder="VD: 85.000đ/hộp hoặc CK 20%">' +
+                '</div>' +
+                '<div>' +
+                  '<label class="field-label" style="font-size:0.86rem;" for="prod-status-' + i + '">Tình trạng OCOP / HĐĐT</label>' +
+                  '<select id="prod-status-' + i + '" class="text-input" data-prod-field="status" data-prod-idx="' + i + '">' +
+                    optsHtml.join('') +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        productListContainer.innerHTML = html.join('');
+        syncProductsPrintMirror();
+      }
+
       // 4. Auto-Save Draft to localStorage on every keystroke
       function saveDraftNow() {
         var now = new Date();
@@ -2491,7 +2983,8 @@
           memberPhone: state.memberPhone,
           savedAt: state.savedAt,
           savedTimeHHMM: timeStr,
-          answers: state.answers
+          answers: state.answers,
+          products: state.products
         };
         try {
           localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(payload));
@@ -2505,11 +2998,13 @@
         try {
           var raw = localStorage.getItem(STORAGE_KEY_DRAFT);
           if (!raw) {
+            renderProductsList();
             updateOverallProgress();
             return;
           }
           var parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') {
+            renderProductsList();
             updateOverallProgress();
             return;
           }
@@ -2539,20 +3034,151 @@
             }
           }
 
+          if (Array.isArray(parsed.products)) {
+            state.products = parsed.products.map(function (item) {
+              return {
+                name: String((item && item.name) || ''),
+                price: String((item && item.price) || ''),
+                status: String((item && item.status) || OCOP_STATUS_OPTIONS[0])
+              };
+            });
+          }
+
           if (parsed.savedTimeHHMM) {
             draftBadge.textContent = '✓ Đã lưu nháp lúc ' + parsed.savedTimeHHMM;
           }
         } catch (e) {}
+        renderProductsList();
         updateOverallProgress();
       }
 
       // 5. Bind Form Events & Scroll-Spy
       function bindFormAndNavigationEvents() {
+        if (driveUploadLink && DRIVE_UPLOAD_URL) {
+          driveUploadLink.href = DRIVE_UPLOAD_URL;
+        }
+
         memberNameInput.addEventListener('input', function () {
           state.memberName = memberNameInput.value;
+          if ((state.memberName || '').trim()) {
+            memberNameInput.classList.remove('is-error-highlight');
+            if (memberNameAlert) memberNameAlert.classList.remove('is-visible');
+          }
           updateOverallProgress();
           saveDraftNow();
         });
+
+        // Product Registration Events
+        addProductBtn.addEventListener('click', function () {
+          state.products.push({
+            name: '',
+            price: '',
+            status: OCOP_STATUS_OPTIONS[0]
+          });
+          renderProductsList();
+          saveDraftNow();
+          var newIdx = state.products.length - 1;
+          var nameField = document.getElementById('prod-name-' + newIdx);
+          if (nameField) nameField.focus();
+        });
+
+        productListContainer.addEventListener('input', function (ev) {
+          var target = ev.target;
+          var idxStr = target.getAttribute('data-prod-idx');
+          var field = target.getAttribute('data-prod-field');
+          if (idxStr === null || !field) return;
+          var idx = Number(idxStr);
+          if (!state.products[idx]) return;
+          state.products[idx][field] = target.value;
+          syncProductsPrintMirror();
+          saveDraftNow();
+        });
+
+        productListContainer.addEventListener('change', function (ev) {
+          var target = ev.target;
+          var idxStr = target.getAttribute('data-prod-idx');
+          var field = target.getAttribute('data-prod-field');
+          if (idxStr === null || !field) return;
+          var idx = Number(idxStr);
+          if (!state.products[idx]) return;
+          state.products[idx][field] = target.value;
+          syncProductsPrintMirror();
+          saveDraftNow();
+        });
+
+        productListContainer.addEventListener('click', function (ev) {
+          var rmBtn = ev.target.closest('[data-remove-prod]');
+          if (!rmBtn) return;
+          var idx = Number(rmBtn.getAttribute('data-remove-prod'));
+          if (!isNaN(idx) && idx >= 0 && idx < state.products.length) {
+            state.products.splice(idx, 1);
+            renderProductsList();
+            saveDraftNow();
+          }
+        });
+
+        // 3-Step Guide Modal Events
+        openGuideModalBtn.addEventListener('click', function () {
+          guideModal.classList.add('is-open');
+          closeGuideModalBtn.focus();
+        });
+
+        closeGuideModalBtn.addEventListener('click', function () {
+          guideModal.classList.remove('is-open');
+          if (!(state.memberName || '').trim()) {
+            memberNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function () { memberNameInput.focus(); }, 250);
+          }
+        });
+
+        guideModal.addEventListener('click', function (ev) {
+          if (ev.target === guideModal) {
+            guideModal.classList.remove('is-open');
+          }
+        });
+
+        // Floating Offline FAQ Popup Events (+ Optional Cloudflare Worker AI Proxy Hook)
+        if (AI_PROXY_URL && String(AI_PROXY_URL).trim()) {
+          faqAiProxyBox.classList.add('is-enabled');
+        }
+
+        faqFabBtn.addEventListener('click', function () {
+          var willOpen = !faqPopup.classList.contains('is-open');
+          if (willOpen) {
+            faqPopup.classList.add('is-open');
+            faqFabBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            faqPopup.classList.remove('is-open');
+            faqFabBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        closeFaqBtn.addEventListener('click', function () {
+          faqPopup.classList.remove('is-open');
+          faqFabBtn.setAttribute('aria-expanded', 'false');
+          faqFabBtn.focus();
+        });
+
+        if (faqAskAiBtn) {
+          faqAskAiBtn.addEventListener('click', function () {
+            if (!AI_PROXY_URL) return;
+            var qText = (faqCustomInput.value || '').trim();
+            if (!qText) return;
+            faqAiReply.textContent = 'Đang kết nối Trợ lý HTX...';
+            fetch(AI_PROXY_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ question: qText })
+            })
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                faqAiReply.textContent = String((d && (d.answer || d.reply)) || 'Đã nhận phản hồi.');
+              })
+              .catch(function () {
+                faqAiReply.textContent = 'Hiện chưa kết nối mạng hoặc Worker đang bảo trì. Vui lòng xem 6 câu hỏi chuẩn bên trên.';
+              });
+          });
+        }
 
         memberPhoneInput.addEventListener('input', function () {
           state.memberPhone = memberPhoneInput.value;
@@ -2609,8 +3235,17 @@
         });
 
         document.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape' && resetModal.classList.contains('is-open')) {
-            resetModal.classList.remove('is-open');
+          if (ev.key === 'Escape') {
+            if (resetModal.classList.contains('is-open')) {
+              resetModal.classList.remove('is-open');
+            }
+            if (guideModal.classList.contains('is-open')) {
+              guideModal.classList.remove('is-open');
+            }
+            if (faqPopup.classList.contains('is-open')) {
+              faqPopup.classList.remove('is-open');
+              faqFabBtn.setAttribute('aria-expanded', 'false');
+            }
           }
         });
 
@@ -2618,7 +3253,10 @@
           if (!confirmResetCheckbox.checked) return;
           state.memberName = '';
           state.memberPhone = '';
+          state.products = [];
           memberNameInput.value = '';
+          memberNameInput.classList.remove('is-error-highlight');
+          if (memberNameAlert) memberNameAlert.classList.remove('is-visible');
           memberPhoneInput.value = '';
           for (var i = 0; i < QUESTIONS.length; i++) {
             var key = String(QUESTIONS[i].id);
@@ -2630,6 +3268,7 @@
             }
             syncQuestionVisualState(QUESTIONS[i].id);
           }
+          renderProductsList();
           try {
             localStorage.removeItem(STORAGE_KEY_DRAFT);
           } catch (e) {}
@@ -2704,6 +3343,22 @@
           lines.push('');
         }
 
+        var validProds = getValidProducts(state.products);
+        lines.push('■ ĐĂNG KÝ SẢN PHẨM / DỊCH VỤ CỦA THÀNH VIÊN (' + validProds.length + ')');
+        if (validProds.length === 0) {
+          lines.push('SP: (Không đăng ký sản phẩm/dịch vụ riêng)');
+        } else {
+          for (var pIdx = 0; pIdx < validProds.length; pIdx++) {
+            var prd = validProds[pIdx];
+            lines.push(
+              'SP ' + (pIdx + 1) + ': ' +
+              prd.name.replace(/\r?\n+/g, ' ') +
+              ' | Giá sỉ: ' + prd.price.replace(/\r?\n+/g, ' ') +
+              ' | Pháp lý: ' + prd.status.replace(/\r?\n+/g, ' ')
+            );
+          }
+        }
+        lines.push('');
         lines.push('[HẾT PHIẾU KHẢO SÁT HTX CAM LỘ]');
         return lines.join('\n');
       }
@@ -2712,6 +3367,7 @@
         var name = (state.memberName || '').trim() || 'Chưa ghi tên';
         var phone = (state.memberPhone || '').trim() || 'Chưa ghi SĐT';
         var doneCount = countAnsweredQuestions(state.answers);
+        var validProds = getValidProducts(state.products);
         var items = [];
 
         for (var i = 0; i < QUESTIONS.length; i++) {
@@ -2738,6 +3394,7 @@
           },
           completedCount: doneCount,
           totalQuestions: 20,
+          registeredProducts: validProds,
           answers: items,
           zaloSummary: buildZaloSummaryText()
         };
@@ -2809,16 +3466,32 @@
 
       function bindExportActions() {
         copyZaloBtn.addEventListener('click', function () {
-          var summaryText = buildZaloSummaryText();
           var missingIdentity = !(state.memberName || '').trim();
+          if (missingIdentity) {
+            showFeedback(
+              exportFeedback,
+              '⚠️ Anh/chị chưa nhập Họ và tên thành viên! Hệ thống đang cuộn lên ô Họ tên để anh/chị điền tên trước khi Copy gửi Zalo.',
+              'warn'
+            );
+            memberNameInput.classList.add('is-error-highlight');
+            if (memberNameAlert) memberNameAlert.classList.add('is-visible');
+            memberNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function () {
+              memberNameInput.focus();
+            }, 320);
+            return;
+          }
+
+          var summaryText = buildZaloSummaryText();
 
           copyTextWithFallback(
             summaryText,
             function () {
-              var note = missingIdentity
-                ? '✓ Đã sao chép phiếu! (Lưu ý: Anh/chị chưa điền Họ tên ở đầu trang, nên điền tên để Giám đốc dễ tổng hợp).'
-                : '✓ Đã sao chép bản tóm tắt 20 câu! Anh/chị hãy mở nhóm Zalo HTX và bấm "Dán" (Paste) để gửi ngay.';
-              showFeedback(exportFeedback, note, missingIdentity ? 'warn' : 'success');
+              showFeedback(
+                exportFeedback,
+                '✓ Đã sao chép bản tóm tắt 20 câu & sản phẩm đăng ký! Anh/chị hãy mở nhóm Zalo HTX và bấm "Dán" (Paste) để gửi ngay.',
+                'success'
+              );
               manualCopyTextarea.value = summaryText;
             },
             function () {
@@ -2941,12 +3614,15 @@
           if (ansMap[String(c)]) completed++;
         }
 
+        var prodList = getValidProducts(parsed.registeredProducts || parsed.products || []);
+
         return {
           fullName: fullName || 'Thành viên (JSON)',
           phone: phone || 'Chưa rõ SĐT',
           source: 'JSON',
           completedCount: completed,
-          answersMap: ansMap
+          answersMap: ansMap,
+          products: prodList
         };
       }
 
@@ -2992,6 +3668,7 @@
           for (var q = 1; q <= 20; q++) {
             ansMap[String(q)] = '';
           }
+          var parsedProducts = [];
 
           var lines = block.split('\n');
           var currentQ = null;
@@ -3002,6 +3679,27 @@
             if (/^[-─═]{5,}$/.test(line)) continue;
             if (/^[■•]/.test(line) || /^(I|II|III|IV|V|VI|VII)\.\s+/i.test(line) || /^NHÓM\s+\d+/i.test(line)) {
               currentQ = null;
+              continue;
+            }
+
+            // Match Product registration lines "SP 1: Tên | Giá sỉ: ... | Pháp lý: ..."
+            var spMatch = line.match(/^SP\s*(\d+)?\s*:\s*(.*)$/i);
+            if (spMatch) {
+              currentQ = null;
+              var spRaw = (spMatch[2] || '').trim();
+              if (spRaw && !/^\(Không đăng ký/i.test(spRaw)) {
+                var spParts = spRaw.split(/\s*\|\s*/);
+                var spName = (spParts[0] || '').trim();
+                var spPrice = (spParts[1] || '').replace(/^Giá\s*sỉ\s*:\s*/i, '').trim();
+                var spStatus = (spParts[2] || '').replace(/^Pháp\s*lý\s*:\s*/i, '').trim();
+                if (spName) {
+                  parsedProducts.push({
+                    name: spName,
+                    price: spPrice || 'Chưa báo giá sỉ',
+                    status: spStatus || 'Chưa rõ OCOP/HĐĐT'
+                  });
+                }
+              }
               continue;
             }
 
@@ -3037,7 +3735,8 @@
             phone: phone,
             source: 'Zalo',
             completedCount: completed,
-            answersMap: ansMap
+            answersMap: ansMap,
+            products: parsedProducts
           });
         }
 
@@ -3086,6 +3785,28 @@
 
         out.push('');
         out.push('==================================================');
+        out.push('PHẦN TỔNG HỢP DANH MỤC SẢN PHẨM / DỊCH VỤ THÀNH VIÊN ĐĂNG KÝ CUNG ỨNG');
+        out.push('==================================================');
+        var totalProdsCount = 0;
+        for (var mp = 0; mp < count; mp++) {
+          var mb = state.mergedBallots[mp];
+          var bProds = Array.isArray(mb.products) ? mb.products : [];
+          if (bProds.length > 0) {
+            for (var bp = 0; bp < bProds.length; bp++) {
+              totalProdsCount++;
+              out.push(
+                '  ' + totalProdsCount + '. [' + mb.fullName + ' - ' + mb.phone + '] ' +
+                bProds[bp].name + ' | Giá sỉ dự kiến: ' + bProds[bp].price + ' | Pháp lý: ' + bProds[bp].status
+              );
+            }
+          }
+        }
+        if (totalProdsCount === 0) {
+          out.push('  (Chưa có thành viên nào kê khai sản phẩm/dịch vụ riêng trong đợt gộp này)');
+        }
+
+        out.push('');
+        out.push('==================================================');
         out.push('YÊU CẦU DÀNH CHO TRỢ LÝ CHIẾN LƯỢC GEMINI:');
         out.push('Từ khối dữ liệu thực tế của ' + count + ' thành viên sáng lập ở trên, hãy phân tích mức độ đồng thuận, chỉ ra các điểm cần biểu quyết chốt tại Đại hội thành lập (Điều lệ, Bộ máy nhân sự theo Điều 62 Luật HTX 2023, Hạn mức tài chính, Danh mục NCC OCOP/B2G, Mạng lưới E-Voucher 10% và 3 Định hướng đột phá AI/ESG/Thành viên liên kết) để hoàn thiện Bộ Hồ sơ Đại hội HTX Du lịch và Trải nghiệm Cam Lộ nhiệm kỳ 2027–2031.');
         out.push('[KẾT THÚC KHỐI DỮ LIỆU TỔNG HỢP HTX CAM LỘ]');
@@ -3106,9 +3827,11 @@
         var htmlParts = [];
         for (var i = 0; i < count; i++) {
           var b = state.mergedBallots[i];
+          var pCount = Array.isArray(b.products) ? b.products.length : 0;
+          var spSuffix = pCount > 0 ? ', ' + pCount + ' SP' : '';
           htmlParts.push(
             '<span class="member-tag">' +
-              '<span>' + (i + 1) + '. ' + escapeHtml(b.fullName) + ' (' + b.completedCount + '/20)</span>' +
+              '<span>' + (i + 1) + '. ' + escapeHtml(b.fullName) + ' (' + b.completedCount + '/20' + spSuffix + ')</span>' +
               '<span class="member-tag-src">' + escapeHtml(b.source) + '</span>' +
               '<button type="button" class="member-tag-del" data-remove-idx="' + i + '" title="Gỡ phiếu của ' + escapeHtml(b.fullName) + '">&times;</button>' +
             '</span>'
