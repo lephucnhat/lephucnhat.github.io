@@ -1163,3 +1163,19 @@
       }
     });
   })();
+
+  /* --- KAIZEN #5: VIETNAMESE AUDIO STORYTELLING FOR SENIORS --- */
+  (function initAudioNarrator() {
+    var speakBtn = document.getElementById('storySpeakBtn');
+    if (!speakBtn || !('speechSynthesis' in window)) return;
+    speakBtn.addEventListener('click', function () {
+      window.speechSynthesis.cancel();
+      var title = (document.getElementById('storyModalTitle') || {}).textContent || '';
+      var body = (document.getElementById('storyModalBody') || {}).textContent || '';
+      var exp = (document.getElementById('storyModalExp') || {}).textContent || '';
+      var utter = new SpeechSynthesisUtterance(title + '. ' + body + ' Trải nghiệm gợi ý: ' + exp);
+      utter.lang = 'vi-VN';
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+    });
+  })();
