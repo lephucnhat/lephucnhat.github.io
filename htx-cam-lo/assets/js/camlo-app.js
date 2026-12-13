@@ -1045,3 +1045,94 @@
       }
     }
   })();
+
+  /* --- KAIZEN #3: DOWNLOAD E-VOUCHER AS HIGH-DPI PNG IMAGE 1-TOUCH --- */
+  (function initVoucherPngDownload() {
+    var dlBtn = document.getElementById('downloadVoucherPngBtn');
+    if (!dlBtn) return;
+    dlBtn.addEventListener('click', function () {
+      var code = (document.getElementById('ticketCodeText') || {}).textContent || 'CL-2026-5G8';
+      var guest = (document.getElementById('ticketGuestText') || {}).textContent || 'Quý khách';
+      var dateStr = (document.getElementById('ticketDateText') || {}).textContent || '';
+      var spot = (document.getElementById('ticketSpotText') || {}).textContent || '';
+      var perk = (document.getElementById('ticketPerkText') || {}).textContent || '';
+
+      var canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 600;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) { window.print(); return; }
+
+      var grad = ctx.createLinearGradient(0, 0, 1080, 600);
+      grad.addColorStop(0, '#103B14');
+      grad.addColorStop(0.65, '#1B5E20');
+      grad.addColorStop(1, '#264F22');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 600);
+
+      ctx.strokeStyle = '#EEAE42';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(22, 22, 1036, 556);
+
+      ctx.fillStyle = '#FFE3B3';
+      ctx.font = 'bold 22px Segoe UI, Arial, sans-serif';
+      ctx.fillText('HTX DU LỊCH VÀ TRẢI NGHIỆM CAM LỘ • QUẢNG TRỊ', 56, 82);
+
+      ctx.fillStyle = '#FAF8F5';
+      ctx.font = 'bold 38px Segoe UI, Arial, sans-serif';
+      ctx.fillText('THẺ E-VOUCHER ƯU ĐÃI TRẢI NGHIỆM & OCOP', 56, 134);
+
+      ctx.fillStyle = '#C66900';
+      ctx.fillRect(56, 162, 290, 54);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 28px Segoe UI, Arial, sans-serif';
+      ctx.fillText('MÃ: ' + code, 76, 199);
+
+      ctx.fillStyle = '#FAF8F5';
+      ctx.font = '26px Segoe UI, Arial, sans-serif';
+      ctx.fillText('• Khách hàng: ' + guest, 56, 272);
+      ctx.fillText('• Ngày ghé thăm: ' + dateStr, 56, 318);
+      ctx.fillStyle = '#FFD07B';
+      ctx.font = 'bold 25px Segoe UI, Arial, sans-serif';
+      ctx.fillText('• Điểm áp dụng: ' + spot.slice(0, 48), 56, 366);
+
+      ctx.fillStyle = '#E8F3E9';
+      ctx.font = '23px Segoe UI, Arial, sans-serif';
+      ctx.fillText('🎁 ' + perk.slice(0, 68), 56, 442);
+      ctx.fillStyle = '#BFD0C1';
+      ctx.font = '20px Segoe UI, Arial, sans-serif';
+      ctx.fillText('Nguyên tắc 3 KHÔNG Luật Du lịch 2017 • Zalo HTX: 0905 090 245 • lephucnhat.vn/htx-cam-lo/', 56, 536);
+
+      // Render QR SVG onto right side of PNG card
+      var svgEl = document.querySelector('#ticketQrSvgHolder svg');
+      function triggerSave() {
+        try {
+          var link = document.createElement('a');
+          link.download = 'E-Voucher-HTX-Cam-Lo-' + code + '.png';
+          link.href = canvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        } catch (err) {
+          window.print();
+        }
+      }
+      if (svgEl) {
+        var xml = new XMLSerializer().serializeToString(svgEl);
+        var img = new Image();
+        img.onload = function () {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(806, 160, 212, 236);
+          ctx.drawImage(img, 822, 174, 180, 180);
+          ctx.fillStyle = '#103B14';
+          ctx.font = 'bold 16px Segoe UI, Arial, sans-serif';
+          ctx.fillText('QUÉT XÁC THỰC', 846, 382);
+          triggerSave();
+        };
+        img.onerror = triggerSave;
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+      } else {
+        triggerSave();
+      }
+    });
+  })();
