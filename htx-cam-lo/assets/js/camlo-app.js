@@ -1136,3 +1136,30 @@
       }
     });
   })();
+
+  /* --- KAIZEN #4: BILINGUAL VI / EN SWITCHER FOR ROUTE 9 INTERNATIONAL VISITORS --- */
+  (function initBilingualSwitcher() {
+    var btn = document.getElementById('langToggleBtn');
+    if (!btn) return;
+    var isEn = false;
+    var heroTitle = document.querySelector('.hero-title');
+    var heroLead = document.querySelector('.hero-lead');
+    var origTitleHtml = heroTitle ? heroTitle.innerHTML : '';
+    var origLeadHtml = heroLead ? heroLead.innerHTML : '';
+
+    btn.addEventListener('click', function () {
+      isEn = !isEn;
+      btn.setAttribute('aria-pressed', isEn ? 'true' : 'false');
+      btn.innerHTML = isEn ? '<span>🌐 VI</span>' : '<span>🌐 EN</span>';
+      document.documentElement.setAttribute('lang', isEn ? 'en' : 'vi');
+      if (heroTitle && heroLead) {
+        if (isEn) {
+          heroTitle.innerHTML = 'Touch the Red Basalt Soul — Live the <span class="accent-gold">5G+ Cua Valley Legend</span> &amp; Tan So Heritage';
+          heroLead.innerHTML = 'Right at the gateway of <strong>National Route 9 (East–West Corridor) &amp; North–South Expressway</strong>: explore King Ham Nghi’s 1885 Tan So Citadel, PRG 1973 Diplomatic Headquarters, ancient laterite wells, Cua 4-Star OCOP Pepper, and Dinh Son herbal extracts.';
+        } else {
+          heroTitle.innerHTML = origTitleHtml;
+          heroLead.innerHTML = origLeadHtml;
+        }
+      }
+    });
+  })();
