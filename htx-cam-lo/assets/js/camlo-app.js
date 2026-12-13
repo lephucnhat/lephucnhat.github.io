@@ -1013,3 +1013,35 @@
     boot();
   }
 })();
+
+  /* --- KAIZEN #1: MOBILE DOCK, SCROLL PROGRESS & MICRO-REVEAL --- */
+  (function initKaizenCycle1() {
+    var dockCart = document.getElementById('mobileDockCartBtn');
+    var topCart = document.getElementById('openCartBtn');
+    if (dockCart && topCart) {
+      dockCart.addEventListener('click', function () { topCart.click(); });
+    }
+    var bar = document.getElementById('kaizenProgressBar');
+    if (bar) {
+      window.addEventListener('scroll', function () {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + '%';
+      }, { passive: true });
+    }
+    if ('IntersectionObserver' in window) {
+      var targets = document.querySelectorAll('.section-head, .coop-law-card, .b2g-banner');
+      var revObs = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-revealed');
+            revObs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.12 });
+      for (var t = 0; t < targets.length; t++) {
+        targets[t].classList.add('kaizen-reveal');
+        revObs.observe(targets[t]);
+      }
+    }
+  })();
