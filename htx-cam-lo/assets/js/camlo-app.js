@@ -40,7 +40,7 @@
     hero_lead: 'From King Ham Nghi’s 1885 <strong>Tan So Resistance Citadel</strong> and the 1973 <strong>PRG Diplomatic Headquarters</strong> to ancient <strong>laterite wells</strong>, <strong>Cua royal chicken</strong>, <strong>4-Star OCOP Cua Pepper</strong>, and <strong>Dinh Son herbal extracts</strong> — experience authentic Quang Tri heritage in one unforgettable day.',
     hero_cta_1: '🧭 Explore 1-Day Heritage Trip',
     hero_cta_2: '🎁 Choose OCOP Gift Sets',
-    stat_1_num: '5G+ (8 Icons)',
+    stat_1_num: '5G+ (9 Icons)',
     stat_1_lbl: 'Indigenous Cua Valley culture & gastronomy',
     stat_2_num: '4-Star OCOP',
     stat_2_lbl: 'Cua Black Pepper & Dinh Son Herbal Craft',
@@ -52,15 +52,16 @@
     chip_map: '🗺️ 1-Day Map',
     chip_voucher: '🎟️ Free QR Voucher',
     chip_ocop: '🎁 03 OCOP Gift Sets',
+    chip_anhtu: '🌾 Anh Tu 22-Grain Cereal',
     chip_b2g: '🏛️ B2G VIP Quotes',
     chip_partner: '🤝 2023 Co-op Network',
     chip_faq: '❓ Quick FAQ',
     sec2_kicker: 'INDIGENOUS CULTURAL HERITAGE',
     sec2_title: 'The “5G+ Cua Valley” Legend — Tap Each G to Unlock Red Basalt Stories',
-    sec2_desc: 'Locals proudly celebrate the <strong>5Gs of Cua Valley</strong> (<em>Ancient Wells, Cua Chicken, Graceful Women, Basalt Rice, Cua Spices</em>). Our Cooperative expands this legacy with <strong>3 signature Gs</strong> (<em>Dinh Son Herbal Drops, National Citadels, Healing Hillside Breeze</em>).',
-    gtab_all: 'All 8 Cultural Icons (5G+)',
+    sec2_desc: 'Locals proudly celebrate the <strong>5Gs of Cua Valley</strong> (<em>Ancient Wells, Cua Chicken, Graceful Women, Basalt Rice, Cua Spices</em>). Our Cooperative expands this legacy with <strong>4 signature Gs</strong> (<em>Dinh Son Herbal Drops, National Citadels, Healing Hillside Breeze, Anh Tu Wholesome 22-Grain Harvest</em>).',
+    gtab_all: 'All 9 Cultural Icons (5G+)',
     gtab_core: '5 Traditional Cua Icons',
-    gtab_plus: '3 Expanded Icons (+)',
+    gtab_plus: '4 Expanded Icons (+)',
     gtab_hint: '💡 Tap any card to read its story, activity & linked specialty',
     chr_kicker: 'HISTORICAL DEPTH & RED BASALT MEMORY',
     chr_title: 'Three Golden Milestones Shaping Cam Lo — Cua Valley',
@@ -93,7 +94,17 @@
     ptab_all: 'All Specialties',
     ptab_gift: '🎁 03 Gift Sets',
     ptab_herbal: '🌿 Dinh Son Herbals',
-    ptab_spice: '🌶️ 4-Star Pepper & Farm',
+    ptab_spice: '🌾 Anh Tu Cereal & 4-Star Pepper',
+    anhtu_origin: '📍 Authentic Origin: Anh Tu Agricultural Workshop (Artisan Le Thi Anh Nga) — Bang Dong Hamlet, Cua Valley, Cam Lo, Quang Tri',
+    anhtu_kicker: 'SIGNATURE CUA VALLEY PRODUCT STORY • 22+ GOLDEN GRAINS',
+    anhtu_title: 'Anh Tu 22-Grain Artisanal Cereal — “Delicious by Nature, Honest from the Heart”',
+    anhtu_lead: 'Born on the fertile red basalt soil of Bang Dong Hamlet (Cua Valley, Cam Lo), Anh Tu 22-Grain Cereal blends sun-ripened indigenous heirloom beans with premium nuts — a heartfelt family promise of pure nourishment.',
+    anhtu_p1_title: '🔥 Delicious by Nature — Batch-by-Batch Fire Mastery',
+    anhtu_p1_body: 'True aroma needs zero artificial flavoring or refined sugar. Heirloom Cua green-heart black beans, red beans, mung beans, royal beans, sesame, and lotus seeds meet walnuts, macadamias, almonds, oats, and chia — each washed, sun-dried, and roasted in separate batches to peak golden fragrance before ultra-fine milling.',
+    anhtu_p2_title: '💚 Honest from the Heart — A Mother’s Pledge of Care',
+    anhtu_p2_body: 'Crafted by artisan Le Thi Anh Nga originally for elderly parents, growing children, and nursing mothers, every canister honors Three Truths: hand-sorted grade-1 local beans supporting Cua farmers, balanced plant-protein & Omega-3 nutrition with zero cheap fillers (ideal for seniors, vegans & blood-sugar care), and genuine hometown integrity.',
+    anhtu_btn_buy: '🛒 Order Anh Tu 22-Grain Cereal — 250.000đ',
+    anhtu_btn_voucher: '🎟️ Claim Bang Dong Visit E-Voucher (-5%)',
     market_sub: '🧺 Cam Lo Country Market — Individual Authentic Village Specialties',
     b2g_kicker: 'CONGRESS • CONFERENCE • DIPLOMATIC B2G & B2B GIFTING',
     b2g_title: 'Turnkey OCOP Gift Supply with Full Official VAT & Quality Certificates',
@@ -134,6 +145,7 @@
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd')
       .replace(/Đ/g, 'D')
+      .replace(/\s+/g, ' ')
       .toLowerCase()
       .trim();
   }
@@ -329,6 +341,10 @@
     var speakBtn = byId('storySpeakBtn');
     if (speakBtn) {
       speakBtn.textContent = '🔊 Nghe kể';
+    }
+    var anhTuSpeakBtn = byId('speakAnhTuStoryBtn');
+    if (anhTuSpeakBtn) {
+      anhTuSpeakBtn.textContent = '🔊 Nghe chuyện “Ngon từ Chất – Thật từ Tâm”';
     }
   }
 
@@ -1239,6 +1255,48 @@
           '(Gửi tới HTX Du lịch và Trải nghiệm Cam Lộ — Zalo 0905 090 245)'
         ].join('\n');
         openZaloWithCopy(msg, 'Đã sao chép yêu cầu Báo giá B2G! Đang chuyển tới Zalo HTX 0905 090 245.');
+      });
+    }
+
+    // Anh Tu 22-Grain Cereal Story Spotlight interactions
+    var addAnhTuBtn = byId('addAnhTuSpotlightBtn');
+    if (addAnhTuBtn) {
+      addAnhTuBtn.addEventListener('click', function () {
+        addToCart('ngu-coc-anh-tu', 1);
+        openCartDrawer();
+      });
+    }
+    var voucherAnhTuBtn = byId('voucherAnhTuBtn');
+    if (voucherAnhTuBtn) {
+      voucherAnhTuBtn.addEventListener('click', function () {
+        selectVoucherSpotAndScroll('spot-ngu-coc-anh-tu');
+      });
+    }
+    var speakAnhTuBtn = byId('speakAnhTuStoryBtn');
+    if (speakAnhTuBtn) {
+      speakAnhTuBtn.addEventListener('click', function () {
+        if (!('speechSynthesis' in window)) {
+          showToast('Trình duyệt hiện tại chưa hỗ trợ đọc giọng nói tự động.');
+          return;
+        }
+        if (state.isSpeaking) {
+          stopSpeaking();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        var heading = (byId('anhtuStoryHeading') || {}).textContent || '';
+        var p1 = (byId('anhtuPillar1Body') || {}).textContent || '';
+        var p2 = (byId('anhtuPillar2Body') || {}).textContent || '';
+        var utter = new SpeechSynthesisUtterance(
+          heading + '. Ngon từ chất: ' + p1 + ' Thật từ tâm: ' + p2
+        );
+        utter.lang = state.lang === 'en' ? 'en-US' : 'vi-VN';
+        utter.rate = 0.96;
+        utter.onend = function () { stopSpeaking(); };
+        utter.onerror = function () { stopSpeaking(); };
+        state.isSpeaking = true;
+        speakAnhTuBtn.textContent = '⏹️ Dừng nghe kể chuyện';
+        window.speechSynthesis.speak(utter);
       });
     }
   }

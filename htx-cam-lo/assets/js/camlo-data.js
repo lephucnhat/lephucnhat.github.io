@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var ASSET_VER = '?v=20261214b';
+  var ASSET_VER = '?v=20261215a';
 
   var MEDIA_CONFIG = {
     favicon: './assets/img/favicon.svg' + ASSET_VER,
@@ -24,7 +24,8 @@
     giftDiSanTanSo: './assets/img/gift-di-san-tan-so.webp' + ASSET_VER,
     ocopCaoDuocLieu: './assets/img/ocop-cao-duoc-lieu.webp' + ASSET_VER,
     ocopTieuCua: './assets/img/ocop-tieu-cua.webp' + ASSET_VER,
-    ocopDauEpLanh: './assets/img/ocop-dau-ep-lanh.webp' + ASSET_VER
+    ocopDauEpLanh: './assets/img/ocop-dau-ep-lanh.webp' + ASSET_VER,
+    ocopNguCocAnhTu: './assets/img/ocop-ngu-coc-anh-tu.webp' + ASSET_VER
   };
 
   var G_STORIES = [
@@ -139,6 +140,20 @@
       specialtyId: 'gift-hao-khi-duong-9',
       specialtyName: 'Trà Thảo Mộc Định Sơn & Bộ Quà Hào Khí Đường 9',
       voucherSpotId: 'spot-combo-toan-tuyen'
+    },
+    {
+      id: 'gieo-hat-lanh-anh-tu',
+      code: 'G9 • Mở rộng 5G+',
+      isExpanded: true,
+      title: 'Gieo Hạt Lành Anh Tú',
+      tagline: '“Ngon từ Chất – Thật từ Tâm” — Bản giao hưởng 22 thức hạt Bảng Đông',
+      mediaKey: 'ocopNguCocAnhTu',
+      summary: 'Kết tinh đậu quê đất đỏ bazan thôn Bảng Đông (vùng Cùa) cùng hạt quý dinh dưỡng, rang chín từng mẻ riêng biệt từ tâm người mẹ xứ Cùa.',
+      story: 'Tại thôn Bảng Đông (xã Cam Nghĩa – vùng Cùa, xã Cam Lộ), Cơ sở nông sản Anh Tú của chị Lê Thị Ánh Nga đã nâng tầm những mùa đậu đen xanh lòng, đậu đỏ, đậu xanh, đậu ngự, đậu quyên, mè sẻ do bà con canh tác trên đất đỏ bazan thành dòng Bột Ngũ Cốc 22 loại hạt trứ danh. Không hương liệu, không chất bảo quản, không độn bột: mỗi thức hạt được nhặt tay từng hạt lép, canh lửa rang riêng đúng độ chín vàng để giữ trọn vị “Ngon từ Chất” và chữ “Thật từ Tâm” hiếu thảo dành tặng người cao tuổi, mẹ bỉm sữa và mọi gia đình.',
+      experience: 'Ghé thăm không gian Bảng Đông – Vùng Cùa, tận mắt xem mẻ đậu quê rang mộc dậy hương và thưởng thức ly Ngũ cốc Anh Tú 22 hạt pha ấm sánh mịn.',
+      specialtyId: 'ngu-coc-anh-tu',
+      specialtyName: 'Bột Ngũ Cốc Anh Tú Đặc Biệt 22 Loại Hạt (250.000đ)',
+      voucherSpotId: 'spot-ngu-coc-anh-tu'
     }
   ];
 
@@ -248,6 +263,11 @@
       id: 'spot-khong-gian-tan-so',
       name: 'Trạm Trà Di sản & Quà tặng OCOP Tân Sở – Đường 9',
       perk: 'Tặng thiệp kể chuyện 5G+ Vùng Cùa + Giảm 5% Bộ quà OCOP lẻ tại quầy'
+    },
+    {
+      id: 'spot-ngu-coc-anh-tu',
+      name: 'Cơ sở Nông sản & Bột Ngũ Cốc Anh Tú (Thôn Bảng Đông – Vùng Cùa)',
+      perk: 'Mời thưởng thức 01 ly Ngũ cốc 22 hạt pha ấm miễn phí + Giảm 5% khi mua quà tại xưởng'
     }
   ];
 
@@ -305,10 +325,27 @@
       mediaKey: 'giftDiSanTanSo',
       items: [
         '01 Hũ Cao An Xoa Định Sơn thượng hạng & 01 Hũ Cao Đinh Lăng bồi bổ',
-        '01 Hộp Cao Cà Gai Leo Định Sơn đặc chế',
+        '01 Hộp Bột Ngũ Cốc Anh Tú 22 Loại Hạt Bảng Đông (hoặc Cao Cà Gai Leo đặc chế)',
         '01 Hũ Tiêu Sọ Cùa OCOP 4 Sao tuyển chọn thủ công (180g)',
         '01 Chai Dầu Mè Đen Ép Lạnh dưỡng sinh xứ Cùa (350ml)',
         '01 Hộp Trà Thảo Mộc Hoàng Cung & Ấn phẩm văn hóa Tân Sở – Vua Hàm Nghi'
+      ]
+    },
+    {
+      id: 'ngu-coc-anh-tu',
+      category: 'spice',
+      isGiftSet: false,
+      isVip: true,
+      badge: 'Ngon từ Chất • Thật từ Tâm',
+      title: 'Bột\u00A0Ngũ\u00A0Cốc Anh\u00A0Tú Đặc\u00A0Biệt 22\u00A0Loại\u00A0Hạt (500g)',
+      retailPrice: 250000,
+      wholesalePrice: 225000,
+      wholesaleMinQty: 15,
+      wholesaleLabel: 'Sỉ HTX / B2G ≥ 15 hộp: 225.000đ',
+      mediaKey: 'ocopNguCocAnhTu',
+      items: [
+        '22+ thức hạt vàng: Đậu đen xanh lòng, đậu đỏ, đậu xanh, đậu ngự, đậu quyên, mè sẻ Bảng Đông – Vùng Cùa cùng óc chó, mắc ca, hạnh nhân, hạt sen, yến mạch, hạt chia',
+        'Rang mộc tách mẻ đúng độ lửa, nghiền siêu mịn 0% chất bảo quản — bồi bổ người lớn tuổi, lợi sữa mẹ sau sinh, tốt cho tim mạch & người ăn kiêng (CS Lê Thị Ánh Nga)'
       ]
     },
     {
