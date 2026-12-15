@@ -1,28 +1,30 @@
 /* ==========================================================================
-   HTX DU LỊCH VÀ TRẢI NGHIỆM CAM LỘ — MEDIA_CONFIG & CULTURAL DATA V1.0
-   Centralized MEDIA_CONFIG (0 link 404) • 5G+ Vùng Cùa • OCOP • Luật HTX 2023
+   HTX DU LỊCH VÀ TRẢI NGHIỆM CAM LỘ — MEDIA_CONFIG & CULTURAL DATA V1.2
+   Centralized MEDIA_CONFIG (0 link 404, cache-busted) • 5G+ Vùng Cùa • OCOP
    ========================================================================== */
 (function () {
   'use strict';
 
+  var ASSET_VER = '?v=20261214b';
+
   var MEDIA_CONFIG = {
-    favicon: './assets/img/favicon.svg',
-    ogBanner: './assets/img/og-htx-cam-lo.webp',
-    heroValley: './assets/img/hero-cam-lo-valley.webp',
-    g1GiengCua: './assets/img/g1-gieng-cua.webp',
-    g2GaCua: './assets/img/g2-ga-cua.webp',
-    g3GaiCua: './assets/img/g3-gai-cua.webp',
-    g4GaoCua: './assets/img/g4-gao-cua.webp',
-    g5GiaViCua: './assets/img/g5-gia-vi-cua.webp',
-    g6GiotCaoDinhSon: './assets/img/g6-giot-cao-dinh-son.webp',
-    g7GiaQuocTanSo: './assets/img/g7-gia-quoc-tan-so.webp',
-    g8GioDoiChuaLanh: './assets/img/g8-gio-doi-chua-lanh.webp',
-    giftHaoKhiDuong9: './assets/img/gift-hao-khi-duong-9.webp',
-    giftTinhHoaDatCua: './assets/img/gift-tinh-hoa-dat-cua.webp',
-    giftDiSanTanSo: './assets/img/gift-di-san-tan-so.webp',
-    ocopCaoDuocLieu: './assets/img/ocop-cao-duoc-lieu.webp',
-    ocopTieuCua: './assets/img/ocop-tieu-cua.webp',
-    ocopDauEpLanh: './assets/img/ocop-dau-ep-lanh.webp'
+    favicon: './assets/img/favicon.svg' + ASSET_VER,
+    ogBanner: './assets/img/og-htx-cam-lo.webp' + ASSET_VER,
+    heroValley: './assets/img/hero-cam-lo-valley.webp' + ASSET_VER,
+    g1GiengCua: './assets/img/g1-gieng-cua.webp' + ASSET_VER,
+    g2GaCua: './assets/img/g2-ga-cua.webp' + ASSET_VER,
+    g3GaiCua: './assets/img/g3-gai-cua.webp' + ASSET_VER,
+    g4GaoCua: './assets/img/g4-gao-cua.webp' + ASSET_VER,
+    g5GiaViCua: './assets/img/g5-gia-vi-cua.webp' + ASSET_VER,
+    g6GiotCaoDinhSon: './assets/img/g6-giot-cao-dinh-son.webp' + ASSET_VER,
+    g7GiaQuocTanSo: './assets/img/g7-gia-quoc-tan-so.webp' + ASSET_VER,
+    g8GioDoiChuaLanh: './assets/img/g8-gio-doi-chua-lanh.webp' + ASSET_VER,
+    giftHaoKhiDuong9: './assets/img/gift-hao-khi-duong-9.webp' + ASSET_VER,
+    giftTinhHoaDatCua: './assets/img/gift-tinh-hoa-dat-cua.webp' + ASSET_VER,
+    giftDiSanTanSo: './assets/img/gift-di-san-tan-so.webp' + ASSET_VER,
+    ocopCaoDuocLieu: './assets/img/ocop-cao-duoc-lieu.webp' + ASSET_VER,
+    ocopTieuCua: './assets/img/ocop-tieu-cua.webp' + ASSET_VER,
+    ocopDauEpLanh: './assets/img/ocop-dau-ep-lanh.webp' + ASSET_VER
   };
 
   var G_STORIES = [
@@ -148,8 +150,8 @@
       time: '08:00 – 09:30',
       title: 'Di tích Quốc gia đặc biệt Trụ sở Chính phủ CMLT CHMNVN',
       desc: 'Khởi hành ngay giao điểm Quốc lộ 9 – Cao tốc Bắc Nam. Tham quan “Thủ phủ Ngoại giao” giai đoạn 1973–1975, nhà làm việc Chính phủ, khu tiếp đón các nguyên thủ và đại sứ quốc tế.',
-      mapX: 520,
-      mapY: 118,
+      mapX: 556,
+      mapY: 122,
       shortMapLabel: '1. Trụ sở CP CMLT',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tru+so+Chinh+phu+Cach+mang+lam+thoi+Cam+Lo+Quang+Tri',
       voucherSpotId: 'spot-combo-toan-tuyen'
@@ -161,8 +163,8 @@
       time: '09:45 – 11:15',
       title: 'Thành Tân Sở & Đền thờ Vua Hàm Nghi',
       desc: 'Tiến vào thung lũng đất đỏ vùng Cùa, dâng hương tại Đền thờ Vua Hàm Nghi, tìm hiểu hệ thống lũy tre Sơn phòng Tân Sở và bối cảnh ra đời Chiếu Cần Vương lịch sử ngày 13/7/1885.',
-      mapX: 255,
-      mapY: 225,
+      mapX: 248,
+      mapY: 215,
       shortMapLabel: '2. Thành Tân Sở',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Di+tich+Thanh+Tan+So+Cam+Chinh+Cam+Lo+Quang+Tri',
       voucherSpotId: 'spot-khong-gian-tan-so'
@@ -174,8 +176,8 @@
       time: '11:20 – 12:00',
       title: 'Giếng Cổ Đá Ong Mai Lộc (Giếng Cùa Trăm Năm)',
       desc: 'Dừng chân bên Giếng Cây Thị – Giếng Cây Bàng xếp bằng đá ong tự nhiên đáy lót gỗ trai, cảm nhận dòng nước mát lành nuôi dưỡng bao thế hệ người dân xứ Cùa.',
-      mapX: 175,
-      mapY: 280,
+      mapX: 126,
+      mapY: 274,
       shortMapLabel: '3. Giếng Cổ Cùa',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gieng+co+vung+Cua+Cam+Chinh+Cam+Lo+Quang+Tri',
       voucherSpotId: 'spot-vuon-tieu-gieng-co'
@@ -187,8 +189,8 @@
       time: '12:10 – 14:00',
       title: 'Thưởng Thức Mâm Cơm Di Sản: Gà Cùa – Gạo Cùa – Muối Tiêu',
       desc: 'Nghỉ trưa dưới bóng vườn mát, thưởng thức Gà Cùa “ngày ăn mối, tối ngủ cây” nướng than hoa, cơm Gạo Cùa nấu nước giếng cổ, rau vườn xào dầu lạc ép lạnh và nước chè vằng thanh nhiệt.',
-      mapX: 295,
-      mapY: 305,
+      mapX: 256,
+      mapY: 322,
       shortMapLabel: '4. Ẩm thực Gà Cùa',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Am+thuc+Ga+Cua+Cam+Nghia+Cam+Lo+Quang+Tri',
       voucherSpotId: 'spot-am-thuc-ga-cua'
@@ -200,8 +202,8 @@
       time: '14:15 – 15:30',
       title: 'Làng Nghề Nấu Cao Dược Liệu Định Sơn',
       desc: 'Tham quan quy trình chiết xuất và cô đặc chân không Cao chè vằng, Cao cà gai leo, Cao an xoa, Cao đinh lăng; thưởng trà thảo mộc ấm bụng và nghe câu chuyện làm giàu bền vững từ cây thuốc Nam.',
-      mapX: 430,
-      mapY: 210,
+      mapX: 432,
+      mapY: 196,
       shortMapLabel: '5. Cao Định Sơn',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lang+nghe+cao+duoc+lieu+Dinh+Son+Cam+Nghia+Cam+Lo+Quang+Tri',
       voucherSpotId: 'spot-lang-nghe-dinh-son'
@@ -213,8 +215,8 @@
       time: '15:45 – 17:15',
       title: 'Vườn Hồ Tiêu Cùa OCOP 4 Sao & Trạm Quà Biếu Cửa Ngõ QL9',
       desc: 'Check-in những hàng tiêu xanh mướt trên đất đỏ bazan, đón gió đồi Trường Sơn và tự tay chọn các Bộ Quà OCOP (Hào Khí Đường 9, Tinh Hoa Đất Cùa, Di Sản Tân Sở) trước khi kết nối về lại Quốc lộ 9 / Cao tốc Bắc – Nam.',
-      mapX: 365,
-      mapY: 270,
+      mapX: 396,
+      mapY: 286,
       shortMapLabel: '6. Vườn Tiêu OCOP',
       mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ho+tieu+Cua+Cam+Nghia+Cam+Lo+Quang+Tri',
       voucherSpotId: 'spot-vuon-tieu-gieng-co'
@@ -256,7 +258,7 @@
       isGiftSet: true,
       isVip: false,
       badge: 'Bộ Quà Hội Nghị • Bán chạy',
-      title: 'Bộ Quà OCOP “Hào Khí Đường 9”',
+      title: 'Bộ\u00A0Quà OCOP “Hào\u00A0Khí Đường\u00A09”',
       retailPrice: 350000,
       wholesalePrice: 320000,
       wholesaleMinQty: 30,
@@ -275,7 +277,7 @@
       isGiftSet: true,
       isVip: false,
       badge: 'Bộ Quà Doanh Nghiệp • OCOP 4 Sao',
-      title: 'Bộ Quà OCOP “Tinh Hoa Đất Cùa”',
+      title: 'Bộ\u00A0Quà OCOP “Tinh\u00A0Hoa Đất\u00A0Cùa”',
       retailPrice: 650000,
       wholesalePrice: 600000,
       wholesaleMinQty: 20,
@@ -295,7 +297,7 @@
       isGiftSet: true,
       isVip: true,
       badge: 'Quà Tặng Ngoại Giao VIP',
-      title: 'Bộ Quà Thượng Phẩm “Di Sản Tân Sở”',
+      title: 'Bộ\u00A0Quà Thượng\u00A0Phẩm “Di\u00A0Sản Tân\u00A0Sở”',
       retailPrice: 1250000,
       wholesalePrice: 1150000,
       wholesaleMinQty: 10,
