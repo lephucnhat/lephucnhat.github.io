@@ -1625,3 +1625,36 @@
     boot();
   }
 })();
+
+  /* --- KAIZEN: CTRL+K QUICK SEARCH & LIVE B2G BUDGET ESTIMATOR --- */
+  (function initCtrlKAndB2gEstimator() {
+    var searchEl = document.getElementById('ocopSearchInput');
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        if (searchEl) {
+          e.preventDefault();
+          searchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          searchEl.focus();
+        }
+      }
+    });
+
+    var pkgSel = document.getElementById('b2gPackageSelect');
+    var qtyInp = document.getElementById('b2gQtyInput');
+    var estBox = document.getElementById('b2gLiveEstimate');
+    function updateEst() {
+      if (!pkgSel || !qtyInp || !estBox) return;
+      var q = parseInt((qtyInp.value || '50').replace(/\D/g, ''), 10) || 50;
+      var val = pkgSel.value;
+      var retail = 350000, ws = 320000, minQ = 30;
+      if (val.indexOf('600.000') !== -1) { retail = 650000; ws = 600000; minQ = 20; }
+      else if (val.indexOf('1.150.000') !== -1) { retail = 1250000; ws = 1150000; minQ = 10; }
+      var unit = q >= minQ ? ws : retail;
+      var total = unit * q;
+      var save = Math.max(0, (retail - unit) * q);
+      estBox.textContent = '💡 Ước tính ' + q + ' bộ: ' + total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ' +
+        (save > 0 ? ' (Tiết kiệm sỉ: ' + save.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ)' : '');
+    }
+    if (pkgSel) pkgSel.addEventListener('change', updateEst);
+    if (qtyInp) qtyInp.addEventListener('input', updateEst);
+  })();
