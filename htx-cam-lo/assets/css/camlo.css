@@ -1031,9 +1031,13 @@ html[data-theme="warm-sepia"] .site-header {
   position: absolute;
   top: 12px;
   right: 12px;
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: rgba(150, 78, 0, 0.95);
   color: #FFFFFF;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 700;
   padding: 5px 12px;
   border-radius: 999px;
@@ -1084,11 +1088,134 @@ html[data-theme="warm-sepia"] .site-header {
   grid-template-columns: 1fr auto;
   gap: 8px;
 }
+.product-story-btn {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--cl-forest);
+  background: var(--cl-forest-soft);
+  color: var(--cl-forest-dark);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.product-story-btn:hover {
+  background: var(--cl-forest);
+  border-style: solid;
+  color: #FFFFFF;
+}
+.producer-credit {
+  font-size: 0.82rem;
+  color: var(--cl-forest-dark);
+  font-weight: 700;
+  background: var(--cl-forest-soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* === DANH THẮNG DU LỊCH CAM LỘ & RADAR LỊCH CHỢ PHIÊN TIỂU TRƯỜNG AN === */
+.lunar-market-bar {
+  background: linear-gradient(135deg, #103B14 0%, #1F6326 60%, #7C4408 100%);
+  color: #FAF8F5;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  border: 1.5px solid #EEAE42;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--cl-shadow);
+}
+.lunar-market-badge {
+  background: #C66900;
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  gap: 22px;
+}
+.dest-card {
+  background: var(--cl-surface);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  overflow: hidden;
+  box-shadow: var(--cl-shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cl-shadow-lg);
+}
+.dest-media {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  background: var(--cl-forest-dark);
+}
+.dest-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dest-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.dest-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--cl-border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.route-switcher-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.route-switch-btn {
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--cl-forest);
+  background: var(--cl-surface);
+  color: var(--cl-forest-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.route-switch-btn[aria-selected="true"] {
+  background: var(--cl-forest-dark);
+  border-color: var(--cl-forest-dark);
+  color: #FFE3B3;
+}
 
 .market-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr));
+  gap: 22px;
 }
 
 /* === STORY SPOTLIGHT: BỘT NGŨ CỐC ANH TÚ (NGON TỪ CHẤT - THẬT TỪ TÂM) === */

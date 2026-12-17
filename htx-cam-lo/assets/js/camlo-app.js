@@ -1,6 +1,7 @@
 /* ==========================================================================
-   HTX DU LỊCH VÀ TRẢI NGHIỆM CAM LỘ — INTERACTIVE CONTROLLER V1.2 (PATCHED)
-   Strict IIFE • Zero Orphan Variables • Full VI/EN Bilingual • Wrapped PNG Card
+   HTX DU LỊCH VÀ TRẢI NGHIỆM CAM LỘ — INTERACTIVE CONTROLLER V2.0
+   10G Stories • 8 Landmarks & Lunar Market Radar • 2 Routes • 16 OCOP Stories
+   Strict IIFE • Zero Orphan Variables • Accessible WAI-ARIA • Zalo WebView Safe
    ========================================================================== */
 (function () {
   'use strict';
@@ -15,7 +16,10 @@
   var state = {
     lang: 'vi',
     gFilter: 'all',
-    activeStoryIndex: 0,
+    destFilter: 'all',
+    modalMode: 'g',
+    activeModalIndex: 0,
+    routeMode: 'core',
     sessionFilter: 'all',
     selectedStopId: 'stop-1',
     productCategory: 'all',
@@ -27,59 +31,67 @@
 
   var EN_DICT = {
     brand_name: 'Cam Lo Tourism & Experience Co-op',
-    brand_sub: '5G+ Cua Valley • Tan So • Quang Tri OCOP',
-    nav_5g: '5G+ Legend',
-    nav_journey: '1-Day Itinerary',
+    brand_sub: 'Tieu Truong An • 10G Cua Valley • 5-Star OCOP',
+    nav_5g: '10G Heritage',
+    nav_dest: '8 Landmarks',
+    nav_journey: 'Route Map',
     nav_voucher: 'E-Voucher',
-    nav_ocop: 'OCOP Gifts',
-    nav_partner: 'Co-op Partners',
+    nav_ocop: '5★ OCOP Shop',
     btn_sepia: 'Sepia',
     btn_cart: 'Cart',
-    hero_eyebrow: 'Cam Lo Commune, Quang Tri • Route 9 × North–South Expressway Gateway',
-    hero_title: 'Touch the Red Basalt Soul — Live the <span class="accent-gold">5G+ Cua Valley Legend</span> &amp; Tan&nbsp;So Heritage',
-    hero_lead: 'From King Ham Nghi’s 1885 <strong>Tan So Resistance Citadel</strong> and the 1973 <strong>PRG Diplomatic Headquarters</strong> to ancient <strong>laterite wells</strong>, <strong>Cua royal chicken</strong>, <strong>4-Star OCOP Cua Pepper</strong>, and <strong>Dinh Son herbal extracts</strong> — experience authentic Quang Tri heritage in one unforgettable day.',
-    hero_cta_1: '🧭 Explore 1-Day Heritage Trip',
-    hero_cta_2: '🎁 Choose OCOP Gift Sets',
-    stat_1_num: '5G+ (9 Icons)',
-    stat_1_lbl: 'Indigenous Cua Valley culture & gastronomy',
-    stat_2_num: '4-Star OCOP',
-    stat_2_lbl: 'Cua Black Pepper & Dinh Son Herbal Craft',
+    hero_eyebrow: 'Cam Lo Commune, Quang Tri • 500-Year “Tieu Truong An” Port × Route 9 – Expressway',
+    hero_title: 'Red Basalt Homeland of <span class="accent-gold">10G Cua Valley Heritage</span>, Tan So Citadel &amp; National 5-Star&nbsp;OCOP',
+    hero_lead: 'Explore the 500-year <strong>“Tieu Truong An” Riverside Market</strong>, King Ham Nghi’s <strong>Tan So Citadel (1885)</strong>, <strong>1973 PRG Diplomatic HQ</strong>, Vietnam’s tallest 38m <strong>Giac Nhien Relic Stupa</strong>, and 60ha <strong>Nghia Hy Lake</strong> — home to US-exported <strong>5-Star OCOP An Xuan Herbals</strong>, <strong>Anh Tu 22-Grain Cereal</strong>, <strong>4-Star Cua Pepper</strong>, and <strong>Dinh Son Extracts</strong>.',
+    hero_cta_1: '🧭 Explore 8 Cam Lo Landmarks',
+    hero_cta_2: '🎁 3-to-5 Star OCOP Market',
+    stat_1_num: '10G & 8 Sights',
+    stat_1_lbl: 'Tieu Truong An • Tan So • 38m Stupa • 60ha Lake',
+    stat_2_num: '5★ National OCOP',
+    stat_2_lbl: '16 authentic specialties: An Xuan • Anh Tu • Dinh Son',
     stat_3_num: '3-NO Pledge',
     stat_3_lbl: 'Transparent E-Voucher (2017 Tourism Law)',
-    hero_cap_left: '📍 Gateway to East–West Economic Corridor (QL9)',
+    hero_cap_left: '📍 Gateway of East–West Economic Corridor (QL9) & North–South Expressway',
     hero_cap_right: '🎟️ Claim -5% E-Voucher →',
-    chip_5g: '✨ 5G+ Legend',
-    chip_map: '🗺️ 1-Day Map',
+    chip_5g: '✨ 10G Legend',
+    chip_dest: '🏯 8 Landmarks & Market',
+    chip_map: '🗺️ 2-Route Map',
     chip_voucher: '🎟️ Free QR Voucher',
-    chip_ocop: '🎁 03 OCOP Gift Sets',
+    chip_ocop: '⭐ 3–5★ OCOP Market',
     chip_anhtu: '🌾 Anh Tu 22-Grain Cereal',
     chip_b2g: '🏛️ B2G VIP Quotes',
-    chip_partner: '🤝 2023 Co-op Network',
-    chip_faq: '❓ Quick FAQ',
-    sec2_kicker: 'INDIGENOUS CULTURAL HERITAGE',
-    sec2_title: 'The “5G+ Cua Valley” Legend — Tap Each G to Unlock Red Basalt Stories',
-    sec2_desc: 'Locals proudly celebrate the <strong>5Gs of Cua Valley</strong> (<em>Ancient Wells, Cua Chicken, Graceful Women, Basalt Rice, Cua Spices</em>). Our Cooperative expands this legacy with <strong>4 signature Gs</strong> (<em>Dinh Son Herbal Drops, National Citadels, Healing Hillside Breeze, Anh Tu Wholesome 22-Grain Harvest</em>).',
-    gtab_all: 'All 9 Cultural Icons (5G+)',
+    sec2_kicker: 'INDIGENOUS CULTURAL CODE',
+    sec2_title: 'From “5G Cua Valley” Folklore to the Complete 10G Cam Lo Heritage',
+    sec2_desc: 'Expanding the beloved <strong>5Gs of Cua Valley</strong> (<em>Ancient Wells, Cua Chicken, Graceful Artisans, Basalt Rice &amp; Song Noodles, Cua Spices</em>) with <strong>5 signature pillars</strong> (<em>5-Star Herbal Drops, National Citadels, Nghia Hy Lake Breeze, Anh Tu 22-Grain Harvest, Tieu Truong An Ancient Trade</em>).',
+    gtab_all: 'All 10 Cultural Pillars (5G+)',
     gtab_core: '5 Traditional Cua Icons',
-    gtab_plus: '4 Expanded Icons (+)',
-    gtab_hint: '💡 Tap any card to read its story, activity & linked specialty',
-    chr_kicker: 'HISTORICAL DEPTH & RED BASALT MEMORY',
-    chr_title: 'Three Golden Milestones Shaping Cam Lo — Cua Valley',
-    chr_desc: 'Every inch of red basalt soil at the Route 9 gateway preserves heroic national history alongside thriving OCOP herbal and pepper craftsmanship.',
-    sec3_kicker: 'CURATED ITINERARY & INTERACTIVE MAP',
-    sec3_title: '1-Day Cam Lo Heritage Journey: From Historic Citadels to Green Wellness',
-    sec3_desc: 'Seamless access from the <strong>North–South Expressway × Route 9</strong> junction: national monuments in the morning, ancient wells &amp; roasted Cua chicken at noon, Dinh Son herbal craft &amp; 4-star pepper hills in the afternoon.',
-    stab_all: 'Full Day (6 Stops)',
-    stab_morning: '🌅 Morning: National Relics',
-    stab_noon: '🍲 Noon: Ancient Well & Cuisine',
-    stab_afternoon: '🌿 Afternoon: Herbs & Pepper',
-    map_heading: '🗺️ Cam Lo Heritage Interactive Map',
+    gtab_plus: '5 Expanded Pillars (+)',
+    gtab_hint: '💡 Tap any card to read & listen to its authentic origin story',
+    dest_kicker: 'DESTINATION GUIDE FROM PREHISTORY TO MODERNITY',
+    dest_title: '08 Must-Visit Landmarks & Scenic Destinations in Cam Lo',
+    dest_desc: 'Discover the 500-year Tieu Truong An lunar market along Hieu River, Vietnam’s tallest 38m Buddhist relic stupa, Princess Huyen Tran Shrine, prehistoric Hang Doi karst cave, and the emerald 60ha Nghia Hy Lake.',
+    dtab_all: 'All 8 Destinations',
+    dtab_heritage: '🏛️ History & Ancient Market',
+    dtab_spiritual: '🪷 Spiritual & Archaeology',
+    dtab_eco: '🏞️ Eco-Lake & Craft Villages',
+    chr_kicker: 'A MILLENNIUM OF CAM LO MEMORY',
+    chr_title: 'Four Cultural Strata Shaping Cam Lo — Cua Valley',
+    chr_desc: 'From 14th-century frontier opening and 17th-century river trade to royal resistance, international diplomacy, and US-exported 5-Star OCOP bio-agriculture.',
+    sec3_kicker: 'FLEXIBLE ITINERARIES & INTERACTIVE DIGITAL MAP',
+    sec3_title: '02 Curated Cam Lo Journeys: 1-Day Highlights & Extended Cultural-Eco Route',
+    sec3_desc: 'Choose <strong>Route A (1-Day Core Heritage: PRG HQ – Tan So – 5G Cua Valley – Dinh Son)</strong> or <strong>Route B (Extended Discovery: Tieu Truong An Market – 38m Stupa – Huyen Tran Shrine – Karst Cave – Nghia Hy Lake)</strong>.',
+    route_a: '🧭 Route A: 1-Day Core Heritage (PRG HQ – Tan So – 5G Cua Valley – Dinh Son)',
+    route_b: '🌿 Route B: Extended Cultural & Eco (Ancient Market – 38m Stupa – Huyen Tran – 60ha Lake)',
+    stab_all: 'Full Route (6 Stops)',
+    stab_morning: '🌅 Morning',
+    stab_noon: '🍲 Midday',
+    stab_afternoon: '🌿 Afternoon',
+    map_heading: '🗺️ Cam Lo Interactive Tourism Map',
     map_hint: 'Click pins (1–6) on the map to inspect',
     sec4_kicker: 'TRANSPARENT EXPERIENCE FUNNEL (10% PARTNER SERVICE MODEL)',
     sec4_title: '1-Touch E-Voucher Station — Instant Personal QR Code',
-    sec4_desc: 'Select your destination to generate a free digital E-Voucher (<strong>Complimentary Dinh Son welcome herbal tea &amp; 5% direct discount</strong> at member gardens &amp; workshops).',
+    sec4_desc: 'Select your destination to generate a free digital E-Voucher (<strong>Complimentary welcome herbal tea / 22-grain cereal &amp; 5% direct discount</strong> at member gardens &amp; OCOP workshops).',
     vform_heading: '📝 Claim Your Free Digital E-Voucher',
-    vform_lbl_spot: '1. Choose partner garden / heritage stop',
+    vform_lbl_spot: '1. Choose partner garden / OCOP workshop',
     vform_lbl_name: '2. Your full name *',
     vform_lbl_phone: '3. Phone / Zalo / WhatsApp *',
     vform_lbl_date: '4. Planned visit date',
@@ -88,35 +100,36 @@
     three_no_title: '🛡️ “3-NO Transparency Pledge” (Vietnam Tourism Law 2017)',
     vticket_heading: '🎫 Your Official Digital E-Voucher',
     vticket_valid: '100% Valid at Member Stops',
-    sec5_kicker: 'AUTHENTIC OCOP SPECIALTIES & DIPLOMATIC B2G GIFTS',
-    sec5_title: 'Showroom: 03 Heritage OCOP Gift Sets &amp; Cua – Dinh Son Market',
-    sec5_desc: 'Curated from vacuum-concentrated <strong>Dinh Son Herbal Extracts</strong> and <strong>4-Star OCOP Cua Pepper</strong>. Smart cart <strong>auto-applies B2G/B2B wholesale tiers</strong> when quantity thresholds are met.',
-    ptab_all: 'All Specialties',
+    sec5_kicker: 'OFFICIAL 3-STAR • 4-STAR • NATIONAL 5-STAR OCOP TREASURY OF CAM LO',
+    sec5_title: 'Showroom: 03 Heritage Gift Sets &amp; 13 Authentic Cam Lo OCOP Specialties',
+    sec5_desc: 'Featuring <strong>An Xuan Organic Herbals (National 5-Star OCOP exported to USA)</strong>, <strong>Anh Tu 22-Grain Cereal</strong>, <strong>Dinh Son Extracts (4-Star)</strong>, <strong>Cua Black Pepper (4-Star)</strong>, <strong>Super Green Oils (4-Star)</strong>, <strong>Cua Red Turmeric</strong>, <strong>Truong Son Essential Oils</strong>, and <strong>Cam An Clean Rice</strong>.',
+    ptab_all: 'All (16)',
+    ptab_topstar: '⭐ 5-Star & 4-Star OCOP',
     ptab_gift: '🎁 03 Gift Sets',
-    ptab_herbal: '🌿 Dinh Son Herbals',
-    ptab_spice: '🌾 Anh Tu Cereal & 4-Star Pepper',
+    ptab_herbal: '🌿 Herbals & Essential Oils',
+    ptab_spice: '🌾 Cereal • Pepper • Oil • Rice',
     anhtu_origin: '📍 Authentic Origin: Anh Tu Agricultural Workshop (Artisan Le Thi Anh Nga) — Bang Dong Hamlet, Cua Valley, Cam Lo, Quang Tri',
     anhtu_kicker: 'SIGNATURE CUA VALLEY PRODUCT STORY • 22+ GOLDEN GRAINS',
     anhtu_title: 'Anh Tu 22-Grain Artisanal Cereal — “Delicious by Nature, Honest from the Heart”',
-    anhtu_lead: 'Born on the fertile red basalt soil of Bang Dong Hamlet (Cua Valley, Cam Lo), Anh Tu 22-Grain Cereal blends sun-ripened indigenous heirloom beans with premium nuts — a heartfelt family promise of pure nourishment.',
+    anhtu_lead: 'Born on the fertile red basalt soil of <strong>Bang Dong Hamlet (Cua Valley, Cam Lo)</strong>, <strong>Anh Tu 22-Grain Cereal</strong> blends sun-ripened indigenous heirloom beans with premium nuts — a heartfelt family promise of pure nourishment.',
     anhtu_p1_title: '🔥 Delicious by Nature — Batch-by-Batch Fire Mastery',
-    anhtu_p1_body: 'True aroma needs zero artificial flavoring or refined sugar. Heirloom Cua green-heart black beans, red beans, mung beans, royal beans, sesame, and lotus seeds meet walnuts, macadamias, almonds, oats, and chia — each washed, sun-dried, and roasted in separate batches to peak golden fragrance before ultra-fine milling.',
+    anhtu_p1_body: 'True aroma needs zero artificial flavoring or refined sugar. Heirloom Cua green-heart black beans, red beans, mung beans, royal beans, sesame, and lotus seeds meet walnuts, macadamias, almonds, oats, and chia — each washed, sun-dried, and <strong>roasted in separate batches</strong> to peak golden fragrance before ultra-fine milling.',
     anhtu_p2_title: '💚 Honest from the Heart — A Mother’s Pledge of Care',
-    anhtu_p2_body: 'Crafted by artisan Le Thi Anh Nga originally for elderly parents, growing children, and nursing mothers, every canister honors Three Truths: hand-sorted grade-1 local beans supporting Cua farmers, balanced plant-protein & Omega-3 nutrition with zero cheap fillers (ideal for seniors, vegans & blood-sugar care), and genuine hometown integrity.',
+    anhtu_p2_body: 'Crafted by artisan <strong>Le Thi Anh Nga</strong> originally for elderly parents, growing children, and nursing mothers, every canister honors <strong>Three Truths</strong>: <em>hand-sorted grade-1 local beans</em>, <em>balanced plant-protein &amp; Omega-3 nutrition with zero fillers</em> (ideal for seniors, vegans &amp; blood-sugar care), and <em>genuine support for Cua farmers</em>.',
     anhtu_btn_buy: '🛒 Order Anh Tu 22-Grain Cereal — 250.000đ',
     anhtu_btn_voucher: '🎟️ Claim Bang Dong Visit E-Voucher (-5%)',
-    market_sub: '🧺 Cam Lo Country Market — Individual Authentic Village Specialties',
+    market_sub: '🧺 Cam Lo Country Market — 13 Authentic Specialties (Tap “📖 Story” on Any Card to Read Its Origin)',
     b2g_kicker: 'CONGRESS • CONFERENCE • DIPLOMATIC B2G & B2B GIFTING',
-    b2g_title: 'Turnkey OCOP Gift Supply with Full Official VAT & Quality Certificates',
-    b2g_desc: 'Serving 20 to 1,000+ gift sets with custom agency logo printing, bilingual story cards, e-VAT invoices, OCOP & food safety dossiers.',
+    b2g_title: 'Turnkey 3–5 Star OCOP Gift Supply with Full Official VAT & Quality Dossiers',
+    b2g_desc: 'Serving 20 to 1,000+ gift sets combining National 5-Star OCOP An Xuan, 4-Star Cua Pepper & Dinh Son Extracts, Anh Tu Cereal, custom logo cards, e-VAT invoices, and GACP-WHO / food safety certificates.',
     rev_kicker: 'VERIFIED VISITOR & DELEGATION VOICES',
     rev_title: 'Reviews from Heritage Delegations & OCOP Gift Clients',
-    rev_desc: 'Heartfelt feedback from Cua Valley garden banquets to neat, complete B2G conference gift deliveries.',
+    rev_desc: 'Heartfelt feedback from Tieu Truong An market mornings and Cua chicken banquets to complete 4–5 Star OCOP conference gift deliveries.',
     sec6_kicker: 'MODERN COLLECTIVE ECONOMY — COOPERATIVE LAW 2023',
-    sec6_title: 'Partner & Associate Member Connection Portal',
-    sec6_desc: 'Operating under <strong>Vietnam Cooperative Law 2023 (No. 17/2023/QH15)</strong>, welcoming local farms, herbal artisans, culinary hosts, and travel agencies.',
+    sec6_title: 'Partner & Associate Member Value-Chain Portal',
+    sec6_desc: 'Operating under <strong>Vietnam Cooperative Law 2023 (No. 17/2023/QH15)</strong>, uniting 3–5 star OCOP producers, Cua farms, traditional craft villages, and travel agencies.',
     faq_kicker: 'CLEAR ANSWERS BEFORE YOUR VISIT',
-    faq_title: 'Frequently Asked Questions — Cam Lo Tours & OCOP Orders',
+    faq_title: 'Frequently Asked Questions — Cam Lo Tours & 3–5 Star OCOP',
     ft_coop: 'Cam Lo Tourism & Experience Cooperative',
     ft_contact: 'Contact & OCOP Ordering',
     ft_legal: 'Ecosystem & Legal Compliance'
@@ -167,7 +180,7 @@
   }
 
   function mediaUrl(key) {
-    return MEDIA[key] || MEDIA.heroValley || './assets/img/hero-cam-lo-valley.webp?v=20261214b';
+    return MEDIA[key] || MEDIA.heroValley || './assets/img/hero-cam-lo-valley.webp?v=20261217a';
   }
 
   var toastTimer = null;
@@ -230,6 +243,69 @@
     });
   }
 
+  /* ---------------- LUNAR MARKET-DAY RADAR (CHỢ PHIÊN TIỂU TRƯỜNG AN: 3, 8, 13, 18, 23, 28 ÂL) ---------------- */
+  function initLunarMarketRadar() {
+    var liveEl = byId('lunarMarketLiveText');
+    var badgeEl = byId('lunarMarketNextBadge');
+    if (!liveEl || !badgeEl) return;
+
+    try {
+      var marketDays = [3, 8, 13, 18, 23, 28];
+      var fmtLunar = new Intl.DateTimeFormat('en-u-ca-chinese', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        day: 'numeric',
+        month: 'numeric'
+      });
+      var fmtSolar = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+
+      function parseLunarParts(d) {
+        var parts = fmtLunar.formatToParts(d);
+        var lDay = 0, lMonth = '';
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'day') lDay = parseInt(parts[i].value, 10) || 0;
+          if (parts[i].type === 'month') lMonth = parts[i].value;
+        }
+        return { day: lDay, month: lMonth };
+      }
+
+      var now = new Date();
+      var todayL = parseLunarParts(now);
+      if (!todayL.day) return;
+
+      var foundDate = null;
+      var foundLunar = null;
+      var offsetDays = 0;
+      for (var step = 0; step <= 8; step++) {
+        var probe = new Date(now.getTime() + step * 86400000);
+        var lp = parseLunarParts(probe);
+        if (marketDays.indexOf(lp.day) !== -1) {
+          foundDate = probe;
+          foundLunar = lp;
+          offsetDays = step;
+          break;
+        }
+      }
+
+      if (foundDate && foundLunar) {
+        var solarStr = fmtSolar.format(foundDate);
+        if (offsetDays === 0) {
+          liveEl.textContent = '🎉 HÔM NAY (' + solarStr + ' — ngày ' + foundLunar.day + '/' + foundLunar.month + ' Âm lịch) ĐANG LÀ NGÀY HỌP CHỢ PHIÊN CAM LỘ “TIỂU TRƯỜNG AN”! Mời quý khách ghé chợ sớm thưởng thức Bún Sòng & quà quê.';
+          badgeEl.textContent = '🔥 Hôm nay họp chợ (' + foundLunar.day + '/' + foundLunar.month + ' ÂL)';
+        } else {
+          liveEl.textContent = 'Hôm nay là ' + todayL.day + '/' + todayL.month + ' Âm lịch — Phiên chợ “Tiểu Trường An” gần nhất diễn ra sau ' + offsetDays + ' ngày nữa: ' + solarStr + ' (nhằm ngày ' + foundLunar.day + '/' + foundLunar.month + ' Âm lịch).';
+          badgeEl.textContent = '📅 Phiên tới: ' + solarStr + ' (' + foundLunar.day + '/' + foundLunar.month + ' ÂL)';
+        }
+      }
+    } catch (e) {
+      /* Keep clean static default if Intl Chinese calendar unsupported */
+    }
+  }
+
   /* ---------------- ACCESSIBILITY & BILINGUAL VI/EN ---------------- */
   function applyFontScale(scaleStr) {
     var num = parseFloat(scaleStr);
@@ -248,18 +324,13 @@
 
   function applyTheme(theme) {
     var isSepia = theme === 'warm-sepia';
-    if (isSepia) {
-      document.documentElement.setAttribute('data-theme', 'warm-sepia');
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-    }
+    if (isSepia) document.documentElement.setAttribute('data-theme', 'warm-sepia');
+    else document.documentElement.removeAttribute('data-theme');
     try {
       localStorage.setItem(STORAGE_THEME, isSepia ? 'warm-sepia' : 'default');
     } catch (e) { /* ignore */ }
     var btn = byId('themeSepiaBtn');
-    if (btn) {
-      btn.setAttribute('aria-pressed', isSepia ? 'true' : 'false');
-    }
+    if (btn) btn.setAttribute('aria-pressed', isSepia ? 'true' : 'false');
   }
 
   function initBilingual() {
@@ -322,7 +393,6 @@
       });
     }
 
-    // Lock orphan words on static Vietnamese headings >= 4 words before caching VI text
     var headings = document.querySelectorAll('h2, h3');
     for (var h = 0; h < headings.length; h++) {
       if (headings[h].children.length === 0) {
@@ -332,22 +402,112 @@
     initBilingual();
   }
 
-  /* ---------------- PHÂN KHU 2: 5G+ VÙNG CÙA & AUDIO NARRATOR ---------------- */
+  /* ---------------- UNIVERSAL STORY MODAL (10G + 8 DESTINATIONS + 16 OCOP PRODUCTS) ---------------- */
   function stopSpeaking() {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
     state.isSpeaking = false;
     var speakBtn = byId('storySpeakBtn');
-    if (speakBtn) {
-      speakBtn.textContent = '🔊 Nghe kể';
-    }
+    if (speakBtn) speakBtn.textContent = '🔊 Nghe kể';
     var anhTuSpeakBtn = byId('speakAnhTuStoryBtn');
-    if (anhTuSpeakBtn) {
-      anhTuSpeakBtn.textContent = '🔊 Nghe chuyện “Ngon từ Chất – Thật từ Tâm”';
+    if (anhTuSpeakBtn) anhTuSpeakBtn.textContent = '🔊 Nghe chuyện “Ngon từ Chất – Thật từ Tâm”';
+  }
+
+  function getModalCollection(mode) {
+    if (mode === 'dest') return DATA.destinations || [];
+    if (mode === 'prod') return DATA.products || [];
+    return DATA.gStories || [];
+  }
+
+  function openUniversalStoryModal(mode, idx) {
+    var coll = getModalCollection(mode);
+    if (!coll.length || !coll[idx]) return;
+    stopSpeaking();
+    state.modalMode = mode;
+    state.activeModalIndex = idx;
+
+    var item = coll[idx];
+    var backdrop = byId('storyModalBackdrop');
+    if (!backdrop) return;
+
+    var mapLink = byId('storyMapLink');
+    var expLbl = byId('storyModalExpLabel');
+    var specLbl = byId('storyModalSpecLabel');
+    var addBtn = byId('storyAddSpecBtn');
+    var voucherBtn = byId('storyVoucherBtn');
+
+    byId('storyModalImg').src = mediaUrl(item.mediaKey);
+    byId('storyModalImg').alt = (item.title || '').replace(/\u00A0/g, ' ');
+
+    if (mode === 'prod') {
+      byId('storyModalBadge').textContent = item.badge || 'ĐẶC SẢN OCOP CAM LỘ';
+      byId('storyModalTitle').textContent = lockOrphanVi(item.title);
+      byId('storyModalTagline').textContent = '🏛️ Chủ thể sản xuất: ' + (item.producer || 'HTX Du lịch và Trải nghiệm Cam Lộ');
+      byId('storyModalBody').textContent = item.story || item.items.join('. ');
+      if (expLbl) expLbl.textContent = '✨ Giá trị & Quy cách: ';
+      byId('storyModalExp').textContent = item.items.join(' • ');
+      if (specLbl) specLbl.textContent = '💰 Niêm yết chính gốc: ';
+      byId('storyModalSpec').textContent = formatVnd(item.retailPrice) + ' (' + item.wholesaleLabel + ')';
+      if (mapLink) mapLink.hidden = true;
+      if (addBtn) {
+        addBtn.setAttribute('data-prod-id', item.id);
+        addBtn.textContent = '🛒 Thêm vào giỏ (' + formatVnd(item.retailPrice) + ')';
+      }
+      if (voucherBtn) voucherBtn.setAttribute('data-spot-id', 'spot-combo-toan-tuyen');
+    } else if (mode === 'dest') {
+      byId('storyModalBadge').textContent = item.badge || 'DANH THẮNG CAM LỘ';
+      byId('storyModalTitle').textContent = lockOrphanVi(item.title);
+      byId('storyModalTagline').textContent = item.subtitle || '';
+      byId('storyModalBody').textContent = item.story;
+      if (expLbl) expLbl.textContent = '🧭 Kinh nghiệm tham quan: ';
+      byId('storyModalExp').textContent = item.experience;
+      if (specLbl) specLbl.textContent = '🎁 Đặc sản OCOP gắn liền: ';
+      byId('storyModalSpec').textContent = item.specialtyName;
+      if (mapLink) {
+        mapLink.href = item.mapsUrl || 'https://www.google.com/maps';
+        mapLink.hidden = false;
+      }
+      if (addBtn) {
+        addBtn.setAttribute('data-prod-id', item.specialtyId);
+        addBtn.textContent = '🛒 Chọn đặc sản này';
+      }
+      if (voucherBtn) voucherBtn.setAttribute('data-spot-id', item.voucherSpotId);
+    } else {
+      byId('storyModalBadge').textContent = item.code;
+      byId('storyModalTitle').textContent = lockOrphanVi(item.title);
+      byId('storyModalTagline').textContent = item.tagline;
+      byId('storyModalBody').textContent = item.story;
+      if (expLbl) expLbl.textContent = '🧭 Trải nghiệm gợi ý tại Cam Lộ: ';
+      byId('storyModalExp').textContent = item.experience;
+      if (specLbl) specLbl.textContent = '🎁 Đặc sản OCOP gắn liền: ';
+      byId('storyModalSpec').textContent = item.specialtyName;
+      if (mapLink) mapLink.hidden = true;
+      if (addBtn) {
+        addBtn.setAttribute('data-prod-id', item.specialtyId);
+        addBtn.textContent = '🛒 Chọn đặc sản này';
+      }
+      if (voucherBtn) voucherBtn.setAttribute('data-spot-id', item.voucherSpotId);
+    }
+
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    var closeBtn = byId('storyModalClose');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeStoryModal() {
+    stopSpeaking();
+    var backdrop = byId('storyModalBackdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+      state.lastFocusedEl.focus();
     }
   }
 
+  /* ---------------- PHÂN KHU 2: 10G DI SẢN CAM LỘ ---------------- */
   function renderGCards() {
     var grid = byId('gCardsGrid');
     if (!grid || !DATA.gStories) return;
@@ -386,62 +546,77 @@
     for (var b = 0; b < openBtns.length; b++) {
       openBtns[b].addEventListener('click', function () {
         state.lastFocusedEl = this;
-        openStoryModal(parseInt(this.getAttribute('data-story-idx'), 10));
+        openUniversalStoryModal('g', parseInt(this.getAttribute('data-story-idx'), 10));
       });
     }
   }
 
-  function openStoryModal(idx) {
-    if (!DATA.gStories || !DATA.gStories[idx]) return;
-    stopSpeaking();
-    state.activeStoryIndex = idx;
-    var g = DATA.gStories[idx];
-    var backdrop = byId('storyModalBackdrop');
-    if (!backdrop) return;
+  /* ---------------- PHÂN KHU MỚI: 08 DANH THẮNG DU LỊCH CAM LỘ ---------------- */
+  function renderDestinations() {
+    var grid = byId('destinationsGrid');
+    if (!grid || !DATA.destinations) return;
+    var list = DATA.destinations.filter(function (d) {
+      return state.destFilter === 'all' || d.category === state.destFilter;
+    });
 
-    byId('storyModalImg').src = mediaUrl(g.mediaKey);
-    byId('storyModalImg').alt = g.title;
-    byId('storyModalBadge').textContent = g.code;
-    byId('storyModalTitle').textContent = lockOrphanVi(g.title);
-    byId('storyModalTagline').textContent = g.tagline;
-    byId('storyModalBody').textContent = g.story;
-    byId('storyModalExp').textContent = g.experience;
-    byId('storyModalSpec').textContent = g.specialtyName;
+    var html = [];
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      var realIdx = DATA.destinations.indexOf(d);
+      html.push(
+        '<article class="dest-card">' +
+          '<div class="dest-media">' +
+            '<img src="' + escapeHtml(mediaUrl(d.mediaKey)) + '" alt="' + escapeHtml(d.title) + '" width="640" height="420">' +
+            '<span class="g-badge-corner is-plus">' + escapeHtml(d.badge) + '</span>' +
+          '</div>' +
+          '<div class="dest-body">' +
+            '<h3 class="g-card-title">' + escapeHtml(lockOrphanVi(d.title)) + '</h3>' +
+            '<div class="g-card-tagline">' + escapeHtml(d.subtitle) + '</div>' +
+            '<p class="g-card-summary">' + escapeHtml(d.summary) + '</p>' +
+            '<div class="dest-actions">' +
+              '<button type="button" class="story-open-btn" data-dest-idx="' + realIdx + '">📖 Đọc tích xưa</button>' +
+              '<a href="' + escapeHtml(d.mapsUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="min-height:44px;padding:8px 12px;font-size:0.86rem;" title="Chỉ đường Google Maps tới ' + escapeHtml(d.title) + '">📍 Bản đồ</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+    grid.innerHTML = html.join('');
 
-    var addBtn = byId('storyAddSpecBtn');
-    if (addBtn) addBtn.setAttribute('data-prod-id', g.specialtyId);
-    var voucherBtn = byId('storyVoucherBtn');
-    if (voucherBtn) voucherBtn.setAttribute('data-spot-id', g.voucherSpotId);
-
-    backdrop.classList.add('is-open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    var closeBtn = byId('storyModalClose');
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeStoryModal() {
-    stopSpeaking();
-    var backdrop = byId('storyModalBackdrop');
-    if (!backdrop) return;
-    backdrop.classList.remove('is-open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
-      state.lastFocusedEl.focus();
+    var openBtns = grid.querySelectorAll('[data-dest-idx]');
+    for (var b = 0; b < openBtns.length; b++) {
+      openBtns[b].addEventListener('click', function () {
+        state.lastFocusedEl = this;
+        openUniversalStoryModal('dest', parseInt(this.getAttribute('data-dest-idx'), 10));
+      });
     }
   }
 
-  function initGSection() {
-    var tabs = document.querySelectorAll('[data-g-tab]');
-    for (var i = 0; i < tabs.length; i++) {
-      tabs[i].addEventListener('click', function () {
+  function initStoriesAndDestinations() {
+    var gTabs = document.querySelectorAll('[data-g-tab]');
+    for (var i = 0; i < gTabs.length; i++) {
+      gTabs[i].addEventListener('click', function () {
         state.gFilter = this.getAttribute('data-g-tab');
-        for (var j = 0; j < tabs.length; j++) {
-          tabs[j].setAttribute('aria-selected', tabs[j] === this ? 'true' : 'false');
+        for (var j = 0; j < gTabs.length; j++) {
+          gTabs[j].setAttribute('aria-selected', gTabs[j] === this ? 'true' : 'false');
         }
         renderGCards();
       });
     }
     renderGCards();
+
+    var dTabs = document.querySelectorAll('[data-dest-tab]');
+    for (var d = 0; d < dTabs.length; d++) {
+      dTabs[d].addEventListener('click', function () {
+        state.destFilter = this.getAttribute('data-dest-tab');
+        for (var k = 0; k < dTabs.length; k++) {
+          dTabs[k].setAttribute('aria-selected', dTabs[k] === this ? 'true' : 'false');
+        }
+        renderDestinations();
+      });
+    }
+    renderDestinations();
+    initLunarMarketRadar();
 
     var closeBtn = byId('storyModalClose');
     if (closeBtn) closeBtn.addEventListener('click', closeStoryModal);
@@ -454,15 +629,15 @@
     var prevBtn = byId('storyPrevBtn');
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
-        var total = DATA.gStories.length;
-        openStoryModal((state.activeStoryIndex - 1 + total) % total);
+        var total = getModalCollection(state.modalMode).length;
+        if (total > 0) openUniversalStoryModal(state.modalMode, (state.activeModalIndex - 1 + total) % total);
       });
     }
     var nextBtn = byId('storyNextBtn');
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
-        var total = DATA.gStories.length;
-        openStoryModal((state.activeStoryIndex + 1) % total);
+        var total = getModalCollection(state.modalMode).length;
+        if (total > 0) openUniversalStoryModal(state.modalMode, (state.activeModalIndex + 1) % total);
       });
     }
     var speakBtn = byId('storySpeakBtn');
@@ -478,9 +653,10 @@
         }
         window.speechSynthesis.cancel();
         var title = (byId('storyModalTitle') || {}).textContent || '';
+        var tagline = (byId('storyModalTagline') || {}).textContent || '';
         var body = (byId('storyModalBody') || {}).textContent || '';
         var exp = (byId('storyModalExp') || {}).textContent || '';
-        var utter = new SpeechSynthesisUtterance(title + '. ' + body + ' Trải nghiệm gợi ý: ' + exp);
+        var utter = new SpeechSynthesisUtterance(title + '. ' + tagline + '. ' + body + '. ' + exp);
         utter.lang = 'vi-VN';
         utter.rate = 0.96;
         utter.onend = function () { stopSpeaking(); };
@@ -509,35 +685,54 @@
     }
   }
 
-  /* ---------------- PHÂN KHU 3: HÀNH TRÌNH 1 NGÀY & BẢN ĐỒ SỐ ---------------- */
+  /* ---------------- PHÂN KHU 3: 02 TUYẾN HÀNH TRÌNH & BẢN ĐỒ SỐ ---------------- */
   function renderJourney() {
     var listEl = byId('journeyTimelineList');
     var activeBox = byId('activeStopDetailBox');
     var mapNodesEl = byId('svgMapNodesLayer');
+    var polyEl = byId('svgRoutePolyline');
     if (!listEl || !DATA.itineraryStops) return;
 
-    var stops = DATA.itineraryStops;
-    var selectedStop = stops[0];
-    for (var s = 0; s < stops.length; s++) {
-      if (stops[s].id === state.selectedStopId) {
-        selectedStop = stops[s];
+    var routeStops = DATA.itineraryStops.filter(function (st) {
+      return (st.route || 'core') === state.routeMode;
+    });
+    if (!routeStops.length) return;
+
+    var selectedStop = null;
+    for (var s = 0; s < routeStops.length; s++) {
+      if (routeStops[s].id === state.selectedStopId) {
+        selectedStop = routeStops[s];
         break;
       }
+    }
+    if (!selectedStop) {
+      selectedStop = routeStops[0];
+      state.selectedStopId = selectedStop.id;
+    }
+
+    if (polyEl) {
+      var pts = [];
+      for (var k = 0; k < routeStops.length; k++) {
+        pts.push((k === 0 ? 'M ' : 'L ') + routeStops[k].mapX + ' ' + routeStops[k].mapY);
+      }
+      polyEl.setAttribute('d', pts.join(' '));
+      polyEl.setAttribute('stroke', state.routeMode === 'extended' ? '#964E00' : '#1B5E20');
     }
 
     if (mapNodesEl) {
       var svgParts = [];
-      for (var m = 0; m < stops.length; m++) {
-        var st = stops[m];
+      for (var m = 0; m < routeStops.length; m++) {
+        var st = routeStops[m];
         var isSel = st.id === selectedStop.id;
-        var boxX = Math.max(8, Math.min(640 - 122, st.mapX - 58));
-        var textX = boxX + 58;
+        var boxW = 124;
+        var boxX = Math.max(6, Math.min(640 - boxW - 6, st.mapX - boxW / 2));
+        var textX = boxX + boxW / 2;
         svgParts.push(
           '<g class="map-node-group' + (isSel ? ' is-selected' : '') + '" data-map-stop="' + escapeHtml(st.id) + '" tabindex="0" role="button" aria-label="' + escapeHtml(st.title) + '">' +
             '<circle class="map-node-circle" cx="' + st.mapX + '" cy="' + st.mapY + '" r="' + (isSel ? 15 : 12) + '" fill="' + (isSel ? '#C66900' : '#1B5E20') + '" stroke="#FAF8F5" stroke-width="2.5"/>' +
             '<text x="' + st.mapX + '" y="' + (st.mapY + 4) + '" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">' + (m + 1) + '</text>' +
-            '<rect x="' + boxX + '" y="' + (st.mapY + 17) + '" width="116" height="20" rx="6" fill="rgba(16,59,20,0.9)"/>' +
-            '<text x="' + textX + '" y="' + (st.mapY + 31) + '" text-anchor="middle" fill="#FFE3B3" font-size="10.5" font-weight="700">' + escapeHtml(st.shortMapLabel) + '</text>' +
+            '<rect x="' + boxX + '" y="' + (st.mapY + 17) + '" width="' + boxW + '" height="20" rx="6" fill="rgba(16,59,20,0.9)"/>' +
+            '<text x="' + textX + '" y="' + (st.mapY + 31) + '" text-anchor="middle" fill="#FFE3B3" font-size="10.2" font-weight="700">' + escapeHtml(st.shortMapLabel) + '</text>' +
           '</g>'
         );
       }
@@ -582,7 +777,7 @@
       }
     }
 
-    var filtered = stops.filter(function (item) {
+    var filtered = routeStops.filter(function (item) {
       return state.sessionFilter === 'all' || item.session === state.sessionFilter;
     });
     var cardsHtml = [];
@@ -623,6 +818,18 @@
   }
 
   function initJourneySection() {
+    var routeBtns = document.querySelectorAll('[data-route-tab]');
+    for (var r = 0; r < routeBtns.length; r++) {
+      routeBtns[r].addEventListener('click', function () {
+        state.routeMode = this.getAttribute('data-route-tab');
+        state.selectedStopId = state.routeMode === 'extended' ? 'ext-1' : 'stop-1';
+        for (var j = 0; j < routeBtns.length; j++) {
+          routeBtns[j].setAttribute('aria-selected', routeBtns[j] === this ? 'true' : 'false');
+        }
+        renderJourney();
+      });
+    }
+
     var tabs = document.querySelectorAll('[data-session-tab]');
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].addEventListener('click', function () {
@@ -691,7 +898,6 @@
         curY += lineHeight;
         count++;
         if (maxLines && count >= maxLines - 1) {
-          // Last allowed line
           var rem = [line].concat(words.slice(n + 1)).join(' ');
           while (rem.length > 3 && ctx.measureText(rem + '…').width > maxWidth) {
             rem = rem.slice(0, -1);
@@ -822,7 +1028,7 @@
     }
 
     var defaultVoucher = {
-      code: 'CL-2026-5G8',
+      code: 'CL-2026-10G',
       spotId: 'spot-combo-toan-tuyen',
       guestName: 'Quý khách Trải nghiệm Cam Lộ',
       phoneMasked: '09xx xxx 245',
@@ -900,7 +1106,7 @@
     }
   }
 
-  /* ---------------- PHÂN KHU 5: SHOWROOM OCOP, GIỎ HÀNG & B2G ESTIMATOR ---------------- */
+  /* ---------------- PHÂN KHU 5: SHOWROOM OCOP 3–5 SAO, STORY MODAL & GIỎ HÀNG ---------------- */
   function loadCart() {
     try {
       var raw = JSON.parse(localStorage.getItem(STORAGE_CART) || '{}');
@@ -993,7 +1199,7 @@
       body.innerHTML =
         '<div style="text-align:center;padding:32px 12px;color:var(--cl-muted);">' +
           '<p style="font-weight:700;margin-bottom:8px;">Giỏ quà OCOP của quý khách đang trống</p>' +
-          '<p style="font-size:0.9rem;">Hãy chọn 03 Bộ Quà Di sản hoặc đặc sản Cao Định Sơn, Tiêu Cùa 4 sao để hệ thống tự động tính ưu đãi giá sỉ.</p>' +
+          '<p style="font-size:0.9rem;">Hãy chọn 03 Bộ Quà Di sản hoặc đặc sản An Xuân 5 Sao, Ngũ cốc Anh Tú, Cao Định Sơn, Tiêu Cùa 4 sao để hệ thống tự động tính ưu đãi giá sỉ.</p>' +
         '</div>';
     } else {
       var rows = [];
@@ -1066,8 +1272,15 @@
 
     for (var i = 0; i < DATA.products.length; i++) {
       var p = DATA.products[i];
-      var matchCat = state.productCategory === 'all' || p.category === state.productCategory;
-      var searchable = normalizeVi(p.title + ' ' + p.badge + ' ' + p.items.join(' '));
+      var matchCat = true;
+      if (state.productCategory === 'topstar') {
+        matchCat = (p.ocopStars || 3) >= 4;
+      } else if (state.productCategory !== 'all') {
+        matchCat = p.category === state.productCategory;
+      }
+      var searchable = normalizeVi(
+        p.title + ' ' + p.badge + ' ' + (p.producer || '') + ' ' + p.items.join(' ') + ' ' + (p.story || '')
+      );
       var matchQuery = !q || searchable.indexOf(q) !== -1;
       if (!matchCat || !matchQuery) continue;
 
@@ -1084,14 +1297,16 @@
           '</div>' +
           '<div class="product-body">' +
             '<h3 class="product-title">' + escapeHtml(lockOrphanVi(p.title)) + '</h3>' +
+            (p.producer ? '<div class="producer-credit">🏛️ ' + escapeHtml(p.producer) + '</div>' : '') +
             '<div class="price-block">' +
               '<span class="retail-price">' + formatVnd(p.retailPrice) + '</span>' +
               '<span class="wholesale-note">★ ' + escapeHtml(p.wholesaleLabel) + '</span>' +
             '</div>' +
             '<ul class="product-items-list">' + liHtml.join('') + '</ul>' +
             '<div class="product-actions">' +
-              '<button type="button" class="btn btn-forest" data-add-prod="' + escapeHtml(p.id) + '" style="min-height:44px;padding:8px 14px;font-size:0.9rem;">🛒 Thêm vào giỏ</button>' +
-              '<button type="button" class="btn btn-outline" data-add-wholesale="' + escapeHtml(p.id) + '" title="Đặt nhanh mức giá sỉ ' + p.wholesaleMinQty + ' sản phẩm" style="min-height:44px;padding:8px 12px;font-size:0.86rem;">Sỉ ≥' + p.wholesaleMinQty + '</button>' +
+              '<button type="button" class="product-story-btn" data-prod-story="' + i + '">📖 Đọc & nghe câu chuyện sản phẩm</button>' +
+              '<button type="button" class="btn btn-forest" data-add-prod="' + escapeHtml(p.id) + '" style="min-height:44px;padding:8px 14px;font-size:0.9rem;white-space:nowrap;">🛒 Thêm vào giỏ</button>' +
+              '<button type="button" class="btn btn-outline" data-add-wholesale="' + escapeHtml(p.id) + '" title="Đặt nhanh mức giá sỉ ' + p.wholesaleMinQty + ' sản phẩm" style="min-height:44px;padding:8px 12px;font-size:0.86rem;white-space:nowrap;">Sỉ ≥' + p.wholesaleMinQty + '</button>' +
             '</div>' +
           '</div>' +
         '</article>';
@@ -1105,12 +1320,19 @@
     byId('marketSubheading').hidden = marketHtml.length === 0;
     marketGrid.innerHTML = marketHtml.length > 0
       ? marketHtml.join('')
-      : (giftsHtml.length === 0 ? '<p style="grid-column:1/-1;text-align:center;color:var(--cl-muted);padding:20px;">Không tìm thấy đặc sản phù hợp từ khóa. Mời thử từ khóa khác như “chè vằng”, “tiêu Cùa”, “Tân Sở”.</p>' : '');
+      : (giftsHtml.length === 0 ? '<p style="grid-column:1/-1;text-align:center;color:var(--cl-muted);padding:20px;">Không tìm thấy đặc sản phù hợp từ khóa. Mời thử từ khóa như “An Xuân”, “ngũ cốc Anh Tú”, “tiêu Cùa”, “Super Green”, “Trường Sơn”.</p>' : '');
 
     var addBtns = document.querySelectorAll('[data-add-prod]');
     for (var a = 0; a < addBtns.length; a++) {
       addBtns[a].addEventListener('click', function () {
         addToCart(this.getAttribute('data-add-prod'), 1);
+      });
+    }
+    var storyBtns = document.querySelectorAll('[data-prod-story]');
+    for (var sb = 0; sb < storyBtns.length; sb++) {
+      storyBtns[sb].addEventListener('click', function () {
+        state.lastFocusedEl = this;
+        openUniversalStoryModal('prod', parseInt(this.getAttribute('data-prod-story'), 10));
       });
     }
     var wsAddBtns = document.querySelectorAll('[data-add-wholesale]');
@@ -1215,7 +1437,6 @@
       });
     }
 
-    // Live B2G Budget & Wholesale Savings Estimator
     var pkgSel = byId('b2gPackageSelect');
     var qtyInp = byId('b2gQtyInput');
     var estBox = byId('b2gLiveEstimate');
@@ -1251,14 +1472,13 @@
           '- Cơ quan / Doanh nghiệp: ' + org,
           '- Bộ quà quan tâm: ' + pkg,
           '- Số lượng dự kiến: ' + qty,
-          '- Hồ sơ yêu cầu: Hóa đơn điện tử VAT hợp lệ, Chứng nhận OCOP, Hồ sơ VSATTP, in logo đơn vị.',
+          '- Hồ sơ yêu cầu: Hóa đơn điện tử VAT hợp lệ, Chứng nhận OCOP 3–5 Sao, Hồ sơ GACP-WHO / VSATTP, in logo đơn vị.',
           '(Gửi tới HTX Du lịch và Trải nghiệm Cam Lộ — Zalo 0905 090 245)'
         ].join('\n');
         openZaloWithCopy(msg, 'Đã sao chép yêu cầu Báo giá B2G! Đang chuyển tới Zalo HTX 0905 090 245.');
       });
     }
 
-    // Anh Tu 22-Grain Cereal Story Spotlight interactions
     var addAnhTuBtn = byId('addAnhTuSpotlightBtn');
     if (addAnhTuBtn) {
       addAnhTuBtn.addEventListener('click', function () {
@@ -1317,7 +1537,7 @@
       }
       var msg = [
         '🤝 ĐĂNG KÝ KẾT NỐI ĐỐI TÁC & THÀNH VIÊN LIÊN KẾT (LUẬT HTX 2023)',
-        '- Đơn vị / Hộ nhà vườn: ' + unitName,
+        '- Đơn vị / Chủ thể OCOP: ' + unitName,
         '- SĐT / Zalo: ' + phone,
         '- Hình thức liên kết: ' + tier,
         '- Sản phẩm / Dịch vụ đề xuất: ' + (desc || 'Trao đổi trực tiếp cùng Ban Giám đốc HTX'),
@@ -1391,7 +1611,7 @@
   /* ---------------- BOOTSTRAP ---------------- */
   function boot() {
     initAccessibility();
-    initGSection();
+    initStoriesAndDestinations();
     initJourneySection();
     initVoucherStation();
     initShopAndCart();
@@ -1405,36 +1625,3 @@
     boot();
   }
 })();
-
-  /* --- KAIZEN: CTRL+K QUICK SEARCH & LIVE B2G BUDGET ESTIMATOR --- */
-  (function initCtrlKAndB2gEstimator() {
-    var searchEl = document.getElementById('ocopSearchInput');
-    document.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
-        if (searchEl) {
-          e.preventDefault();
-          searchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          searchEl.focus();
-        }
-      }
-    });
-
-    var pkgSel = document.getElementById('b2gPackageSelect');
-    var qtyInp = document.getElementById('b2gQtyInput');
-    var estBox = document.getElementById('b2gLiveEstimate');
-    function updateEst() {
-      if (!pkgSel || !qtyInp || !estBox) return;
-      var q = parseInt((qtyInp.value || '50').replace(/\D/g, ''), 10) || 50;
-      var val = pkgSel.value;
-      var retail = 350000, ws = 320000, minQ = 30;
-      if (val.indexOf('600.000') !== -1) { retail = 650000; ws = 600000; minQ = 20; }
-      else if (val.indexOf('1.150.000') !== -1) { retail = 1250000; ws = 1150000; minQ = 10; }
-      var unit = q >= minQ ? ws : retail;
-      var total = unit * q;
-      var save = Math.max(0, (retail - unit) * q);
-      estBox.textContent = '💡 Ước tính ' + q + ' bộ: ' + total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ' +
-        (save > 0 ? ' (Tiết kiệm sỉ: ' + save.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ)' : '');
-    }
-    if (pkgSel) pkgSel.addEventListener('change', updateEst);
-    if (qtyInp) qtyInp.addEventListener('input', updateEst);
-  })();
