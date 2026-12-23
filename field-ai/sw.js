@@ -1,8 +1,8 @@
-/* LPN Field AI V02 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
+/* LPN Field AI V03 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
 'use strict';
 
-var CACHE_NAME = 'lpn-field-ai-v02-d32941b6';
-var TILE_CACHE = 'lpn-field-tiles-v2';
+var CACHE_NAME = 'lpn-field-ai-v03-24185b88';
+var TILE_CACHE = 'lpn-field-tiles-v3';
 
 var SHELL_ASSETS = [
   './',
@@ -27,6 +27,10 @@ var SHELL_ASSETS = [
   './assets/js/shapefile-loader.js',
   './assets/js/gis-engine.js',
   './assets/js/storage-idb.js',
+  './assets/js/zip-mini.js',
+  './assets/js/pocket-tracker.js',
+  './assets/js/backup-shield.js',
+  './assets/js/qr-share.js',
   './assets/js/camera-watermark.js',
   './assets/js/exporters.js',
   './assets/js/ai-copilot.js',

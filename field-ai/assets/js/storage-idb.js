@@ -1,13 +1,17 @@
-/* LPN Field AI — Offline IndexedDB Storage Layer (with localStorage fallback) */
+/* LPN Field AI V03 — Offline IndexedDB Storage Layer (with localStorage fallback)
+ * Stores: features, settings, active_tracks (crash-resilient GPS breadcrumb persistence)
+ */
 (function (root) {
   'use strict';
 
   var DB_NAME = 'lpn_field_ai_db';
-  var DB_VERSION = 1;
+  var DB_VERSION = 2;
   var STORE_FEATURES = 'features';
   var STORE_SETTINGS = 'settings';
+  var STORE_TRACKS = 'active_tracks';
   var LS_FALLBACK_FEATURES = 'lpn_field_ai_features_fb';
   var LS_FALLBACK_SETTINGS = 'lpn_field_ai_settings_fb';
+  var LS_FALLBACK_TRACK = 'lpn_field_ai_track_fb';
 
   var _db = null;
   var _useFallback = false;
@@ -28,6 +32,9 @@
           }
           if (!db.objectStoreNames.contains(STORE_SETTINGS)) {
             db.createObjectStore(STORE_SETTINGS, { keyPath: 'key' });
+          }
+          if (!db.objectStoreNames.contains(STORE_TRACKS)) {
+            db.createObjectStore(STORE_TRACKS, { keyPath: 'id' });
           }
         };
         req.onsuccess = function (ev) {
@@ -81,6 +88,26 @@
         tx.objectStore(STORE_FEATURES).put(feature);
         tx.oncomplete = function () { resolve(feature); };
         tx.onerror = function () { reject(tx.error || new Error('Lỗi lưu IndexedDB')); };
+      });
+    });
+  }
+
+  function replaceAllFeatures(list) {
+    var items = Array.isArray(list) ? list : [];
+    return openDb().then(function (db) {
+      if (!db) {
+        lsWrite(LS_FALLBACK_FEATURES, items);
+        return items.length;
+      }
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(STORE_FEATURES, 'readwrite');
+        var st = tx.objectStore(STORE_FEATURES);
+        st.clear();
+        for (var i = 0; i < items.length; i++) {
+          if (items[i] && items[i].id) st.put(items[i]);
+        }
+        tx.oncomplete = function () { resolve(items.length); };
+        tx.onerror = function () { reject(tx.error || new Error('Lỗi khôi phục IndexedDB')); };
       });
     });
   }
@@ -172,14 +199,64 @@
     });
   }
 
+  function saveActiveTrack(trackObj) {
+    var rec = Object.assign({ id: 'current', points: [], updatedAt: Date.now() }, trackObj || {});
+    rec.id = 'current';
+    return openDb().then(function (db) {
+      if (!db) {
+        lsWrite(LS_FALLBACK_TRACK, rec);
+        return rec;
+      }
+      return new Promise(function (resolve) {
+        var tx = db.transaction(STORE_TRACKS, 'readwrite');
+        tx.objectStore(STORE_TRACKS).put(rec);
+        tx.oncomplete = function () { resolve(rec); };
+        tx.onerror = function () { resolve(rec); };
+      });
+    });
+  }
+
+  function getActiveTrack() {
+    return openDb().then(function (db) {
+      if (!db) {
+        return lsRead(LS_FALLBACK_TRACK, null);
+      }
+      return new Promise(function (resolve) {
+        var tx = db.transaction(STORE_TRACKS, 'readonly');
+        var req = tx.objectStore(STORE_TRACKS).get('current');
+        req.onsuccess = function () { resolve(req.result || null); };
+        req.onerror = function () { resolve(null); };
+      });
+    });
+  }
+
+  function clearActiveTrack() {
+    return openDb().then(function (db) {
+      if (!db) {
+        try { localStorage.removeItem(LS_FALLBACK_TRACK); } catch (_e) {}
+        return true;
+      }
+      return new Promise(function (resolve) {
+        var tx = db.transaction(STORE_TRACKS, 'readwrite');
+        tx.objectStore(STORE_TRACKS).delete('current');
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { resolve(true); };
+      });
+    });
+  }
+
   root.LPN_DB = {
     init: openDb,
     saveFeature: saveFeature,
+    replaceAllFeatures: replaceAllFeatures,
     getAllFeatures: getAllFeatures,
     deleteFeature: deleteFeature,
     clearAll: clearAll,
     getSetting: getSetting,
     setSetting: setSetting,
+    saveActiveTrack: saveActiveTrack,
+    getActiveTrack: getActiveTrack,
+    clearActiveTrack: clearActiveTrack,
     isFallback: function () { return _useFallback; }
   };
 }(typeof self !== 'undefined' ? self : this));

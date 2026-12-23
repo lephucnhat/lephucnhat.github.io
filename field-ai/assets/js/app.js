@@ -1,4 +1,4 @@
-/* LPN Field AI V02 — Main Application Controller (Offline-First PWA, IIFE Strict) */
+/* LPN Field AI V03 — Main Application Controller (Offline-First PWA, IIFE Strict) */
 (function () {
   'use strict';
 
@@ -40,7 +40,12 @@
     lastAi4Text: '',
     fontScale: 1.0,
     theme: 'sunlight',
-    swReg: null
+    swReg: null,
+    lastGpsTs: 0,
+    gpsAlertTimer: null,
+    unsavedBackupCount: 0,
+    qrScannerStop: null,
+    pendingCrashTrack: null
   };
 
   function $(id) { return document.getElementById(id); }
@@ -331,6 +336,7 @@
       function (pos) {
         var c = pos.coords;
         state.currentGps = { lat: c.latitude, lon: c.longitude, accuracy: c.accuracy, altitude: c.altitude, heading: c.heading, ts: Date.now() };
+        state.lastGpsTs = state.currentGps.ts;
         updateCoordReadout(c.latitude, c.longitude, c.accuracy, c.altitude);
         if (state.map) {
           if (!state.gpsMarker) {
@@ -343,14 +349,12 @@
           }
         }
         if (state.trackActive) {
-          var pt = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, ts: Date.now() };
+          var pt = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude, ts: Date.now() };
           var last = state.trackPoints[state.trackPoints.length - 1];
           if (!last || window.turf.distance([last.lon, last.lat], [pt.lon, pt.lat], { units: 'meters' }) >= 2.0) {
-            state.trackPoints.push(pt);
-            state.draftVertices = state.trackPoints.map(function (p) { return [p.lon, p.lat]; });
-            updateDraftDisplay();
-            if ($('trackPointCount')) $('trackPointCount').textContent = state.trackPoints.length + ' điểm GPS';
+            appendTrackPointPersistent(pt);
           }
+          checkAndUpdatePocketStatus();
         }
       },
       function (err) { toast('Lỗi GPS: ' + err.message, 'warn'); },
@@ -368,21 +372,106 @@
     toast('Đã chấm GPS hiện tại (±' + (g.accuracy || 0).toFixed(1) + ' m).', 'ok');
   }
 
-  function startTrackRecording() {
-    state.drawMode = 'track'; state.trackPoints = []; state.draftVertices = []; state.trackActive = true;
+  function appendTrackPointPersistent(pt) {
+    if (!window.LPN_POCKET) {
+      state.trackPoints.push(pt);
+      state.draftVertices = state.trackPoints.map(function (p) { return [p.lon, p.lat]; });
+      updateDraftDisplay();
+      if ($('trackPointCount')) $('trackPointCount').textContent = state.trackPoints.length + ' điểm GPS';
+      return Promise.resolve();
+    }
+    return window.LPN_POCKET.recordPoint(state.trackPoints, pt, window.LPN_DB).then(function () {
+      state.draftVertices = state.trackPoints.map(function (p) { return [p.lon, p.lat]; });
+      updateDraftDisplay();
+      if ($('trackPointCount')) $('trackPointCount').textContent = state.trackPoints.length + ' điểm GPS';
+      checkAndUpdatePocketStatus();
+    });
+  }
+
+  function checkAndUpdatePocketStatus() {
+    if (!window.LPN_POCKET) return;
+    var acc = state.currentGps ? state.currentGps.accuracy : null;
+    var health = window.LPN_POCKET.evaluateGpsHealth(state.lastGpsTs, acc, Date.now());
+    var distM = window.LPN_POCKET.calculateTrackDistanceM(state.trackPoints);
+    var wkActive = window.LPN_POCKET.isWakeLockActive();
+    if ($('wakeLockMiniStatus')) {
+      $('wakeLockMiniStatus').textContent = wkActive ? 'Wake Lock: Đang giữ sáng' : 'Wake Lock: Chờ bật';
+    }
+    window.LPN_POCKET.updateOledStats({
+      points: state.trackPoints.length,
+      distanceM: distM,
+      accuracy: acc,
+      wakeLockActive: wkActive,
+      alertMsg: health.ok ? '' : health.primaryMessage
+    });
+    if (state.trackActive && !health.ok && health.alerts.length) {
+      window.LPN_POCKET.triggerAlert(health.alerts[0].kind, health.primaryMessage, false);
+    }
+  }
+
+  function startGpsHealthLoop() {
+    if (state.gpsAlertTimer) clearInterval(state.gpsAlertTimer);
+    state.gpsAlertTimer = setInterval(function () {
+      if (state.trackActive || (window.LPN_POCKET && window.LPN_POCKET.isOledActive())) {
+        checkAndUpdatePocketStatus();
+      }
+    }, 5000);
+  }
+
+  function startTrackRecording(resumeExisting) {
+    state.drawMode = 'track';
+    if (!resumeExisting) {
+      state.trackPoints = [];
+      state.draftVertices = [];
+      if (window.LPN_POCKET) window.LPN_POCKET.clearTrack(window.LPN_DB);
+    } else {
+      state.draftVertices = state.trackPoints.map(function (p) { return [p.lon, p.lat]; });
+      updateDraftDisplay();
+      if ($('trackPointCount')) $('trackPointCount').textContent = state.trackPoints.length + ' điểm GPS';
+    }
+    state.trackActive = true;
+    if ($('crashTrackBanner')) $('crashTrackBanner').hidden = true;
+    if ($('trackControls')) $('trackControls').hidden = false;
     $('btnTrackStart').disabled = true; $('btnTrackStop').disabled = false;
+    if (window.LPN_POCKET) {
+      window.LPN_POCKET.requestWakeLock().then(function () { checkAndUpdatePocketStatus(); });
+    }
+    startGpsHealthLoop();
     startGpsWatch();
-    toast('Đang ghi vết đi bộ GPS…', 'ok');
+    toast(resumeExisting ? 'Đã tiếp tục ghi tuyến GPS!' : 'Đang ghi vết đi bộ GPS (đã bật Wake Lock & lưu tự động IndexedDB)…', 'ok');
   }
 
   function stopTrackRecording(convertToPoly) {
     state.trackActive = false;
     $('btnTrackStart').disabled = false; $('btnTrackStop').disabled = true;
+    if (window.LPN_POCKET) {
+      window.LPN_POCKET.releaseWakeLock();
+      if (window.LPN_POCKET.isOledActive()) window.LPN_POCKET.exitOledMode();
+    }
     if (convertToPoly && state.trackPoints.length >= 3) {
       state.draftVertices = state.trackPoints.map(function (p) { return [p.lon, p.lat]; });
       updateDraftDisplay(); switchTab('form');
+      if (window.LPN_POCKET) window.LPN_POCKET.clearTrack(window.LPN_DB);
       toast('Đã khép vùng (' + state.trackPoints.length + ' điểm).', 'ok');
     } else if (convertToPoly) toast('Cần tối thiểu 3 điểm GPS để khép vùng.', 'warn');
+  }
+
+  function checkCrashTrackRecovery() {
+    if (!window.LPN_POCKET) return;
+    window.LPN_POCKET.restoreTrack(window.LPN_DB).then(function (rec) {
+      if (!rec || !rec.points || !rec.points.length) return;
+      state.pendingCrashTrack = rec;
+      state.trackPoints = rec.points.slice();
+      state.draftVertices = state.trackPoints.map(function (p) { return [p.lon, p.lat]; });
+      var distM = Math.round(window.LPN_POCKET.calculateTrackDistanceM(state.trackPoints));
+      if ($('trackPointCount')) $('trackPointCount').textContent = state.trackPoints.length + ' điểm GPS';
+      if ($('crashTrackText')) {
+        $('crashTrackText').textContent = '⚠️ Khôi phục tuyến GPS đang đo dở: ' + state.trackPoints.length + ' điểm (~' + distM + ' m)!';
+      }
+      if ($('crashTrackBanner')) $('crashTrackBanner').hidden = false;
+      updateDraftDisplay();
+      toast('Đã khôi phục ' + state.trackPoints.length + ' điểm GPS từ lần ghi trước!', 'ok');
+    });
   }
 
   function mergeFirstTwoPolygons() {
@@ -621,6 +710,12 @@
       properties: {
         id: id, name: name, category: $('fCategory').value, species: ($('fSpecies').value || '').trim(),
         status: $('fStatus').value, severity: $('fSeverity').value, notes: ($('fNotes').value || '').trim(),
+        maLo: ($('fMaLo') && $('fMaLo').value.trim()) || '',
+        tieuKhu: ($('fTieuKhu') && $('fTieuKhu').value.trim()) || '',
+        khoanh: ($('fKhoanh') && $('fKhoanh').value.trim()) || '',
+        loaiRung: ($('fLoaiRung') && $('fLoaiRung').value) || '',
+        namTrong: ($('fNamTrong') && $('fNamTrong').value) ? Number($('fNamTrong').value) : '',
+        nguoiDo: ($('fNguoiDo') && $('fNguoiDo').value.trim()) || '',
         gpsAccuracy: state.currentGps ? state.currentGps.accuracy : null, altitude: state.currentGps ? state.currentGps.altitude : null,
         photos: state.pendingPhotos.slice(), aiAnalysis: ($('aiVisionOutput').textContent || '').trim(),
         createdAt: new Date().toISOString()
@@ -630,8 +725,10 @@
     recomputeAllTopology();
     window.LPN_DB.saveFeature(nf).then(function () {
       state.draftVertices = []; state.trackPoints = []; state.pendingPhotos = [];
+      if (window.LPN_POCKET) window.LPN_POCKET.clearTrack(window.LPN_DB);
       renderPendingPhotos(); $('fieldForm').reset(); $('aiVisionOutput').textContent = '';
       updateDraftDisplay(); renderFeaturesOnMap(); renderDataList();
+      incrementUnsavedBackup();
       toast('Đã lưu "' + name + '" offline vào IndexedDB!', 'ok');
       switchTab('data');
     });
@@ -743,11 +840,12 @@
         '<div class="data-card-meta">' + escapeHtml(p.category || '—') + ' • ' + escapeHtml(p.species || '—') + ' • <b>' + sz + '</b>' + (p.detectedCrs ? (' • CRS gốc: ' + escapeHtml(p.detectedCrs)) : '') + '</div>' +
         '<div class="data-card-coord">' + (vn.xNorth !== undefined ? ('VN-2000: X=' + Number(vn.xNorth).toFixed(1) + ' | Y=' + Number(vn.yEast).toFixed(1)) : '') + '</div>' +
         ((p.topologyIssues && p.topologyIssues.length) ? ('<div class="data-card-err">⚠️ ' + escapeHtml(p.topologyIssues.join(' | ')) + '</div>') : '') +
-        '<div class="data-card-actions"><button type="button" class="btn-mini" data-zoom="1">Xem bản đồ</button><button type="button" class="btn-mini btn-danger-outline" data-del="1">Xóa</button></div>';
+        '<div class="data-card-actions"><button type="button" class="btn-mini" data-zoom="1">Xem bản đồ</button><button type="button" class="btn-mini" data-qr="1">📱 QR chia sẻ</button><button type="button" class="btn-mini btn-danger-outline" data-del="1">Xóa</button></div>';
       card.querySelector('[data-zoom]').addEventListener('click', function () {
         switchTab('map');
         try { var b = window.turf.bbox(f); state.map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 18, padding: [30, 30] }); } catch (_e) {}
       });
+      card.querySelector('[data-qr]').addEventListener('click', function () { openQrShareModal(f); });
       card.querySelector('[data-del]').addEventListener('click', function () {
         state.features = state.features.filter(function (x) { return x.id !== f.id; });
         window.LPN_DB.deleteFeature(f.id).then(function () { recomputeAllTopology(); renderFeaturesOnMap(); renderDataList(); });
@@ -789,6 +887,21 @@
     var prov = getSelectedProvince();
     var provLabel = prov ? (prov.name + ' (' + prov.label + ')') : ('VN-2000 ' + state.lon0 + '°');
     var exp = window.LPN_EXPORTERS;
+    if (format === 'qgis-zip') {
+      exp.toQgisPackageZip(
+        state.features,
+        window.LPN_VN2000,
+        window.LPN_ZIP,
+        { provinceName: state.provinceName, lon0: state.lon0, k0: state.k0 },
+        { defaultNguoiDo: 'HTX Keo Sơn' }
+      ).then(function (zipBytes) {
+        exp.safeDownloadBinary('LPN_QGIS_Package_' + stamp + '.zip', zipBytes, 'application/zip');
+        toast('Đã xuất Gói QGIS Hoàn Chỉnh (.zip: GeoJSON + CSV BOM + .qml)!', 'ok');
+      }).catch(function (err) {
+        toast('Lỗi xuất Gói QGIS: ' + err.message, 'warn');
+      });
+      return;
+    }
     if (format === 'eudr') exp.safeDownload('LPN_EUDR_' + stamp + '.geojson', exp.toEudrGeoJSON(state.features, { pointUnder4Ha: true }), 'application/geo+json;charset=utf-8', showZaloExportModal);
     else if (format === 'geojson') exp.safeDownload('LPN_FieldAI_' + stamp + '.geojson', exp.toGeoJSON(state.features, { provinceName: state.provinceName, lon0: state.lon0, k0: state.k0 }), 'application/geo+json;charset=utf-8', showZaloExportModal);
     else if (format === 'kml') exp.safeDownload('LPN_FieldAI_' + stamp + '.kml', exp.toKML(state.features), 'application/vnd.google-earth.kml+xml;charset=utf-8', showZaloExportModal);
@@ -889,19 +1002,164 @@
     ev.target.value = '';
   }
 
+  // ===== V03: BACKUP SHIELD (.lpn-backup SHA-256) & STORAGE PERSISTENCE =====
+  function refreshBackupShield() {
+    if (!window.LPN_BACKUP) return;
+    window.LPN_BACKUP.checkAndRequestPersistence().then(function (info) {
+      var badge = $('storagePersistBadge');
+      if (badge) {
+        badge.textContent = info.statusLabel;
+        badge.className = 'acc-badge ' + (info.persisted ? 'acc-good' : 'acc-mid');
+      }
+      if ($('storageQuotaBar')) $('storageQuotaBar').style.width = Math.max(2, info.pct) + '%';
+      if ($('storageQuotaText')) {
+        $('storageQuotaText').textContent = info.supported
+          ? ('Dung lượng thực tế: ' + info.usageMB + ' MB / ' + info.quotaMB + ' MB (' + info.pct + '%)')
+          : 'Trình duyệt không hỗ trợ đo quota tự động.';
+      }
+    });
+  }
+
+  function incrementUnsavedBackup() {
+    state.unsavedBackupCount = (state.unsavedBackupCount || 0) + 1;
+    window.LPN_DB.setSetting('unsavedBackupCount', state.unsavedBackupCount);
+    var threshold = (window.LPN_BACKUP && window.LPN_BACKUP.REMINDER_THRESHOLD) || 3;
+    if (state.unsavedBackupCount >= threshold && $('backupReminderBanner')) {
+      if ($('backupReminderText')) {
+        $('backupReminderText').textContent = '🛡️ Đã lưu ' + state.unsavedBackupCount + ' lô/phiếu mới chưa sao lưu an toàn.';
+      }
+      $('backupReminderBanner').hidden = false;
+    }
+  }
+
+  function collectFullBackupPayload() {
+    var otcP = (window.LPN_TILES && window.LPN_TILES.getAllOtcPlots) ? window.LPN_TILES.getAllOtcPlots() : Promise.resolve([]);
+    var trkP = (window.LPN_DB && window.LPN_DB.getActiveTrack) ? window.LPN_DB.getActiveTrack() : Promise.resolve(null);
+    return Promise.all([otcP, trkP]).then(function (vals) {
+      return {
+        features: state.features.slice(),
+        otcPlots: vals[0] || [],
+        activeTrack: vals[1] || null,
+        settings: {
+          theme: state.theme,
+          fontScale: state.fontScale,
+          province: { list: state.activeProvinceList, id: state.selectedProvinceId, lon0: state.lon0, name: state.provinceName }
+        },
+        meta: { app: 'LPN Field AI', version: 'V03', exportedAt: new Date().toISOString() }
+      };
+    });
+  }
+
+  function createQuickBackup() {
+    if (!window.LPN_BACKUP) return Promise.reject(new Error('Thiếu module backup-shield.js'));
+    return collectFullBackupPayload().then(function (payload) {
+      return window.LPN_BACKUP.createBackupArchive(payload, window.LPN_ZIP);
+    }).then(function (res) {
+      window.LPN_EXPORTERS.safeDownloadBinary(res.filename, res.bytes, 'application/octet-stream');
+      state.unsavedBackupCount = 0;
+      window.LPN_DB.setSetting('unsavedBackupCount', 0);
+      if ($('backupReminderBanner')) $('backupReminderBanner').hidden = true;
+      if ($('backupStatusText')) {
+        $('backupStatusText').textContent = '✅ Đã tạo ' + res.filename + ' (' + res.bytes.length + ' B) • SHA-256: ' + res.sha256.slice(0, 16) + '…';
+      }
+      toast('Đã tạo tệp sao lưu .lpn-backup (SHA-256 hợp lệ)!', 'ok');
+      return res;
+    });
+  }
+
+  function restoreFromBackupBytes(uint8Bytes) {
+    if (!window.LPN_BACKUP) return Promise.reject(new Error('Thiếu module backup-shield.js'));
+    return window.LPN_BACKUP.parseAndVerifyBackup(uint8Bytes, window.LPN_ZIP).then(function (res) {
+      var p = res.payload || {};
+      var feats = Array.isArray(p.features) ? p.features : [];
+      state.features = feats;
+      return window.LPN_DB.replaceAllFeatures(feats).then(function () {
+        if (p.activeTrack && window.LPN_DB.saveActiveTrack) return window.LPN_DB.saveActiveTrack(p.activeTrack);
+        return null;
+      }).then(function () {
+        if (Array.isArray(p.otcPlots) && window.LPN_TILES && window.LPN_TILES.saveOtcPlot) {
+          return Promise.all(p.otcPlots.map(function (pl) { return window.LPN_TILES.saveOtcPlot(pl); }));
+        }
+        return null;
+      }).then(function () {
+        if (p.settings) {
+          if (p.settings.theme) applyTheme(p.settings.theme);
+          if (p.settings.fontScale) applyFontScale(p.settings.fontScale);
+        }
+        recomputeAllTopology();
+        renderFeaturesOnMap();
+        renderDataList();
+        state.unsavedBackupCount = 0;
+        window.LPN_DB.setSetting('unsavedBackupCount', 0);
+        if ($('backupReminderBanner')) $('backupReminderBanner').hidden = true;
+        if ($('backupStatusText')) {
+          $('backupStatusText').textContent = '♻️ Khôi phục thành công ' + feats.length + ' đối tượng • Khớp 100% SHA-256: ' + res.sha256.slice(0, 16) + '…';
+        }
+        toast('Khôi phục toàn vẹn 100% (' + feats.length + ' đối tượng)!', 'ok');
+        return { verified: true, count: feats.length, sha256: res.sha256 };
+      });
+    });
+  }
+
+  // ===== V03: OFFLINE QR SHARE & IMPORT =====
+  function openQrShareModal(feature) {
+    if (!window.LPN_QR || !feature) return;
+    try {
+      var code = window.LPN_QR.encodeFeaturePayload(feature);
+      $('qrShareTitle').textContent = 'QR lô: ' + ((feature.properties && feature.properties.name) || 'Lô rừng');
+      $('qrShareCode').value = code;
+      window.LPN_QR.renderQrToCanvas($('qrCanvas'), code);
+      $('qrShareModal').hidden = false;
+    } catch (err) {
+      toast('Không tạo được QR: ' + err.message, 'warn');
+    }
+  }
+
+  function importQrString(raw) {
+    if (!window.LPN_QR) return false;
+    try {
+      var feat = window.LPN_QR.decodeFeaturePayload(raw);
+      state.features.unshift(feat);
+      recomputeAllTopology();
+      window.LPN_DB.saveFeature(feat).then(function () {
+        renderFeaturesOnMap();
+        renderDataList();
+        incrementUnsavedBackup();
+        try {
+          var b = window.turf.bbox(feat);
+          switchTab('map');
+          state.map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 18, padding: [30, 30] });
+        } catch (_e) {}
+        toast('Đã nhận lô "' + feat.properties.name + '" từ Mã QR ngoại tuyến!', 'ok');
+      });
+      return true;
+    } catch (err) {
+      toast('Mã QR không hợp lệ: ' + err.message, 'warn');
+      return false;
+    }
+  }
+
+  function checkShareHashOnBoot() {
+    if (location.hash && location.hash.indexOf('#share=LPN3:') >= 0) {
+      var ok = importQrString(location.hash);
+      if (ok && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+
   function loadEvolutionLog() {
     fetch('./evolution_log.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('no log'); return r.json(); })
       .then(function (data) {
         var badge = $('btnEvolutionBadge');
-        if (badge) badge.textContent = (data.current_version || 'V02') + ' • ' + (data.updated_at || '');
+        if (badge) badge.textContent = (data.current_version || 'V03') + ' • ' + (data.updated_at || '');
         var list = $('evolutionList');
         if (!list) return;
         list.innerHTML = '';
         (data.history || []).slice(0, 10).forEach(function (it) {
           var div = document.createElement('div');
           div.className = 'evo-item';
-          div.innerHTML = '<strong>' + escapeHtml(it.version) + '</strong> <small>(' + escapeHtml(it.ts) + ')</small> — <b>' + escapeHtml(it.title) + '</b><br/><span>' + escapeHtml(it.detail) + '</span>';
+          var modelBadge = it.model ? (' <small>[' + escapeHtml(it.model) + ']</small>') : '';
+          div.innerHTML = '<strong>' + escapeHtml(it.version) + '</strong> <small>(' + escapeHtml(it.ts) + ')</small>' + modelBadge + ' — <b>' + escapeHtml(it.title) + '</b><br/><span>' + escapeHtml(it.detail) + '</span>';
           list.appendChild(div);
         });
       }).catch(function () {});
@@ -958,8 +1216,107 @@
     $('btnMergeSelected').addEventListener('click', mergeFirstTwoPolygons);
     $('btnClearDraft').addEventListener('click', function () { state.draftVertices = []; state.trackPoints = []; updateDraftDisplay(); });
     $('btnOpenForm').addEventListener('click', function () { switchTab('form'); });
-    $('btnTrackStart').addEventListener('click', startTrackRecording);
+    $('btnTrackStart').addEventListener('click', function () { startTrackRecording(false); });
     $('btnTrackStop').addEventListener('click', function () { stopTrackRecording(true); });
+    if ($('btnPocketMode')) {
+      $('btnPocketMode').addEventListener('click', function () {
+        if (!window.LPN_POCKET) return;
+        window.LPN_POCKET.enterOledMode().then(function () { checkAndUpdatePocketStatus(); });
+      });
+    }
+    if ($('pocketUnlockSlider')) {
+      $('pocketUnlockSlider').addEventListener('input', function (e) {
+        if (!window.LPN_POCKET) return;
+        window.LPN_POCKET.handleUnlockSlider(e.target.value, false);
+      });
+      $('pocketUnlockSlider').addEventListener('change', function (e) {
+        if (!window.LPN_POCKET) return;
+        var res = window.LPN_POCKET.handleUnlockSlider(e.target.value, true);
+        if (res.unlocked) toast('Đã mở khóa màn hình OLED.', 'ok');
+      });
+    }
+    if ($('btnCrashResume')) $('btnCrashResume').addEventListener('click', function () { startTrackRecording(true); });
+    if ($('btnCrashFinish')) $('btnCrashFinish').addEventListener('click', function () {
+      $('crashTrackBanner').hidden = true;
+      stopTrackRecording(true);
+    });
+    if ($('btnCrashDiscard')) $('btnCrashDiscard').addEventListener('click', function () {
+      state.trackPoints = []; state.draftVertices = []; state.pendingCrashTrack = null;
+      if (window.LPN_POCKET) window.LPN_POCKET.clearTrack(window.LPN_DB);
+      $('crashTrackBanner').hidden = true;
+      if ($('trackPointCount')) $('trackPointCount').textContent = '0 điểm GPS';
+      updateDraftDisplay();
+      toast('Đã hủy tuyến GPS dở.', 'info');
+    });
+
+    // V03: SW update banner & backup reminder banner
+    if ($('btnSwBannerUpdate')) {
+      $('btnSwBannerUpdate').addEventListener('click', function () {
+        if (state.swReg && state.swReg.waiting) state.swReg.waiting.postMessage('SKIP_WAITING');
+        setTimeout(function () { location.reload(); }, 300);
+      });
+    }
+    if ($('btnReminderBackupNow')) $('btnReminderBackupNow').addEventListener('click', function () { createQuickBackup(); });
+    if ($('btnReminderDismiss')) $('btnReminderDismiss').addEventListener('click', function () { $('backupReminderBanner').hidden = true; });
+
+    // V03: Backup shield buttons
+    if ($('btnQuickBackup')) $('btnQuickBackup').addEventListener('click', function () {
+      createQuickBackup().catch(function (err) { toast('Lỗi sao lưu: ' + err.message, 'warn'); });
+    });
+    if ($('restoreBackupInput')) {
+      $('restoreBackupInput').addEventListener('change', function (ev) {
+        var f = ev.target.files && ev.target.files[0]; if (!f) return;
+        var fr = new FileReader();
+        fr.onload = function (e) {
+          restoreFromBackupBytes(new Uint8Array(e.target.result)).catch(function (err) {
+            if ($('backupStatusText')) $('backupStatusText').textContent = '❌ ' + err.message;
+            toast(err.message, 'warn');
+          });
+        };
+        fr.readAsArrayBuffer(f);
+        ev.target.value = '';
+      });
+    }
+
+    // V03: QR share & import modals
+    if ($('btnQrCopyCode')) $('btnQrCopyCode').addEventListener('click', function () {
+      var ta = $('qrShareCode'); ta.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { toast('Đã sao chép mã QR!', 'ok'); });
+      else { document.execCommand('copy'); toast('Đã sao chép mã QR!', 'ok'); }
+    });
+    if ($('btnQrShareClose')) $('btnQrShareClose').addEventListener('click', function () { $('qrShareModal').hidden = true; });
+    if ($('btnOpenQrImport')) $('btnOpenQrImport').addEventListener('click', function () { $('qrImportModal').hidden = false; });
+    if ($('btnQrImportClose')) $('btnQrImportClose').addEventListener('click', function () {
+      if (state.qrScannerStop) { state.qrScannerStop(); state.qrScannerStop = null; }
+      $('qrScanVideo').hidden = true;
+      $('qrImportModal').hidden = true;
+    });
+    if ($('btnQrStartScan')) $('btnQrStartScan').addEventListener('click', function () {
+      if (!window.LPN_QR) return;
+      var v = $('qrScanVideo'); v.hidden = false;
+      $('qrScanStatus').textContent = 'Đang bật camera quét mã QR…';
+      state.qrScannerStop = window.LPN_QR.startCameraQrScan(
+        v,
+        function (decoded) {
+          v.hidden = true;
+          $('qrImportInput').value = decoded;
+          $('qrScanStatus').textContent = '✅ Đã quét thành công!';
+          if (importQrString(decoded)) $('qrImportModal').hidden = true;
+        },
+        function (errMsg) { v.hidden = true; $('qrScanStatus').textContent = errMsg; }
+      );
+    });
+    if ($('btnQrStopScan')) $('btnQrStopScan').addEventListener('click', function () {
+      if (state.qrScannerStop) { state.qrScannerStop(); state.qrScannerStop = null; }
+      $('qrScanVideo').hidden = true;
+      $('qrScanStatus').textContent = 'Đã tắt camera.';
+    });
+    if ($('btnQrImportApply')) $('btnQrImportApply').addEventListener('click', function () {
+      if (importQrString($('qrImportInput').value)) {
+        $('qrImportInput').value = '';
+        $('qrImportModal').hidden = true;
+      }
+    });
     $('offlineFileInput').addEventListener('change', handleOfflineFileImport);
     $('btnDownloadTiles').addEventListener('click', downloadCurrentAreaOffline);
     $('btnLoadDemo').addEventListener('click', loadDemoData);
@@ -981,6 +1338,7 @@
       if (!state.otcTrees.length) { toast('Hãy thêm cây vào OTC trước khi lưu.', 'warn'); return; }
       var id = 'otc_' + Date.now();
       window.LPN_TILES.saveOtcPlot({ id: id, code: $('otcCode').value, areaM2: parseFloat($('otcAreaM2').value), trees: state.otcTrees.slice(), updatedAt: new Date().toISOString() }).then(function () {
+        incrementUnsavedBackup();
         toast('Đã lưu phiếu OTC offline vào Dexie IndexedDB!', 'ok');
       });
     });
@@ -1071,6 +1429,16 @@
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js').then(function (reg) {
         state.swReg = reg;
+        if (reg.waiting && $('swUpdateBanner')) $('swUpdateBanner').hidden = false;
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller && $('swUpdateBanner')) {
+              $('swUpdateBanner').hidden = false;
+            }
+          });
+        });
       }).catch(function () {});
     }
   }
@@ -1086,12 +1454,38 @@
     registerServiceWorker();
     loadEvolutionLog();
 
+    if (window.LPN_POCKET) {
+      window.LPN_POCKET.ensureVisibilityListener(function () { return state.trackActive; }, checkAndUpdatePocketStatus);
+      window.LPN_POCKET.initBatteryMonitor(function (pct) {
+        window.LPN_POCKET.updateOledStats({ batteryPct: pct });
+      });
+    }
+
+    // Expose safe minimal hooks for automated Playwright V03 verification
+    window.LPN_APP_V03 = {
+      recordTrackPoint: function (pt) { return appendTrackPointPersistent(pt); },
+      getTrackCount: function () { return state.trackPoints.length; },
+      getFeatureCount: function () { return state.features.length; },
+      createBackupBytes: function () {
+        return collectFullBackupPayload().then(function (pl) {
+          return window.LPN_BACKUP.createBackupArchive(pl, window.LPN_ZIP);
+        });
+      },
+      restoreBackupBytes: function (u8) { return restoreFromBackupBytes(u8); },
+      openQrForFirstFeature: function () {
+        if (!state.features.length) return false;
+        openQrShareModal(state.features[0]);
+        return true;
+      }
+    };
+
     window.LPN_DB.init().then(function () {
       return Promise.all([
         window.LPN_DB.getSetting('theme', 'sunlight'),
         window.LPN_DB.getSetting('fontScale', 1.0),
         window.LPN_DB.getSetting('province', null),
-        window.LPN_DB.getAllFeatures()
+        window.LPN_DB.getAllFeatures(),
+        window.LPN_DB.getSetting('unsavedBackupCount', 0)
       ]);
     }).then(function (vals) {
       applyTheme(vals[0] || 'sunlight');
@@ -1105,11 +1499,15 @@
         populateProvinceDropdown('');
       }
       state.features = vals[3] || [];
+      state.unsavedBackupCount = Number(vals[4] || 0);
       recomputeAllTopology();
       renderFeaturesOnMap();
       renderDataList();
       renderOtcView();
       updateCoordReadout(DEFAULT_CENTER[0], DEFAULT_CENTER[1], null, null);
+      refreshBackupShield();
+      checkCrashTrackRecovery();
+      checkShareHashOnBoot();
     });
 
     if (window.LPN_AI) {

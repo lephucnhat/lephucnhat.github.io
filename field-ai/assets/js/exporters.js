@@ -387,6 +387,232 @@
     }, null, 2);
   }
 
+  function safeDownloadBinary(filename, uint8Array, mimeType, onFallback) {
+    try {
+      var blob = new Blob([uint8Array], { type: mimeType || 'application/octet-stream' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+      return { mode: 'download' };
+    } catch (_err) {
+      if (typeof onFallback === 'function') onFallback(filename, uint8Array);
+      return { mode: 'fallback' };
+    }
+  }
+
+  // ===== V03: QGIS & CheckCCRQT / FRMS Vietnamese Forestry Bridge =====
+  function buildForestryFeatureRecord(feature, idx, opts) {
+    var p = (feature && feature.properties) || {};
+    var m = p.metrics || {};
+    var o = opts || {};
+    var hasTopoErr = Array.isArray(p.topologyIssues) && p.topologyIssues.length > 0;
+    var defaultYear = new Date().getFullYear();
+    return {
+      MaLo: p.maLo || ('LO-' + String((idx || 0) + 1).padStart(3, '0')),
+      TieuKhu: p.tieuKhu || o.defaultTieuKhu || 'TK-01',
+      Khoanh: p.khoanh || o.defaultKhoanh || 'K-01',
+      LoaiRung: p.loaiRung || (p.category === 'Lâm nghiệp / Rừng' ? 'Rừng trồng sản xuất' : (p.category || 'Khác')),
+      LoaiCay: p.species || 'Chưa xác định',
+      NamTrong: Number(p.namTrong || o.defaultNamTrong || defaultYear),
+      DienTich_Ha: Number(Number(m.areaHa || p.declaredAreaHa || 0).toFixed(4)),
+      TruLuong_M3Ha: Number(Number(p.truLuongM3Ha || o.defaultTruLuong || 0).toFixed(2)),
+      TrangThai_EUDR: hasTopoErr ? 'LOI_EUDR' : 'DAT_EUDR',
+      NguoiDo: p.nguoiDo || o.defaultNguoiDo || 'HTX Keo Sơn',
+      NgayDo: (p.createdAt || new Date().toISOString()).slice(0, 10)
+    };
+  }
+
+  function toForestryGeoJSON(features, crsMeta, opts) {
+    var list = Array.isArray(features) ? features : [];
+    var meta = crsMeta || { provinceName: 'Quảng Trị', lon0: 106.25, k0: 0.9999 };
+    var out = {
+      type: 'FeatureCollection',
+      name: 'LPN_LamNghiep_LoRung',
+      metadata: {
+        generator: 'LPN Field AI V03 (FRMS / CheckCCRQT)',
+        crs_wgs84: 'urn:ogc:def:crs:OGC:1.3:CRS84',
+        vn2000_province: meta.provinceName,
+        vn2000_central_meridian: meta.lon0,
+        vn2000_scale_factor: meta.k0,
+        exported_at: new Date().toISOString()
+      },
+      features: list.map(function (f, idx) {
+        var p = Object.assign({}, f.properties || {});
+        if (Array.isArray(p.photos)) {
+          p.photoCount = p.photos.length;
+          delete p.photos;
+        }
+        var frms = buildForestryFeatureRecord(f, idx, opts);
+        var vn = p.vn2000 || {};
+        return {
+          type: 'Feature',
+          id: f.id || frms.MaLo,
+          geometry: {
+            type: f.geometry.type,
+            coordinates: roundCoords(f.geometry.coordinates)
+          },
+          properties: Object.assign({}, frms, {
+            TenLo: p.name || frms.MaLo,
+            HienTrang: p.status || '',
+            MucDo: p.severity || '',
+            VN2000_X: vn.xNorth !== undefined ? Number(Number(vn.xNorth).toFixed(2)) : null,
+            VN2000_Y: vn.yEast !== undefined ? Number(Number(vn.yEast).toFixed(2)) : null,
+            KinhTuyenTruc: meta.lon0,
+            GhiChu: p.notes || ''
+          })
+        };
+      })
+    };
+    return JSON.stringify(out, null, 2);
+  }
+
+  function toForestryAttributesCsv(features, opts) {
+    var list = Array.isArray(features) ? features : [];
+    var headers = [
+      'MaLo', 'TieuKhu', 'Khoanh', 'LoaiRung', 'LoaiCay',
+      'NamTrong', 'DienTich_Ha', 'TruLuong_M3Ha', 'TrangThai_EUDR', 'NguoiDo', 'NgayDo'
+    ];
+    var rows = [headers.join(',')];
+    list.forEach(function (f, idx) {
+      var r = buildForestryFeatureRecord(f, idx, opts);
+      rows.push(headers.map(function (h) { return csvCell(r[h]); }).join(','));
+    });
+    return '\uFEFF' + rows.join('\r\n');
+  }
+
+  function haversineM(lon1, lat1, lon2, lat2) {
+    var R = 6371008.8;
+    var tr = Math.PI / 180;
+    var dLat = (lat2 - lat1) * tr;
+    var dLon = (lon2 - lon1) * tr;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * tr) * Math.cos(lat2 * tr) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function toCornerCoordsCsv(features, vn2000Lib, crsMeta, opts) {
+    var list = Array.isArray(features) ? features : [];
+    var meta = crsMeta || { lon0: 106.25, k0: 0.9999 };
+    var headers = [
+      'MaLo', 'TenLo', 'Dinh_So', 'VN2000_X_Bac', 'VN2000_Y_Dong',
+      'Lat_WGS84', 'Lon_WGS84', 'KinhTuyenTruc', 'Canh_m'
+    ];
+    var rows = [headers.join(',')];
+    list.forEach(function (f, idx) {
+      if (!f || !f.geometry) return;
+      var p = f.properties || {};
+      var frms = buildForestryFeatureRecord(f, idx, opts);
+      var coords = [];
+      if (f.geometry.type === 'Point') coords = [f.geometry.coordinates];
+      else if (f.geometry.type === 'LineString') coords = f.geometry.coordinates || [];
+      else if (f.geometry.type === 'Polygon') {
+        coords = (f.geometry.coordinates[0] || []).slice();
+        if (coords.length > 1) {
+          var first = coords[0], last = coords[coords.length - 1];
+          if (first[0] === last[0] && first[1] === last[1]) coords.pop();
+        }
+      }
+      coords.forEach(function (pt, vIdx) {
+        var lon = pt[0], lat = pt[1];
+        var vn = (vn2000Lib && vn2000Lib.wgs84ToVn2000)
+          ? vn2000Lib.wgs84ToVn2000(lat, lon, meta.lon0, meta.k0)
+          : { xNorth: '', yEast: '' };
+        var edgeM = '';
+        if (coords.length >= 2) {
+          var nextIdx = (f.geometry.type === 'Polygon') ? ((vIdx + 1) % coords.length) : (vIdx + 1);
+          if (nextIdx < coords.length) {
+            edgeM = haversineM(lon, lat, coords[nextIdx][0], coords[nextIdx][1]).toFixed(2);
+          }
+        }
+        rows.push([
+          frms.MaLo, p.name || frms.MaLo, vIdx + 1,
+          vn.xNorth !== '' ? Number(vn.xNorth).toFixed(3) : '',
+          vn.yEast !== '' ? Number(vn.yEast).toFixed(3) : '',
+          round6(lat), round6(lon), meta.lon0, edgeM
+        ].map(csvCell).join(','));
+      });
+    });
+    return '\uFEFF' + rows.join('\r\n');
+  }
+
+  function toQgisQmlStyle() {
+    return '<!DOCTYPE qgis PUBLIC "http://mrcc.com/qgis.dtd" "SYSTEM">\n' +
+      '<qgis version="3.34.0-Prizren" styleCategories="Symbology|Labeling">\n' +
+      '  <renderer-v2 type="RuleRenderer" symbollevels="0" enableorderby="0">\n' +
+      '    <rules key="{lpn-field-ai-rules-v03}">\n' +
+      '      <rule key="{lpn-rule-ok}" label="Đạt chuẩn EUDR" filter="&quot;TrangThai_EUDR&quot; != \'LOI_EUDR\'" symbol="0"/>\n' +
+      '      <rule key="{lpn-rule-err}" label="Cảnh báo lỗi EUDR" filter="&quot;TrangThai_EUDR&quot; = \'LOI_EUDR\'" symbol="1"/>\n' +
+      '    </rules>\n' +
+      '    <symbols>\n' +
+      '      <symbol type="fill" name="0" alpha="0.45" clip_to_extent="1">\n' +
+      '        <layer class="SimpleFill" enabled="1" locked="0" pass="0">\n' +
+      '          <Option type="Map">\n' +
+      '            <Option name="color" type="QString" value="16,185,129,110"/>\n' +
+      '            <Option name="outline_color" type="QString" value="4,120,87,255"/>\n' +
+      '            <Option name="outline_style" type="QString" value="solid"/>\n' +
+      '            <Option name="outline_width" type="QString" value="0.86"/>\n' +
+      '            <Option name="outline_width_unit" type="QString" value="MM"/>\n' +
+      '          </Option>\n' +
+      '        </layer>\n' +
+      '      </symbol>\n' +
+      '      <symbol type="fill" name="1" alpha="0.55" clip_to_extent="1">\n' +
+      '        <layer class="SimpleFill" enabled="1" locked="0" pass="0">\n' +
+      '          <Option type="Map">\n' +
+      '            <Option name="color" type="QString" value="239,68,68,125"/>\n' +
+      '            <Option name="outline_color" type="QString" value="220,38,38,255"/>\n' +
+      '            <Option name="outline_style" type="QString" value="dash"/>\n' +
+      '            <Option name="outline_width" type="QString" value="1.06"/>\n' +
+      '            <Option name="outline_width_unit" type="QString" value="MM"/>\n' +
+      '          </Option>\n' +
+      '        </layer>\n' +
+      '      </symbol>\n' +
+      '    </symbols>\n' +
+      '  </renderer-v2>\n' +
+      '  <labeling type="simple">\n' +
+      '    <settings calloutType="simple">\n' +
+      '      <text-style fieldName="&quot;MaLo&quot; || \'\\n\' || round(&quot;DienTich_Ha&quot;, 2) || \' ha\'" isExpression="1" fontFamily="Arial" fontSize="9" fontWeight="75" textColor="6,78,59,255">\n' +
+      '        <text-buffer bufferDraw="1" bufferSize="1.1" bufferColor="255,255,255,235"/>\n' +
+      '      </text-style>\n' +
+      '      <placement placement="1" centroidWhole="1"/>\n' +
+      '    </settings>\n' +
+      '  </labeling>\n' +
+      '</qgis>\n';
+  }
+
+  function toQgisPackageZip(features, vn2000Lib, zipLib, crsMeta, opts) {
+    if (!zipLib || typeof zipLib.createZip !== 'function') {
+      return Promise.reject(new Error('Thiếu thư viện nén LPN_ZIP (zip-mini.js)'));
+    }
+    var meta = crsMeta || { provinceName: 'Quảng Trị', lon0: 106.25, k0: 0.9999 };
+    var guide =
+      'HUONG DAN MO GOI QGIS HOAN CHINH — LPN FIELD AI V03\n' +
+      '==================================================\n' +
+      '1. Giai nen thu muc nay vao may tinh.\n' +
+      '2. Keo tha tep LPN_LamNghiep_LoRung.geojson vao cua so QGIS.\n' +
+      '3. QGIS tu dong nhan tep kieu dang cung ten LPN_LamNghiep_LoRung.qml:\n' +
+      '   - Lo dat chuan EUDR: vien xanh la dam (#047857).\n' +
+      '   - Lo loi topology/EUDR: vien do net dut (#DC2626).\n' +
+      '   - Tu dong hien thi nhan: Ma lo + Dien tich (ha).\n' +
+      '4. Tep LPN_ToaDo_GocRanh_VN2000.csv chua toa do tung goc ranh VN-2000 (UTF-8 BOM).\n' +
+      '   He quy chieu: ' + meta.provinceName + ' | Kinh tuyen truc: ' + meta.lon0 + ' deg | k0=' + meta.k0 + '\n' +
+      '5. Tep LPN_BangThuocTinh_FRMS.csv chuan 11 truong CheckCCRQT / FRMS.\n';
+
+    var entries = [
+      { name: 'LPN_LamNghiep_LoRung.geojson', data: toForestryGeoJSON(features, meta, opts) },
+      { name: 'LPN_LamNghiep_LoRung.qml', data: toQgisQmlStyle() },
+      { name: 'LPN_ToaDo_GocRanh_VN2000.csv', data: toCornerCoordsCsv(features, vn2000Lib, meta, opts) },
+      { name: 'LPN_BangThuocTinh_FRMS.csv', data: toForestryAttributesCsv(features, opts) },
+      { name: 'HUONG_DAN_MO_QGIS.txt', data: guide }
+    ];
+    return zipLib.createZip(entries, { compress: true });
+  }
+
   return {
     toGeoJSON: toGeoJSON,
     toEudrGeoJSON: toEudrGeoJSON,
@@ -395,7 +621,14 @@
     toCSV: toCSV,
     toMarkdownReport: toMarkdownReport,
     toWordDocHtml: toWordDocHtml,
+    buildForestryFeatureRecord: buildForestryFeatureRecord,
+    toForestryGeoJSON: toForestryGeoJSON,
+    toForestryAttributesCsv: toForestryAttributesCsv,
+    toCornerCoordsCsv: toCornerCoordsCsv,
+    toQgisQmlStyle: toQgisQmlStyle,
+    toQgisPackageZip: toQgisPackageZip,
     isZaloWebView: isZaloWebView,
-    safeDownload: safeDownload
+    safeDownload: safeDownload,
+    safeDownloadBinary: safeDownloadBinary
   };
 }));

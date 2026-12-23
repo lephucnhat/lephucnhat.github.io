@@ -1,7 +1,7 @@
 {
-  "name": "LPN Field AI — Thu thập GIS Hiện trường",
+  "name": "LPN Field AI V03 — GIS Hiện trường, OTC & GeoAI",
   "short_name": "LPN Field AI",
-  "description": "Web-PWA thu thập dữ liệu GIS hiện trường, VN-2000, EUDR, Offline-First và 3 Lõi AI cho lâm nghiệp, nông nghiệp, địa chính & HTX.",
+  "description": "Web-PWA GIS hiện trường V03 vượt trội: OLED Pocket GPS bất tử, Lá chắn sao lưu SHA-256 (.lpn-backup), Gói QGIS .qml + QR ngoại tuyến, VN-2000 sai số <= 0.001 m, EUDR EU 2023/1115 và 4 Trụ cột AI.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

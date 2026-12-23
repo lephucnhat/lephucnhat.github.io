@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#064e3b">
-  <meta name="description" content="LPN Field AI V02 — Web-PWA GIS hiện trường vượt trội: Leaflet-Geoman, Shapefile VN-2000, Dexie Offline Tiles, OTC Lâm nghiệp, 699 loài cây, EUDR EU 2023/1115 và 4 Trụ cột AI.">
-  <title>LPN Field AI V02 — GIS Hiện&nbsp;trường, OTC &amp; GeoAI</title>
+  <meta name="description" content="LPN Field AI V03 — Web-PWA GIS hiện trường vượt trội: OLED Pocket GPS bất tử, Lá chắn sao lưu SHA-256 (.lpn-backup), Gói QGIS .qml + QR ngoại tuyến, OTC Lâm nghiệp, 699 loài cây, EUDR EU 2023/1115 và 4 Trụ cột AI.">
+  <title>LPN Field AI V03 — GIS Hiện&nbsp;trường, OTC &amp; GeoAI</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
@@ -20,7 +20,7 @@
         <img src="./assets/icon-192.png" alt="Logo LPN Field AI" class="brand-logo">
         <span class="brand-title">LPN Field&nbsp;AI</span>
         <span id="netStatusBadge" class="status-pill pill-online">Online</span>
-        <button id="btnEvolutionBadge" type="button" class="hdr-btn hdr-ver" title="Xem nhật ký tự tiến hóa &amp; cập nhật bản mới">V02 • 24/12</button>
+        <button id="btnEvolutionBadge" type="button" class="hdr-btn hdr-ver" title="Xem nhật ký tự tiến hóa &amp; cập nhật bản mới">V03 • 24/12</button>
       </div>
       <div class="header-controls">
         <button id="btnFontDown" type="button" class="hdr-btn" title="Giảm cỡ chữ">A-</button>
@@ -33,6 +33,17 @@
 
   <div id="zaloBanner" class="zalo-banner" hidden>
     Bạn đang mở trong Zalo — Xuất tệp sẽ dùng khung sao chép &amp; lưu an toàn. Nên chọn <b>⋮ → Mở bằng trình duyệt</b> để cài PWA, bật GPS &amp; Micro tốt nhất.
+  </div>
+
+  <div id="swUpdateBanner" class="update-banner" hidden>
+    <span id="swUpdateText">🚀 Có bản V03 mới — Chạm để cập nhật ngay</span>
+    <button id="btnSwBannerUpdate" type="button" class="btn-mini btn-update-cta">Cập nhật ngay</button>
+  </div>
+
+  <div id="backupReminderBanner" class="reminder-banner" hidden>
+    <span id="backupReminderText">🛡️ Bạn đã lưu 3 lô/phiếu mới chưa sao lưu an toàn.</span>
+    <button id="btnReminderBackupNow" type="button" class="btn-mini btn-update-cta">Sao lưu .lpn-backup</button>
+    <button id="btnReminderDismiss" type="button" class="btn-mini">Để sau</button>
   </div>
 
   <nav class="tab-bar" role="tablist" aria-label="Điều hướng chính LPN Field AI">
@@ -99,10 +110,21 @@
           <button id="btnOpenForm" type="button" class="btn btn-primary">💾 Nhập hồ sơ &amp; Lưu</button>
         </div>
 
+        <div id="crashTrackBanner" class="crash-banner" hidden>
+          <span id="crashTrackText">⚠️ Phát hiện tuyến GPS đang đo dở trước khi tắt máy!</span>
+          <div class="toolbar-row" style="margin:6px 0 0;">
+            <button id="btnCrashResume" type="button" class="btn-mini btn-primary">▶ Tiếp tục ghi</button>
+            <button id="btnCrashFinish" type="button" class="btn-mini btn-accent">⏹ Khép vùng &amp; Lưu</button>
+            <button id="btnCrashDiscard" type="button" class="btn-mini btn-danger-outline">✕ Hủy tuyến</button>
+          </div>
+        </div>
+
         <div id="trackControls" class="toolbar-row" hidden>
           <button id="btnTrackStart" type="button" class="btn btn-primary">▶ Bắt đầu ghi vết GPS</button>
           <button id="btnTrackStop" type="button" class="btn btn-danger" disabled>⏹ Khép vùng &amp; Lưu</button>
+          <button id="btnPocketMode" type="button" class="btn btn-pocket" title="Chế độ màn hình đen tuyền OLED giữ GPS sống khi bỏ túi đi rừng">🌙 Đút túi OLED</button>
           <span id="trackPointCount" class="stat-chip">0 điểm GPS</span>
+          <span id="wakeLockMiniStatus" class="tag-pill">Wake Lock: Chờ bật</span>
         </div>
 
         <div id="liveMetricBar" class="metric-bar">Chạm bản đồ, dùng công cụ Leaflet-Geoman bên trái bản đồ (vẽ/sửa/cắt/bắt dính) hoặc bấm "Chấm GPS".</div>
@@ -259,6 +281,27 @@
             </div>
           </div>
 
+          <details class="frms-details">
+            <summary>🌲 Thuộc tính chuẩn Lâm nghiệp (CheckCCRQT / FRMS — dùng cho Gói QGIS)</summary>
+            <div class="form-grid" style="margin-top:8px;">
+              <div class="field"><label for="fMaLo">Mã lô rừng (MaLo)</label><input id="fMaLo" type="text" placeholder="VD: QT-CL-001"></div>
+              <div class="field"><label for="fTieuKhu">Tiểu khu (TieuKhu)</label><input id="fTieuKhu" type="text" placeholder="VD: TK-582"></div>
+              <div class="field"><label for="fKhoanh">Khoảnh (Khoanh)</label><input id="fKhoanh" type="text" placeholder="VD: K-04"></div>
+              <div class="field">
+                <label for="fLoaiRung">Loại rừng (LoaiRung)</label>
+                <select id="fLoaiRung">
+                  <option value="Rừng trồng sản xuất">Rừng trồng sản xuất</option>
+                  <option value="Rừng tự nhiên sản xuất">Rừng tự nhiên sản xuất</option>
+                  <option value="Rừng phòng hộ">Rừng phòng hộ</option>
+                  <option value="Rừng đặc dụng">Rừng đặc dụng</option>
+                  <option value="Đất chưa có rừng">Đất chưa có rừng</option>
+                </select>
+              </div>
+              <div class="field"><label for="fNamTrong">Năm trồng (NamTrong)</label><input id="fNamTrong" type="number" min="1950" max="2100" placeholder="VD: 2022"></div>
+              <div class="field"><label for="fNguoiDo">Người đo (NguoiDo)</label><input id="fNguoiDo" type="text" placeholder="VD: Lê Phúc Nhật"></div>
+            </div>
+          </details>
+
           <div class="ai-box" style="margin-top:12px;">
             <label>[AI 2] Ảnh hiện trường đóng dấu Watermark (WGS-84 &amp; VN-2000) &amp; Thị&nbsp;giác&nbsp;AI</label>
             <div class="toolbar-row">
@@ -288,11 +331,30 @@
         </div>
 
         <div class="toolbar-row">
-          <button type="button" class="btn btn-primary" data-export="eudr">🌿 Xuất Hồ sơ EUDR (EU 2023/1115)</button>
+          <button type="button" class="btn btn-primary" data-export="qgis-zip">📦 Gói QGIS Hoàn Chỉnh (.zip)</button>
+          <button type="button" class="btn" data-export="eudr">🌿 Xuất Hồ sơ EUDR (EU 2023/1115)</button>
           <button type="button" class="btn" data-export="geojson">GeoJSON (QGIS)</button>
           <button type="button" class="btn" data-export="kml">KML (Google Earth)</button>
           <button type="button" class="btn" data-export="gpx">GPX (GPS)</button>
           <button type="button" class="btn" data-export="csv">CSV (Excel UTF-8)</button>
+        </div>
+
+        <div class="shield-box">
+          <div class="shield-head">
+            <strong>🛡️ Lá chắn Dữ&nbsp;liệu Bất&nbsp;tử (Chống mất bộ nhớ trình duyệt)</strong>
+            <span id="storagePersistBadge" class="acc-badge acc-mid">Đang kiểm tra…</span>
+          </div>
+          <div class="quota-track"><div id="storageQuotaBar" class="quota-fill" style="width:0%;"></div></div>
+          <div id="storageQuotaText" class="data-card-meta">Dung lượng bộ nhớ: Đang đo…</div>
+          <div class="toolbar-row" style="margin:8px 0 0;">
+            <button id="btnQuickBackup" type="button" class="btn btn-primary">💾 Sao lưu nhanh (.lpn-backup)</button>
+            <label class="btn file-btn">
+              ♻️ Khôi phục từ tệp
+              <input id="restoreBackupInput" type="file" accept=".lpn-backup,.zip">
+            </label>
+            <button id="btnOpenQrImport" type="button" class="btn btn-accent">📷 Quét / Nhập QR nhận lô</button>
+          </div>
+          <div id="backupStatusText" class="data-card-meta" style="margin-top:4px;"></div>
         </div>
 
         <div class="ai-box">
@@ -385,8 +447,59 @@
   </main>
 
   <footer class="app-footer">
-    <strong>LPN Field AI V02</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
+    <strong>LPN Field AI V03</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
   </footer>
+
+  <!-- OLED Pocket Tracker Overlay (98% Black, Anti-pocket-touch slider) -->
+  <div id="oledPocketOverlay" class="oled-overlay" hidden aria-hidden="true">
+    <div class="oled-inner">
+      <div class="oled-title">LPN FIELD AI • ĐANG GHI GPS NGẦM</div>
+      <div id="oledWakeStatus" class="oled-sub">Wake Lock: ĐANG GIỮ SÁNG</div>
+      <div class="oled-stats">
+        <div class="oled-stat"><span class="oled-lbl">Điểm đã ghi</span><strong id="oledPoints">0</strong></div>
+        <div class="oled-stat"><span class="oled-lbl">Quãng đường</span><strong id="oledDistance">0 m</strong></div>
+        <div class="oled-stat"><span class="oled-lbl">Sai số GPS</span><strong id="oledAccuracy">Chờ GPS…</strong></div>
+        <div class="oled-stat"><span class="oled-lbl">Dung lượng pin</span><strong id="oledBattery">—%</strong></div>
+      </div>
+      <div id="oledAlertLine" class="oled-alert" hidden></div>
+      <div class="oled-unlock-wrap">
+        <label for="pocketUnlockSlider" class="oled-sub">Trượt sang phải để mở khóa chạm</label>
+        <input id="pocketUnlockSlider" type="range" min="0" max="100" value="0" class="oled-slider" aria-label="Trượt để mở khóa màn hình OLED">
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline QR Share Modal -->
+  <div id="qrShareModal" class="modal-backdrop" hidden>
+    <div class="modal-card" style="text-align:center;">
+      <h2 id="qrShareTitle">Chia sẻ nhanh 01 lô rừng bằng Mã QR</h2>
+      <p style="margin:0 0 8px;font-size:0.88rem;">Không cần mạng — máy kia mở Camera mặc định hoặc nút <b>Quét / Nhập QR</b> để nhận ngay ranh lô.</p>
+      <div class="qr-canvas-wrap"><canvas id="qrCanvas" width="260" height="260"></canvas></div>
+      <textarea id="qrShareCode" readonly style="min-height:66px;font-family:monospace;font-size:0.78rem;margin-top:8px;"></textarea>
+      <div class="toolbar-row" style="justify-content:center;">
+        <button id="btnQrCopyCode" type="button" class="btn btn-primary">📋 Sao chép mã</button>
+        <button id="btnQrShareClose" type="button" class="btn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline QR Import / Scan Modal -->
+  <div id="qrImportModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h2>Quét hoặc Nhập Mã QR nhận lô rừng</h2>
+      <video id="qrScanVideo" class="qr-video" playsinline muted hidden></video>
+      <div id="qrScanStatus" class="data-card-meta" style="margin-bottom:8px;">Bấm "Bật Camera quét" hoặc dán trực tiếp chuỗi <code>LPN3:...</code> bên dưới.</div>
+      <div class="toolbar-row" style="margin:0 0 8px;">
+        <button id="btnQrStartScan" type="button" class="btn btn-accent">📷 Bật Camera quét</button>
+        <button id="btnQrStopScan" type="button" class="btn">⏹ Tắt Camera</button>
+      </div>
+      <textarea id="qrImportInput" placeholder="Dán chuỗi LPN3:... hoặc link https://lephucnhat.vn/field-ai/#share=LPN3:..." style="min-height:84px;font-family:monospace;font-size:0.82rem;"></textarea>
+      <div class="toolbar-row">
+        <button id="btnQrImportApply" type="button" class="btn btn-primary">➕ Nhận lô vào bản đồ</button>
+        <button id="btnQrImportClose" type="button" class="btn">Đóng</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Evolution Drawer / Modal -->
   <div id="evolutionModal" class="modal-backdrop" hidden>
@@ -430,6 +543,10 @@
   <script src="./assets/js/shapefile-loader.js"></script>
   <script src="./assets/js/gis-engine.js"></script>
   <script src="./assets/js/storage-idb.js"></script>
+  <script src="./assets/js/zip-mini.js"></script>
+  <script src="./assets/js/pocket-tracker.js"></script>
+  <script src="./assets/js/backup-shield.js"></script>
+  <script src="./assets/js/qr-share.js"></script>
   <script src="./assets/js/camera-watermark.js"></script>
   <script src="./assets/js/exporters.js"></script>
   <script src="./assets/js/ai-copilot.js"></script>

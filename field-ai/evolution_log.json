@@ -1,17 +1,26 @@
 {
-  "current_version": "V02",
-  "build": 2,
-  "updated_at": "24/12 01:40",
+  "current_version": "V03",
+  "build": 3,
+  "updated_at": "24/12 02:05",
   "history": [
+    {
+      "version": "V03",
+      "ts": "24/12 02:05",
+      "model": "system-upgrade",
+      "title": "Nâng cấp đột phá V03: Triệt tiêu 3 giới hạn Web-PWA & Tự tối ưu có thước đo",
+      "detail": "Tích hợp OLED Pocket GPS Tracker (Wake Lock + màn hình đen tuyền 98% + trượt mở khóa + Crash-Resilient IndexedDB + cảnh báo đứt >30s/lệch >15m), Lá chắn Dữ liệu Bất tử (.lpn-backup nén SHA-256 + Persistent Storage + nhắc sau 3 lô), Gói QGIS Hoàn Chỉnh (.zip: GeoJSON + CSV góc ranh VN-2000 BOM + FRMS 11 trường + kiểu dáng .qml) & QR chia sẻ ranh lô không cần mạng."
+    },
     {
       "version": "V02",
       "ts": "24/12 01:40",
+      "model": "system-upgrade",
       "title": "Nâng cấp đột phá V02 vượt chuẩn LVTField",
       "detail": "Tích hợp Leaflet-Geoman (vẽ/sửa/cắt/bắt dính/ghép lô), Shapefile .zip tự nhận VN-2000, Dexie Offline Area Tile Cache, phân hệ OTC Lâm nghiệp + biểu đồ cấp kính + Carbon, CSDL 699 loài cây tìm kiếm <50ms, chuẩn EUDR EU 2023/1115, [AI 4] + giọng đọc TTS tiếng Việt, nhãn Tiến hóa trực tiếp."
     },
     {
       "version": "V01",
       "ts": "24/12 01:22",
+      "model": "system-upgrade",
       "title": "Bản dựng nền tảng Offline-First PWA",
       "detail": "Leaflet 1.9.4 + Turf.js 7.2 + PMTiles 3.2 vendored cục bộ, VN-2000 7 tham số QĐ 05/2007 (sai số 0.0000 m vs pyproj), 63/34 tỉnh, ảnh đóng dấu watermark, xuất QGIS (GeoJSON/KML/GPX/CSV BOM), 3 lõi AI & Zalo WebView."
     }

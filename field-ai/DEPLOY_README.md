@@ -1,5 +1,6 @@
-# LPN FIELD AI — BẢN XUẤT BẢN SẠCH (`https://lephucnhat.vn/field-ai/`)
+# LPN FIELD AI V03 — BẢN XUẤT BẢN SẠCH (`https://lephucnhat.vn/field-ai/`)
 
-- **Phiên bản:** `V02` | **SW Cache:** `lpn-field-ai-v02-d32941b6`
-- **Dung lượng:** `1,642,736` bytes (`26` tệp sạch)
-- **Bảo mật:** 0 API key hardcode, 100% đường dẫn tương đối (`./`), 0 CDN runtime phụ thuộc.
+- **Phiên bản:** `V03` | **SW Cache:** `lpn-field-ai-v03-24185b88`
+- **Dung lượng:** `1,741,262` bytes (`30` tệp sạch)
+- **Đột phá V03:** OLED Pocket GPS bất tử (Wake Lock + Crash-Resilient IndexedDB), Lá chắn Dữ liệu Bất tử (`.lpn-backup` SHA-256), Gói QGIS Hoàn Chỉnh (`.zip` + `.qml` + FRMS 11 trường), QR ngoại tuyến.
+- **Bảo mật:** 0 API key hardcode, 100% đường dẫn tương đối (`./`), 0 CDN runtime phụ thuộc, tách biệt `native_capacitor/`.

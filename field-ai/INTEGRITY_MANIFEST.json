@@ -1,15 +1,15 @@
 {
   "app": "LPN Field AI",
-  "version": "V02",
-  "sw_cache_name": "lpn-field-ai-v02-d32941b6",
-  "packaged_at": "2026-12-24T01:42:02",
-  "file_count": 26,
-  "total_bytes": 1642736,
+  "version": "V03",
+  "sw_cache_name": "lpn-field-ai-v03-24185b88",
+  "packaged_at": "2026-12-24T02:06:33",
+  "file_count": 30,
+  "total_bytes": 1741262,
   "files": [
     {
       "path": "assets/css/lpn-field.css",
-      "bytes": 13862,
-      "sha256": "2d99f4b7a92f989306ee4183e1a38389c9acb06798a0c7c451b84b5cbd6debb2"
+      "bytes": 17865,
+      "sha256": "24e52e478c6b8418ee8f514f236c4d3e41105c57b4fdb6e9766b53a6bdc272f9"
     },
     {
       "path": "assets/icon-192.png",
@@ -28,8 +28,13 @@
     },
     {
       "path": "assets/js/app.js",
-      "bytes": 60154,
-      "sha256": "7ffdbd702ecd7fd23b05a8891daab5d5064cd585b7ea6264c7d22dda7fa8182a"
+      "bytes": 78906,
+      "sha256": "a011986c71f3b21e77379a551e29e1766dca83d804a387de17f6d2305aa3aba9"
+    },
+    {
+      "path": "assets/js/backup-shield.js",
+      "bytes": 8989,
+      "sha256": "7ddf94d19e10e6c956b3490972fec9b441bf1e50c235e1dc0852b5ed3499dee9"
     },
     {
       "path": "assets/js/camera-watermark.js",
@@ -38,8 +43,8 @@
     },
     {
       "path": "assets/js/exporters.js",
-      "bytes": 18574,
-      "sha256": "86f9dc3397d4249bf65af68c5fbd1cefaf58763df4c6c785c88f5c3312f1d7e2"
+      "bytes": 29617,
+      "sha256": "3c29c5737f7b072956f3beebbcdd9e69ddd7fd2edf5b1285340cf74dfe39788d"
     },
     {
       "path": "assets/js/gis-engine.js",
@@ -57,6 +62,16 @@
       "sha256": "8318cf1d2acc99afeeae18397ce53ef186602f67bbaefd9f74388c436fd89a38"
     },
     {
+      "path": "assets/js/pocket-tracker.js",
+      "bytes": 10861,
+      "sha256": "af44e25faaba17c7f0a637ec59eac10bdb8437f67251a4c894c580a7c3b48398"
+    },
+    {
+      "path": "assets/js/qr-share.js",
+      "bytes": 21704,
+      "sha256": "103a31f9c86a3d5530dee125f10a28cb366661ad94ec88028ba0ecc59111ba46"
+    },
+    {
       "path": "assets/js/shapefile-loader.js",
       "bytes": 4637,
       "sha256": "a772d4c8d2b87012c384dcf552030dc2c375fe865b894b8538e82c0859114e08"
@@ -68,13 +83,18 @@
     },
     {
       "path": "assets/js/storage-idb.js",
-      "bytes": 5777,
-      "sha256": "7127649def78b09e4c8e421eff7cdbd46656c473c1f9725ea55769579277960f"
+      "bytes": 8494,
+      "sha256": "0e9608f183cba074efb42c804197d8991cf5f4e8a794575318b0c39be706906b"
     },
     {
       "path": "assets/js/vn2000.js",
       "bytes": 18729,
       "sha256": "4f3796897be04783315ee88611dfbb3309fc4fce8442934333d2eb14f9ed26a4"
+    },
+    {
+      "path": "assets/js/zip-mini.js",
+      "bytes": 11401,
+      "sha256": "50545ff3c1c072108faf1c37aa580536d8dd77661bd0815b0c57413991671faf"
     },
     {
       "path": "assets/vendor/dexie.min.js",
@@ -118,23 +138,23 @@
     },
     {
       "path": "evolution_log.json",
-      "bytes": 972,
-      "sha256": "ce712fd82299cebc913540715f07b9c1127ea0f98085e534532bde33d059aa2b"
+      "bytes": 1693,
+      "sha256": "f29d43befd72162a70bce475cad24d7d23b913ccef6ac48f781d2e31a39d7786"
     },
     {
       "path": "index.html",
-      "bytes": 25585,
-      "sha256": "bdb3fbe8fbf34790e79af3e243b59776a6c73f8d300e4ee0ab4289eecdd5c461"
+      "bytes": 33709,
+      "sha256": "2c4afc5b2b31652308400987b756e1731eb042d284a47c01a9329df8e6c73940"
     },
     {
       "path": "manifest.webmanifest",
-      "bytes": 747,
-      "sha256": "f69d0a0bd12f43cad915929715c902d95afc9d44b1f9c3f24ac5133b25faabd5"
+      "bytes": 827,
+      "sha256": "757f74172b669330ff3f3104bc6f48b0af37a6ca450a05ce1b7a0c84f14a12bc"
     },
     {
       "path": "sw.js",
-      "bytes": 3721,
-      "sha256": "c3cc947f7be0e7eac40da39c9deffae8f62f9a87bc3b8fb263e51003f4e425de"
+      "bytes": 3852,
+      "sha256": "98b51bc37e7388dafc909957e0ac836e2c1618090c1082fa97989cb9b9ae6a87"
     }
   ]
 }
