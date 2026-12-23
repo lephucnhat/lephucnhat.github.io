@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2439">
+  <title>Tư Duy Làm Chủ AI &amp; Tiếp Nhận Kho Mã Nguồn Mở Cho Người Chưa Từng Viết Code — Lê Phúc Nhật | lephucnhat.vn</title>
+  <meta name="description" content="Khi tiếng Việt đời thường trở thành ngôn ngữ giao việc cho máy tính: cách đứng trên vai kho mở cộng đồng, giữ 3 ngăn an toàn và tránh 5 lỗi thường gặp.">
+  <link rel="canonical" href="https://lephucnhat.vn/hoc-ai/bai-giang/lam-chu-ai-va-ma-nguon-mo-github.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lephucnhat.vn/hoc-ai/bai-giang/lam-chu-ai-va-ma-nguon-mo-github.html">
+  <meta property="og:title" content="Tư Duy Làm Chủ AI &amp; Tiếp Nhận Kho Mã Nguồn Mở Cho Người Chưa Từng Viết Code">
+  <meta property="og:description" content="Khi tiếng Việt đời thường trở thành ngôn ngữ giao việc cho máy tính: cách đứng trên vai kho mở cộng đồng, giữ 3 ngăn an toàn và tránh 5 lỗi thường gặp.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tư Duy Làm Chủ AI & Tiếp Nhận Kho Mã Nguồn Mở Cho Người Chưa Từng Viết Code", "description": "Khi tiếng Việt đời thường trở thành ngôn ngữ giao việc cho máy tính: cách đứng trên vai kho mở cộng đồng, giữ 3 ngăn an toàn và tránh 5 lỗi thường gặp.", "inLanguage": "vi-VN", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "Lê Phúc Nhật", "url": "https://lephucnhat.vn/"}, "mainEntityOfPage": "https://lephucnhat.vn/hoc-ai/bai-giang/lam-chu-ai-va-ma-nguon-mo-github.html"}</script>
+  <style>
+:root {
+  --lpn-font-scale: 1;
+  --bg-page: #faf7f0;
+  --bg-surface: #ffffff;
+  --bg-soft: #f2ece0;
+  --bg-hero-start: #0c1f33;
+  --bg-hero-end: #173a59;
+  --brand-deep: #0f2439;
+  --brand-main: #1b3f60;
+  --gold: #d49b35;
+  --gold-bright: #f2ca70;
+  --gold-soft: #fdf4dc;
+  --text-main: #17212b;
+  --text-muted: #4a5766;
+  --text-on-dark: #faf7f0;
+  --border: #dfd6c5;
+  --ok: #0e6f52;
+  --ok-soft: #e6f5ef;
+  --warn-soft: #fef2e4;
+  --warn-border: #e7be89;
+  --shadow-sm: 0 4px 14px rgba(15, 36, 57, 0.06);
+  --shadow-md: 0 12px 30px rgba(15, 36, 57, 0.12);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --header-h: 64px;
+}
+html[data-theme="warm-sepia"] {
+  --bg-page: #f7f1e3;
+  --bg-surface: #fcf8ef;
+  --bg-soft: #ece3cf;
+  --bg-hero-start: #1f2b36;
+  --bg-hero-end: #2f3e4b;
+  --brand-deep: #1c1917;
+  --brand-main: #3f301e;
+  --gold: #a66a0e;
+  --gold-bright: #e5b85c;
+  --gold-soft: #efe3c8;
+  --text-main: #1c1917;
+  --text-muted: #4b4338;
+  --text-on-dark: #f7f1e3;
+  --border: #d7ccb4;
+  --ok: #135d42;
+  --ok-soft: #e1efe6;
+  --warn-soft: #f2e4cc;
+  --warn-border: #c9a775;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  font-size: calc(16px * var(--lpn-font-scale, 1));
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  padding-top: var(--header-h);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.76;
+  min-height: 100vh;
+}
+a { color: inherit; }
+.skip-link {
+  position: fixed; top: -120px; left: 12px; z-index: 3000;
+  background: var(--gold-bright); color: #111b24; font-weight: 800;
+  padding: 10px 16px; border-radius: 10px; text-decoration: none;
+}
+.skip-link:focus { top: 10px; }
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1260;
+  height: var(--header-h);
+  background: var(--bg-hero-start);
+  border-bottom: 2px solid var(--gold);
+  color: #faf7f0;
+}
+.header-inner {
+  max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  text-decoration: none; color: #faf7f0; min-width: 0; flex-shrink: 1;
+}
+.brand-dot {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  background: radial-gradient(circle at 35% 35%, #f7db8e, #c5851d);
+  border: 2px solid #f7db8e; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; color: #0f2439; font-weight: 900;
+}
+.brand-name { font-size: 15px; font-weight: 800; white-space: nowrap; }
+.brand-domain { font-size: 12px; color: #f2ca70; display: block; line-height: 1.1; white-space: nowrap; }
+.header-nav { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.header-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.hbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 0 11px; border-radius: 10px;
+  border: 1px solid rgba(242, 202, 112, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #faf7f0; font-family: inherit; font-size: 13px; font-weight: 700;
+  line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.hbtn:hover, .hbtn:focus-visible { background: rgba(242, 202, 112, 0.22); border-color: #f2ca70; outline: none; }
+.hbtn.active-theme { background: #f2ca70; color: #17212b; border-color: #f2ca70; }
+.zalo-banner {
+  display: none; background: var(--warn-soft); border-bottom: 2px solid var(--warn-border);
+  color: #4f2c07; padding: 10px 14px; font-size: 0.92rem; font-weight: 600;
+}
+.zalo-banner.show { display: block; }
+.zalo-banner-inner {
+  max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.zalo-banner button {
+  min-width: 38px; min-height: 38px; border-radius: 8px; border: 1px solid var(--warn-border);
+  background: #fff; color: #4f2c07; font-weight: 800; cursor: pointer;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.hero {
+  background: linear-gradient(145deg, var(--bg-hero-start), var(--bg-hero-end));
+  color: var(--text-on-dark); padding: 34px 0 32px; border-bottom: 4px solid var(--gold);
+}
+.hero-kicker {
+  display: inline-block; font-size: 0.85rem; font-weight: 700; color: #f6d583;
+  background: rgba(242, 202, 112, 0.14); border: 1px solid rgba(242, 202, 112, 0.4);
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 12px; font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+  line-height: 1.28; font-weight: 800; color: #fffaf0; text-wrap: balance;
+}
+.hero-summary { margin: 0 0 16px; font-size: 1.04rem; color: #e8eef5; line-height: 1.7; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.9rem; color: #f4ebd8; }
+.hero-pill {
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.poem-box {
+  margin: 18px 0 0; padding: 14px 18px; border-left: 4px solid #f0ca75;
+  background: rgba(255, 255, 255, 0.08); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic; color: #fff8e6; line-height: 1.75;
+}
+.toolbar-card {
+  margin: 22px auto 0; background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 16px 18px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.voice-select, .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 8px 14px; border-radius: 12px;
+  font-family: inherit; font-size: 0.94rem; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.voice-select {
+  border: 1.5px solid var(--border); background: var(--bg-page); color: var(--text-main);
+}
+.btn-dark { background: var(--brand-deep); color: #fffaf0; border: 1.5px solid var(--brand-deep); }
+.btn-dark.speaking { background: #a5372b; border-color: #a5372b; }
+.btn-primary { background: linear-gradient(135deg, #e5b44c, #c5851d); color: #131c24; border: 1.5px solid #b77916; }
+.btn-soft { background: var(--bg-soft); color: var(--brand-deep); border: 1.5px solid var(--border); }
+.btn-soft:hover { background: var(--gold-soft); border-color: var(--gold); }
+.btn-copy {
+  background: var(--brand-deep); color: #fffaf0; border: 1.5px solid var(--brand-deep);
+  min-height: 44px; padding: 8px 14px; font-size: 0.9rem;
+}
+.btn-copy.copied { background: var(--ok); border-color: var(--ok); }
+.toc-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px;
+  border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border);
+  text-decoration: none; font-size: 0.9rem; font-weight: 700; color: var(--brand-deep);
+}
+.toc-link:hover { background: var(--gold-soft); border-color: var(--gold); }
+.voice-status { font-size: 0.9rem; color: var(--ok); font-weight: 700; min-height: 1.2em; }
+.lesson-section {
+  background: var(--bg-surface); border: 1px solid var(--border); border-top: 5px solid var(--gold);
+  border-radius: var(--radius-lg); padding: 24px 26px; margin: 22px 0; box-shadow: var(--shadow-sm);
+}
+.lesson-section h2 {
+  margin: 0 0 12px; font-size: clamp(1.26rem, 2.4vw, 1.62rem);
+  line-height: 1.32; color: var(--brand-deep); text-wrap: balance;
+}
+.lesson-lead { font-size: 1.03rem; margin: 0 0 14px; }
+.points-list { margin: 0; padding-left: 22px; }
+.points-list li { margin-bottom: 10px; }
+.compare-wrap { overflow-x: auto; margin-top: 12px; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
+.compare-table th, .compare-table td {
+  border: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top;
+}
+.compare-table th.col-a { background: var(--warn-soft); color: #5f3409; width: 45%; }
+.compare-table th.col-b { background: var(--ok-soft); color: #0e593e; width: 55%; }
+.prompt-card {
+  background: var(--bg-soft); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px; margin: 14px 0;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.prompt-title { font-weight: 800; color: var(--brand-deep); font-size: 0.98rem; }
+.prompt-code {
+  margin: 0; padding: 14px; background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: 10px; white-space: pre-wrap; word-break: break-word;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 0.96rem; line-height: 1.65; color: var(--text-main);
+}
+.progress-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0 14px; }
+.progress-track {
+  flex: 1 1 200px; height: 12px; border-radius: 999px;
+  background: var(--bg-soft); border: 1px solid var(--border); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--ok));
+  transition: width 0.25s ease;
+}
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+  background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px;
+  margin-bottom: 10px; cursor: pointer;
+}
+.check-item input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--ok); flex-shrink: 0; }
+.check-item.done { background: var(--ok-soft); border-color: rgba(14, 111, 82, 0.35); }
+.lesson-nav-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 14px;
+}
+.nav-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px;
+  background: var(--bg-surface); border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  text-decoration: none; color: var(--brand-deep); box-shadow: var(--shadow-sm);
+}
+.nav-card:hover { border-color: var(--gold); background: var(--gold-soft); }
+.nav-card small { color: var(--text-muted); font-weight: 700; }
+.nav-card strong { font-size: 1rem; line-height: 1.4; }
+.site-footer {
+  background: var(--bg-hero-start); color: #f4ebd8; border-top: 4px solid var(--gold);
+  padding: 26px 0 30px; margin-top: 30px;
+}
+.footer-inner {
+  max-width: 960px; margin: 0 auto; padding: 0 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.94rem; }
+.footer-links a { color: #f5d382; text-decoration: none; font-weight: 700; }
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--ok); color: #fff; padding: 11px 18px; border-radius: 999px;
+  font-size: 0.94rem; font-weight: 700; z-index: 2500; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease; box-shadow: var(--shadow-md);
+}
+.toast.show { opacity: 1; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(10, 20, 32, 0.72); z-index: 2600;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: min(620px, 100%); background: var(--bg-surface); border-radius: var(--radius-lg);
+  padding: 20px; border: 2px solid var(--gold); box-shadow: var(--shadow-md);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.modal-textarea {
+  width: 100%; min-height: 180px; padding: 12px; border-radius: 10px;
+  border: 1.5px solid var(--border); font-size: 0.95rem; line-height: 1.55;
+  background: var(--bg-page); color: var(--text-main);
+}
+.scroll-top-btn {
+  position: fixed; right: 16px; bottom: 20px; width: 46px; height: 46px;
+  border-radius: 50%; border: 2px solid var(--gold-bright); background: var(--brand-deep);
+  color: #fffaf0; font-size: 1.2rem; font-weight: 800; cursor: pointer; z-index: 1500;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s ease;
+}
+.scroll-top-btn.visible { opacity: 1; pointer-events: auto; }
+@media (max-width: 720px) {
+  .hide-sm { display: none !important; }
+  .brand-domain { display: none; }
+  .lesson-section { padding: 18px 16px; }
+  .lesson-nav-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .hbtn { padding: 0 8px; font-size: 12px; }
+  .brand-name { font-size: 14px; }
+}
+</style>
+</head>
+<body data-lesson-slug="lam-chu-ai-va-ma-nguon-mo-github">
+  <a class="skip-link" href="#lessonBody">Chuyển thẳng tới nội dung bài học</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" title="Quay về Cổng Học AI Tỉnh Thức">
+        <span class="brand-dot" aria-hidden="true">☀</span>
+        <span>
+          <span class="brand-name">Lê Phúc Nhật</span>
+          <span class="brand-domain">lephucnhat.vn/hoc-ai</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Điều hướng bài học">
+        <a class="hbtn hide-sm" href="../index.html" title="Về Cổng Học AI">← Cổng Học AI</a>
+        <a class="hbtn hide-sm" href="../../lpn-dao-tao-se-chia/" title="Kho đào tạo">Kho Bài</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" id="btnThemeSepia" class="hbtn" onclick="window.lpnToggleSepia()" title="Bật hoặc tắt chế độ Giấy Dó Dịu Mắt">Giấy Dó</button>
+        <button type="button" class="hbtn" onclick="window.lpnAdjustFont(-0.08)" title="Thu nhỏ cỡ chữ">A-</button>
+        <button type="button" class="hbtn hide-sm" onclick="window.lpnResetFont()" title="Đặt lại cỡ chữ chuẩn 100%">Chuẩn</button>
+        <button type="button" class="hbtn" onclick="window.lpnAdjustFont(0.08)" title="Phóng to cỡ chữ">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="zaloHintBanner" class="zalo-banner" role="note">
+    <div class="zalo-banner-inner">
+      <span>💡 Bạn đang mở trong Zalo: hãy bấm dấu <strong>⋮</strong> ở góc trên → <strong>Mở bằng trình duyệt</strong> để dùng Giọng đọc &amp; Lưu checklist ổn định nhất.</span>
+      <button type="button" id="zaloHintClose" title="Ẩn thông báo">✕</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-kicker">Chuyên Đề Mới • 01 • Làm Chủ AI &amp; Mở</span>
+      <h1>🚀 Tư Duy Làm Chủ AI &amp; Tiếp Nhận Kho Mã Nguồn Mở Cho Người Chưa Từng Viết Code</h1>
+      <p class="hero-summary">Khi tiếng Việt đời thường trở thành ngôn ngữ giao việc cho máy tính: cách đứng trên vai kho mở cộng đồng, giữ 3 ngăn an toàn và tránh 5 lỗi thường gặp.</p>
+      <div class="hero-meta">
+        <span class="hero-pill">📅 23/12/2026</span>
+        <span class="hero-pill">⏱️ Đọc khoảng 12 phút</span>
+        <span class="hero-pill">🎯 Cơ bản – Trung cấp</span>
+      </div>
+      <blockquote class="poem-box">Chẳng cần giỏi code mới làm thầy,<br>
+            Nói rõ tâm mình máy chạy ngay.<br>
+            Kho mở ngàn năm chung góp trí,<br>
+            Ba ngăn giữ chặt chẳng lung lay.</blockquote>
+    </div>
+  </section>
+
+  <main class="container" id="lessonBody">
+    <div class="toolbar-card">
+      <div class="voice-row">
+        <button type="button" class="btn btn-dark" id="btnVoiceToggle">🔊 Nghe giọng đọc</button>
+        <label for="voiceRate" style="font-weight:700;font-size:0.9rem;">Tốc độ:</label>
+        <select id="voiceRate" class="voice-select">
+          <option value="0.9">0.9x Chậm rãi</option>
+          <option value="1" selected>1.0x Tự nhiên</option>
+          <option value="1.15">1.15x Nhanh gọn</option>
+        </select>
+        <span id="voiceStatus" class="voice-status" role="status" aria-live="polite"></span>
+      </div>
+      <nav class="toc-list" aria-label="Mục lục nhảy nhanh">
+        <a class="toc-link" href="#goc-re">1. Ngôn Ngữ Tự Nhiên Là …</a> <a class="toc-link" href="#dung-tren-vai">2. Đứng Trên Vai Kho Mở …</a> <a class="toc-link" href="#nam-chot-an-toan">3. 5 Chốt Chống Lỗi “Kéo…</a> <a class="toc-link" href="#vi-du-thuc-te">4. Ví Dụ Đời Thực Tại Vư…</a> <a class="toc-link" href="#thuc-hanh-ai">Câu lệnh AI</a> <a class="toc-link" href="#hanh-dong-7-ngay">Checklist</a>
+      </nav>
+    </div>
+
+        <section class="lesson-section" id="goc-re">
+        <h2>1. Ngôn Ngữ Tự Nhiên Là Ngôn Ngữ Lập Trình Mới</h2>
+        <p class="lesson-lead">Trước đây, muốn dựng một công cụ nhỏ trên máy tính, ta phải học hàng trăm dòng ký hiệu khô khan. Ngày nay, rào cản lớn nhất không còn là kỹ thuật mà là sự rõ ràng trong tư duy: bạn mô tả được vấn đề của mình thật rành mạch thì trợ lý AI có thể dựng giúp bản đầu tiên trong vài phút.</p>
+        <ul class="points-list">
+            <li><strong>Không cần tuổi trẻ hay bằng công nghệ:</strong> Kinh nghiệm sống, sự am hiểu gia đình, nhà vườn, hợp tác xã hay lớp học của người trung niên chính là “bộ dữ liệu quý” mà máy tính không tự có được.</li>
+            <li><strong>Vai trò Nhạc trưởng:</strong> Bạn không cần tự mình chơi từng cây đàn; việc của bạn là hiểu rõ mình muốn bản nhạc gì, kiểm chứng âm thanh đầu ra và giữ nhịp an toàn.</li>
+            <li><strong>Chống tâm lý chạy theo phong trào (FOMO):</strong> Mỗi tuần đều có hàng chục công cụ AI mới. Người tỉnh thức chỉ chọn đúng 1 công cụ giải quyết 1 việc thật mỗi tuần, dùng nhuần nhuyễn rồi mới mở thêm.</li>
+          </ul>
+      </section>
+    <section class="lesson-section" id="dung-tren-vai">
+        <h2>2. Đứng Trên Vai Kho Mở Cộng Đồng</h2>
+        <p class="lesson-lead">Thế giới mã nguồn mở hoạt động giống như một khu vườn chung: hàng triệu kỹ sư giỏi khắp nơi chia sẻ miễn phí những bộ khung chuẩn sạch để người đi sau không phải phát minh lại bánh xe.</p>
+        <div class="compare-wrap"><table class="compare-table"><thead><tr><th class="col-a">Cách nghĩ / Điểm cũ</th><th class="col-b">Góc nhìn tỉnh thức &amp; ứng dụng</th></tr></thead><tbody>
+              <tr><td><strong>Tự mày mò làm lại từ đầu trong bế tắc</strong></td><td>Kế thừa khung mã mở chuẩn sạch, tập trung thời gian vào nội dung và giá trị thật cho bà con, học viên</td></tr>
+              <tr><td><strong>Thấy gì cũng tải về đầy máy, mở không lên</strong></td><td>Đọc kỹ tệp hướng dẫn ngắn trước, chọn đúng 1 công cụ phù hợp nhu cầu hiện tại</td></tr>
+              <tr><td><strong>Lưu chung mã nguồn, mật khẩu và bài làm riêng</strong></td><td>Tách bạch 3 ngăn rõ ràng: Lõi chuẩn – Công cụ – Dữ liệu riêng bất khả ghi đè</td></tr>
+            </tbody></table></div>
+      </section>
+    <section class="lesson-section" id="nam-chot-an-toan">
+        <h2>3. 5 Chốt Chống Lỗi “Kéo Về Không Chạy”</h2>
+        <p class="lesson-lead">Trước khi đưa bất kỳ công cụ mở nào về máy Windows để sử dụng lâu dài, hãy nhắc trợ lý AI kiểm tra đủ 5 chốt an toàn sau:</p>
+        <ul class="points-list">
+            <li><strong>Chốt 1 — Kiểm tra môi trường trước:</strong> Xem máy đã có đúng phiên bản Python hoặc trình duyệt cần thiết chưa, tránh cài chồng chéo gây nặng máy.</li>
+            <li><strong>Chốt 2 — Cô lập thư mục dự án:</strong> Đặt công cụ trong một thư mục con gọn gàng trên ổ <code>D:\</code> để không ảnh hưởng ổ <code>C:\</code> và dữ liệu cá nhân.</li>
+            <li><strong>Chốt 3 — Kiểm tra bản đồ tệp bí mật:</strong> Tuyệt đối không đưa mật khẩu, khóa API hay bảng lương nội bộ lên mạng hoặc kho Git công khai.</li>
+            <li><strong>Chốt 4 — Có nút dừng khẩn cấp:</strong> Mọi kịch bản chạy tự động đều phải hỗ trợ thoát an toàn bằng tệp cờ <code>STOP.flag</code> hoặc tổ hợp phím <code>Ctrl + Shift + Q</code>.</li>
+            <li><strong>Chốt 5 — Chạy thử nghiệm nhỏ trước khi làm hàng loạt:</strong> Luôn kiểm tra trên 1 tệp mẫu để chắc chắn đúng ý mới mở rộng.</li>
+          </ul>
+      </section>
+    <section class="lesson-section" id="vi-du-thuc-te">
+        <h2>4. Ví Dụ Đời Thực Tại Vườn Ươm &amp; Gia Đình</h2>
+        <p class="lesson-lead">Tại HTX Lâm Nghiệp Bền Vững Keo Sơn (Xứ Cùa, Quảng Trị), bà con không cần biết lập trình vẫn có thể nhờ AI biến sổ ghi chép xuất cây giống keo lai và đơn đặt hàng cao dược liệu thành một trang web tra cứu gọn gàng, chữ to, bấm 1 chạm trên điện thoại là gửi được báo giá ngay cho khách.</p>
+        <ul class="points-list">
+            <li><strong>Với gia đình:</strong> Lập sổ tay theo dõi lịch uống thuốc, lịch khám sức khỏe cho ông bà trên máy cá nhân, hoàn toàn riêng tư.</li>
+            <li><strong>Với thầy cô & người cao tuổi:</strong> Chuyển bài giảng giấy thành trang đọc HTML có giọng đọc tiếng Việt chậm rãi và nút phóng to chữ.</li>
+          </ul>
+      </section>
+    <section class="lesson-section" id="thuc-hanh-ai">
+        <h2>Thực Hành Ngay: Câu Lệnh AI Sao Chép 1 Chạm</h2>
+        <p class="lesson-lead">Bấm <strong>Sao chép 1 chạm</strong> rồi dán trực tiếp vào Gemini, ChatGPT hoặc DeepSeek. Thay phần trong dấu ngoặc vuông <code>[...]</code> bằng hoàn cảnh thật của bạn.</p>
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-title">Câu lệnh 1: Nhờ AI giải thích &amp; kiểm tra an toàn một kho mã mở trước khi dùng</span>
+            <button type="button" class="btn btn-copy" onclick="window.lpnCopyPrompt('prompt-lam-chu-ai-va-ma-nguon-mo-github-1', this)">📋 Sao chép 1 chạm</button>
+          </div>
+          <pre class="prompt-code" id="prompt-lam-chu-ai-va-ma-nguon-mo-github-1">Bạn là cố vấn công nghệ kiên nhẫn cho người Việt chưa từng viết code.
+Tôi muốn tìm hiểu công cụ mã nguồn mở sau: [dán tên hoặc đường link GitHub].
+Hãy trả lời ngắn gọn, dễ hiểu:
+1) Công cụ này giải quyết việc gì trong đời thường?
+2) Có thực sự miễn phí và chạy offline an toàn trên máy Windows không?
+3) Cần chuẩn bị gì trước khi cài để không làm nặng máy hay lộ dữ liệu cá nhân?
+4) Cho tôi 1 bài tập thử nhỏ làm xong trong 5 phút.</pre>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-title">Câu lệnh 2: Lệnh giao AI dựng công cụ theo 3 ngăn an toàn LPN</span>
+            <button type="button" class="btn btn-copy" onclick="window.lpnCopyPrompt('prompt-lam-chu-ai-va-ma-nguon-mo-github-2', this)">📋 Sao chép 1 chạm</button>
+          </div>
+          <pre class="prompt-code" id="prompt-lam-chu-ai-va-ma-nguon-mo-github-2">Hãy giúp tôi dựng công cụ [mô tả việc bạn cần làm] trong thư mục riêng gọn gàng trên ổ D:\ (hoặc thư mục người dùng nếu không có ổ D:\).
+Nguyên tắc bắt buộc:
+- Chia 3 ngăn rõ ràng: Lõi chuẩn (chỉ đọc) / Công cụ chạy 1 chạm (.bat) / Dữ liệu riêng của tôi (không bao giờ ghi đè).
+- Không lưu mật khẩu hay khóa API vào mã nguồn.
+- Giao diện chữ to tối thiểu 16px, dễ đọc trên điện thoại, có nút sao chép 1 chạm.
+- Chạy thử kiểm tra sạch lỗi trước khi bàn giao.</pre>
+        </div>
+      </section>
+    <section class="lesson-section" id="hanh-dong-7-ngay">
+        <h2>Checklist Hành Động Nhỏ Trong 7 Ngày</h2>
+        <p class="lesson-lead">Tiến độ tự lưu ngay trên thiết bị của bạn — làm xong bước nào hãy đánh dấu bước đó.</p>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" id="checkProgressFill"></div></div>
+          <strong id="checkProgressLabel">Hoàn thành 0 / 4 bước (0%)</strong>
+        </div>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="c1">
+          <span>Chọn ra đúng 1 việc lặp đi lặp lại trong tuần này mà bạn muốn nhờ AI làm giúp.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="c2">
+          <span>Tạo 1 thư mục học tập gọn gàng chia 3 ngăn: Lõi chuẩn – Công cụ – Dữ liệu riêng.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="c3">
+          <span>Chạy thử Câu lệnh 1 với một công cụ hữu ích (như sổ tay ghi chép hoặc xử lý PDF).</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-check-id="c4">
+          <span>Kiểm tra chắc chắn không lưu mật khẩu hay tài liệu mật lên các đường link công khai.</span>
+        </label>
+      </section>
+
+    <div class="lesson-nav-row">
+      <a class="nav-card" href="../index.html"><small>← Quay về</small><strong>Cổng Học AI Tỉnh Thức</strong></a>
+      <a class="nav-card" href="tu-duy-ma-nguon-mo-va-6-cong-cu-tinh-hoa.html" style="text-align:right;"><small>Chuyên đề tiếp theo →</small><strong>6 Công Cụ Offline</strong></a>
+    </div>
+  </main>
+
+  <div id="copyFallbackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="copyFallbackTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="copyFallbackTitle" style="margin:0;">Sao chép câu lệnh thủ&nbsp;công</h3>
+        <button type="button" class="btn btn-soft" onclick="window.lpnCloseCopyFallback()" title="Đóng cửa sổ">✕</button>
+      </div>
+      <p style="margin-top:0;color:var(--text-muted)">Hãy nhấn giữ vào khung dưới chọn <strong>Sao chép</strong> (hoặc <strong>Ctrl + C</strong>).</p>
+      <textarea id="copyFallbackText" class="modal-textarea" readonly></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn btn-dark" onclick="window.lpnCloseCopyFallback()">Đã xong</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+  <div id="lpnToast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#fffaf0;">Lê Phúc Nhật — Hiểu Sâu • Sống Tỉnh • Hành Đúng</div>
+        <div style="font-size:0.9rem;color:#c9d9e8;">Ba trụ cột: Thân Khỏe • Tâm An • Trí Sáng</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../">Trang chủ</a>
+        <a href="../index.html">Cổng Học AI</a>
+        <a href="../../lpn-dao-tao-se-chia/">Kho Đào Tạo</a>
+        <a href="mailto:lephucnhat.vn@gmail.com">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+(function () {
+  'use strict';
+  var SCALE_KEY = 'lpn_hocai_font_scale';
+  var THEME_KEY = 'lpn_hocai_theme';
+  var currentScale = Number(localStorage.getItem(SCALE_KEY) || 1);
+  if (!currentScale || isNaN(currentScale)) currentScale = 1;
+
+  function showToast(msg) {
+    var t = document.getElementById('lpnToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+  function applyScale() {
+    currentScale = Math.min(1.25, Math.max(0.9, Number(currentScale.toFixed(2))));
+    document.documentElement.style.setProperty('--lpn-font-scale', String(currentScale));
+    try { localStorage.setItem(SCALE_KEY, String(currentScale)); } catch (e) {}
+  }
+  function applyTheme(theme) {
+    var btn = document.getElementById('btnThemeSepia');
+    if (theme === 'warm-sepia') {
+      document.documentElement.setAttribute('data-theme', 'warm-sepia');
+      if (btn) btn.classList.add('active-theme');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (btn) btn.classList.remove('active-theme');
+    }
+    try { localStorage.setItem(THEME_KEY, theme || 'default'); } catch (e) {}
+  }
+  window.lpnAdjustFont = function (delta) {
+    currentScale += delta; applyScale();
+    showToast('Cỡ chữ: ' + Math.round(currentScale * 100) + '%');
+  };
+  window.lpnResetFont = function () {
+    currentScale = 1; applyScale(); showToast('Cỡ chữ: Chuẩn 100%');
+  };
+  window.lpnToggleSepia = function () {
+    var isSepia = document.documentElement.getAttribute('data-theme') === 'warm-sepia';
+    applyTheme(isSepia ? 'default' : 'warm-sepia');
+    showToast(isSepia ? 'Đã chuyển: Bình Minh Tỉnh Thức' : 'Đã chuyển: Giấy Dó Dịu Mắt');
+  };
+  applyScale();
+  try { if (localStorage.getItem(THEME_KEY) === 'warm-sepia') applyTheme('warm-sepia'); } catch (e) {}
+
+  // Zalo WebView hint
+  (function () {
+    var b = document.getElementById('zaloHintBanner');
+    if (!b) return;
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem('lpn_zalo_dismissed') === '1'; } catch (e) {}
+    if (!dismissed && /zalo/i.test(navigator.userAgent || '')) b.classList.add('show');
+    var c = document.getElementById('zaloHintClose');
+    if (c) c.addEventListener('click', function () {
+      b.classList.remove('show');
+      try { sessionStorage.setItem('lpn_zalo_dismissed', '1'); } catch (e) {}
+    });
+  })();
+
+  // 3-tier copy for Zalo WebView & iOS Safari
+  function openFallbackModal(text) {
+    var m = document.getElementById('copyFallbackModal');
+    var ta = document.getElementById('copyFallbackText');
+    if (!m || !ta) return;
+    ta.value = text;
+    m.classList.add('open');
+    setTimeout(function () {
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    }, 60);
+  }
+  window.lpnCloseCopyFallback = function () {
+    var m = document.getElementById('copyFallbackModal');
+    if (m) m.classList.remove('open');
+  };
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch (e) { return false; }
+  }
+  function markCopied(btn) {
+    if (!btn) return;
+    if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+    btn.textContent = '✅ Đã copy!';
+    btn.classList.add('copied');
+    clearTimeout(btn._tm);
+    btn._tm = setTimeout(function () {
+      btn.textContent = btn.dataset.origText;
+      btn.classList.remove('copied');
+    }, 2200);
+  }
+  window.lpnCopyPrompt = function (id, btn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var text = el.textContent || el.value || '';
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        markCopied(btn); showToast('Đã sao chép câu lệnh! Dán vào AI để dùng ngay.');
+      }).catch(function () {
+        if (legacyCopy(text)) { markCopied(btn); showToast('Đã sao chép câu lệnh!'); }
+        else openFallbackModal(text);
+      });
+    } else if (legacyCopy(text)) {
+      markCopied(btn); showToast('Đã sao chép câu lệnh!');
+    } else {
+      openFallbackModal(text);
+    }
+  };
+
+  // Chunked Vietnamese Web Speech API reader (avoids Chrome 15s cutoff)
+  var reading = false;
+  var queue = [];
+  var qIdx = 0;
+  function sanitizeVoice(s) {
+    return String(s || '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+      .replace(/->|=>|➔|↗|•/g, ', ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function pickViVoice() {
+    if (!window.speechSynthesis) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) {
+      if ((voices[i].lang || '').toLowerCase().indexOf('vi') === 0) return voices[i];
+    }
+    return null;
+  }
+  function stopReading() {
+    reading = false; queue = []; qIdx = 0;
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    var btn = document.getElementById('btnVoiceToggle');
+    var st = document.getElementById('voiceStatus');
+    if (btn) { btn.classList.remove('speaking'); btn.textContent = '🔊 Nghe giọng đọc'; }
+    if (st) st.textContent = '';
+  }
+  function speakNext() {
+    if (!reading || qIdx >= queue.length) { stopReading(); return; }
+    var rateEl = document.getElementById('voiceRate');
+    var rate = rateEl ? Number(rateEl.value || 1) : 1;
+    var u = new SpeechSynthesisUtterance(queue[qIdx]);
+    u.lang = 'vi-VN'; u.rate = rate;
+    var v = pickViVoice(); if (v) u.voice = v;
+    var st = document.getElementById('voiceStatus');
+    if (st) st.textContent = 'Đang đọc đoạn ' + (qIdx + 1) + ' / ' + queue.length + '...';
+    u.onend = function () { qIdx += 1; if (reading) speakNext(); };
+    u.onerror = function () { stopReading(); };
+    window.speechSynthesis.speak(u);
+  }
+  var vBtn = document.getElementById('btnVoiceToggle');
+  if (vBtn) {
+    vBtn.addEventListener('click', function () {
+      if (reading) { stopReading(); return; }
+      if (!window.speechSynthesis) { showToast('Trình duyệt này chưa hỗ trợ giọng đọc tự động.'); return; }
+      var body = document.getElementById('lessonBody');
+      if (!body) return;
+      var raw = sanitizeVoice(body.innerText || body.textContent || '');
+      var parts = raw.match(/[^.!?\n]+[.!?\n]*/g) || [raw];
+      queue = parts.map(function (p) { return p.trim(); }).filter(function (p) { return p.length > 3; }).slice(0, 120);
+      if (!queue.length) return;
+      reading = true; qIdx = 0;
+      vBtn.classList.add('speaking'); vBtn.textContent = '⏹ Dừng đọc';
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      speakNext();
+    });
+  }
+  window.addEventListener('beforeunload', stopReading);
+
+  // Interactive checklist with localStorage
+  var pageSlug = document.body.getAttribute('data-lesson-slug') || 'lpn';
+  var storeKey = 'lpn_chk_' + pageSlug;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { saved = {}; }
+  var boxes = document.querySelectorAll('input[data-check-id]');
+  function updateProgress() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      var wrap = b.closest('.check-item');
+      if (b.checked) { done += 1; if (wrap) wrap.classList.add('done'); }
+      else if (wrap) wrap.classList.remove('done');
+    });
+    var fill = document.getElementById('checkProgressFill');
+    var lbl = document.getElementById('checkProgressLabel');
+    var pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+    if (fill) fill.style.width = pct + '%';
+    if (lbl) lbl.textContent = 'Hoàn thành ' + done + ' / ' + boxes.length + ' bước (' + pct + '%)';
+  }
+  boxes.forEach(function (b) {
+    var cid = b.getAttribute('data-check-id');
+    if (saved[cid]) b.checked = true;
+    b.addEventListener('change', function () {
+      saved[cid] = b.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {}
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  // Scroll to top button
+  var sbtn = document.getElementById('scrollTopBtn');
+  if (sbtn) {
+    window.addEventListener('scroll', function () {
+      sbtn.classList.toggle('visible', window.scrollY > 360);
+    }, { passive: true });
+    sbtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(function (m) { m.classList.remove('open'); });
+    }
+  });
+  document.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.classList && ev.target.classList.contains('modal-backdrop')) {
+      ev.target.classList.remove('open');
+    }
+  });
+})();
+</script>
+</body>
+</html>

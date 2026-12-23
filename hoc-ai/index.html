@@ -1372,6 +1372,37 @@ html[data-theme="warm-sepia"] .site-header {
   }
 }
 </style>
+<!-- LPN_AUTO_UPGRADE_START:HOCAI_CSS -->
+
+<style id="lpn-roadmap-style">
+.lpn-pill-rail-wrap { background: var(--bg-soft); border-bottom: 1px solid var(--border); padding: 10px 0; }
+.lpn-pill-rail { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+.lpn-pill-item {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px;
+  border-radius: 999px; background: var(--bg-surface); border: 1.5px solid var(--border);
+  text-decoration: none; font-size: 0.88rem; font-weight: 700; color: var(--brand-deep);
+  white-space: nowrap; flex-shrink: 0;
+}
+.lpn-pill-item:hover { background: var(--gold-soft); border-color: var(--gold); }
+.lpn-pill-item.pill-accent { background: var(--brand-deep); color: #fffaf0; border-color: var(--brand-deep); }
+.roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; }
+.roadmap-card {
+  background: var(--bg-surface); border: 1px solid var(--border); border-top: 4px solid var(--gold);
+  border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm);
+}
+.roadmap-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.roadmap-title { margin: 8px 0 6px; font-size: 1.06rem; line-height: 1.38; color: var(--brand-deep); }
+.roadmap-desc { margin: 0; font-size: 0.93rem; color: var(--text-muted); line-height: 1.6; }
+.roadmap-meta { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; margin-top: 8px; }
+.roadmap-open-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 8px 14px; border-radius: 12px; background: var(--brand-deep); color: #fffaf0;
+  text-decoration: none; font-weight: 700; font-size: 0.92rem;
+}
+.roadmap-open-btn:hover { background: linear-gradient(135deg, #e5b44c, #c5851d); color: #131c24; }
+</style>
+<!-- LPN_AUTO_UPGRADE_END:HOCAI_CSS -->
 </head>
 <body>
   
@@ -1387,7 +1418,7 @@ html[data-theme="warm-sepia"] .site-header {
       </a>
       <nav class="header-nav" aria-label="Điều hướng chính">
         <a class="hbtn hide-sm" href="https://lephucnhat.vn/" title="Quay về trang chủ lephucnhat.vn">← Trang chủ</a>
-        <a class="hbtn hide-md" href="bai-giang-bat-dau-tu-so-0.html" title="Mở bài giảng bắt đầu từ số 0">Số 0</a><a class="hbtn hide-md" href="nap-skill-10-giay.html" title="Mở cẩm nang nạp Skill 10 giây">Skill</a><a class="hbtn hide-md" href="#kho-cong-cu" title="Đi tới Siêu thị công cụ">Công cụ</a>
+        <a class="hbtn hide-md" href="#lo-trinh-bai-giang" title="Xem trọn bộ lộ trình bài giảng">Lộ trình</a><a class="hbtn hide-md" href="bai-giang-bat-dau-tu-so-0.html" title="Mở bài giảng bắt đầu từ số 0">Số 0</a><a class="hbtn hide-md" href="nap-skill-10-giay.html" title="Mở cẩm nang nạp Skill 10 giây">Skill</a><a class="hbtn hide-md" href="#kho-cong-cu" title="Đi tới Siêu thị công cụ">Công cụ</a>
       </nav>
       <div class="header-controls">
         <button type="button" id="btnThemeSepia" class="hbtn" onclick="window.lpnToggleSepia()" title="Bật hoặc tắt chế độ Giấy Dó Dịu Mắt">Giấy Dó</button>
@@ -1430,15 +1461,18 @@ html[data-theme="warm-sepia"] .site-header {
       </div>
     </section>
 
-    <div class="container stats-strip">
+    <!-- LPN_AUTO_UPGRADE_START:HOCAI_PILL_RAIL -->
+<div class="lpn-pill-rail-wrap"><div class="container"><nav class="lpn-pill-rail" aria-label="Lối tắt bài giảng mới nhất"><a class="lpn-pill-item pill-accent" href="#lo-trinh-bai-giang">📚 Trọn bộ 14 Bài</a><a class="lpn-pill-item" href="bai-giang-bat-dau-tu-so-0.html">📘 Bắt Đầu Từ Số 0</a><a class="lpn-pill-item" href="nap-skill-10-giay.html">⚡ Nạp Skill 10 Giây</a><a class="lpn-pill-item" href="bai-giang/lam-chu-ai-va-ma-nguon-mo-github.html">🚀 Làm Chủ AI &amp; Kho Mở</a><a class="lpn-pill-item" href="bai-giang/tu-duy-ma-nguon-mo-va-6-cong-cu-tinh-hoa.html">🧰 6 Công Cụ Offline</a><a class="lpn-pill-item" href="bai-giang/muc-tieu-smart-2027-ma-tran-4-o.html">🎯 Mục Tiêu SMART 2027</a><a class="lpn-pill-item" href="bai-giang/chuyen-hoa-ap-luc-cho-khe-nhan-vang.html">🪷 Chuyển Hóa Áp Lực</a><a class="lpn-pill-item" href="bai-giang/cong-dong-hoc-tap-tich-cuc-va-tinh-thuong.html">🌲 Cộng Đồng Tỉnh Thức</a><a class="lpn-pill-item" href="bai-giang/hooponopono-tu-te-va-ung-dung-ai.html">🕊️ Ho&#x27;oponopono &amp; Tử Tế</a><a class="lpn-pill-item" href="bai-giang/quyen-nang-lua-chon-thai-do-song-ai.html">✨ Thái Độ Sống &amp; AI</a><a class="lpn-pill-item" href="../lpn-dao-tao-se-chia/">📜 Kho Lịch Sử Đầy Đủ →</a></nav></div></div>
+<!-- LPN_AUTO_UPGRADE_END:HOCAI_PILL_RAIL -->
+<div class="container stats-strip">
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-num" id="statTotalApps">18</div>
           <div class="stat-lbl">Công cụ AI 1 chạm</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num">6 Chương</div>
-          <div class="stat-lbl">Lộ trình từ số 0</div>
+          <div class="stat-num">14 Bài giảng</div>
+          <div class="stat-lbl">Kho lộ trình AI &amp; Sống tỉnh</div>
         </div>
         <div class="stat-card">
           <div class="stat-num">100%</div>
@@ -1451,7 +1485,36 @@ html[data-theme="warm-sepia"] .site-header {
       </div>
     </div>
 
-    <section class="section" id="kho-cong-cu">
+    <!-- LPN_AUTO_UPGRADE_START:HOCAI_ROADMAP_SECTION -->
+<section class="section" id="lo-trinh-bai-giang">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Kho Bài Giảng Độc Bản • Cập Nhật 23/12/2026</span>
+          <h2>Lộ Trình Học AI &amp; Sống Tỉnh Thực Chiến</h2>
+          <p>Trọn bộ <strong>14 chuyên đề thực hành</strong> viết riêng cho học viên Việt (cỡ chữ lớn, giọng đọc tiếng Việt, 1-chạm sao chép câu lệnh, chạy mượt trên Zalo WebView) và liên kết đủ <strong>8 bài giảng 4D</strong>. <a href="../lpn-dao-tao-se-chia/" style="font-weight:800;color:var(--brand-deep);">Xem toàn bộ kho đào tạo →</a></p>
+        </div>
+        <div class="filter-panel">
+          <div class="search-row">
+            <label for="lessonSearchBox" class="sr-only">Tìm kiếm bài giảng</label>
+            <input type="search" id="lessonSearchBox" class="search-input" placeholder="Tìm nhanh bài giảng không dấu (vd: 'smart', 'offline', 'ap luc', 'cong dong', 'tuong phan')...">
+            <span class="result-count" id="lessonResultCount">Đang hiển thị 14 bài giảng</span>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Chủ đề:</span>
+            <div class="tablist" id="lessonTabs" role="tablist" aria-label="Lọc bài giảng theo chủ đề">
+              <button type="button" class="chip-tab" role="tab" data-lcat="ALL" aria-selected="true">Tất Cả (14)</button>
+              <button type="button" class="chip-tab" role="tab" data-lcat="ai-opensource" aria-selected="false">🚀 Làm Chủ AI &amp; Mở</button>
+              <button type="button" class="chip-tab" role="tab" data-lcat="mindset" aria-selected="false">🪷 Thân – Tâm – Trí</button>
+              <button type="button" class="chip-tab" role="tab" data-lcat="leadership" aria-selected="false">🌲 Lãnh Đạo &amp; Cộng Đồng</button>
+              <button type="button" class="chip-tab" role="tab" data-lcat="practice" aria-selected="false">🎯 Thực Chiến &amp; Tương Phản</button>
+            </div>
+          </div>
+        </div>
+        <div id="roadmapGrid" class="roadmap-grid"></div>
+      </div>
+    </section>
+<!-- LPN_AUTO_UPGRADE_END:HOCAI_ROADMAP_SECTION -->
+<section class="section" id="kho-cong-cu">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Siêu Thị Công Cụ AI 1 Chạm</span>
@@ -1583,6 +1646,7 @@ html[data-theme="warm-sepia"] .site-header {
         <a href="mailto:lephucnhat.vn@gmail.com">lephucnhat.vn@gmail.com</a>
         <a href="bai-giang-bat-dau-tu-so-0.html">Bài giảng Số 0</a>
         <a href="nap-skill-10-giay.html">Nạp Skill 10 Giây</a>
+        <a href="../lpn-dao-tao-se-chia/">Kho Đào Tạo LPN</a>
       </div>
     </div>
   </footer>
@@ -2050,5 +2114,75 @@ html[data-theme="warm-sepia"] .site-header {
     }
   })();
   </script>
+<!-- LPN_AUTO_UPGRADE_START:HOCAI_ROADMAP_JS -->
+<script>
+(function () {
+  'use strict';
+  var FALLBACK_LESSONS = [{"slug": "bai-giang-bat-dau-tu-so-0", "title": "Bài Giảng Bắt Đầu Từ Số 0 (6 Chương)", "short_title": "Bắt Đầu Từ Số 0", "url": "bai-giang-bat-dau-tu-so-0.html", "date": "21/12/2026", "category": "ai-opensource", "category_label": "Làm Chủ AI & Mở", "level": "Cơ bản", "read_time": "20 phút", "icon": "📘", "badge": "Nền Tảng 6 Chương", "summary": "Lộ trình 6 chương dịu mắt cho người chưa từng viết code: từ bỡ ngỡ công nghệ đến tự tin giao việc cho AI mỗi ngày, có giọng đọc tiếng Việt và tải offline.", "is_new": false, "source_group": "Cổng Học AI"}, {"slug": "nap-skill-10-giay", "title": "Cẩm Nang Nạp Skill AI LPN Trong 10 Giây", "short_title": "Nạp Skill 10 Giây", "url": "nap-skill-10-giay.html", "date": "21/12/2026", "category": "ai-opensource", "category_label": "Làm Chủ AI & Mở", "level": "Cơ bản", "read_time": "15 phút", "icon": "⚡", "badge": "Kỹ Năng Cốt Lõi", "summary": "Hướng dẫn nạp tệp SKILL.md chuẩn LPN giúp AI luôn tôn trọng kiến trúc 3 ngăn an toàn, giữ nguyên gia tài riêng của học viên qua mọi lần nâng cấp.", "is_new": false, "source_group": "Cổng Học AI"}, {"slug": "lam-chu-ai-va-ma-nguon-mo-github", "title": "Tư Duy Làm Chủ AI & Tiếp Nhận Kho Mã Nguồn Mở Cho Người Chưa Từng Viết Code", "short_title": "Làm Chủ AI & Kho Mở", "url": "bai-giang/lam-chu-ai-va-ma-nguon-mo-github.html", "date": "23/12/2026", "category": "ai-opensource", "category_label": "Làm Chủ AI & Mở", "level": "Cơ bản – Trung cấp", "read_time": "12 phút", "icon": "🚀", "badge": "Chuyên Đề Mới • 01", "summary": "Khi tiếng Việt đời thường trở thành ngôn ngữ giao việc cho máy tính: cách đứng trên vai kho mở cộng đồng, giữ 3 ngăn an toàn và tránh 5 lỗi thường gặp.", "keywords": "lam chu ai ma nguon mo github nguoi moi khong biet code 3 ngan chong fomo", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "tu-duy-ma-nguon-mo-va-6-cong-cu-tinh-hoa", "title": "Tư Duy Mã Nguồn Mở, Bảo Mật 3 Lớp & 6 Công Cụ Thực Chiến Chạy Ngay Tại Máy", "short_title": "6 Công Cụ Offline", "url": "bai-giang/tu-duy-ma-nguon-mo-va-6-cong-cu-tinh-hoa.html", "date": "23/12/2026", "category": "ai-opensource", "category_label": "Làm Chủ AI & Mở", "level": "Trung cấp", "read_time": "14 phút", "icon": "🧰", "badge": "Chuyên Đề Mới • 02", "summary": "Tinh thần cho đi có kỷ luật kiểu mã nguồn mở, nguyên tắc chọn 1 viên đá tảng trước khi mở rộng, và bản đồ 6 công cụ miễn phí an toàn dữ liệu.", "keywords": "6 cong cu offline memos stirling pdf excalidraw losslesscut actual budget openhabittracker bao mat 3 lop", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "muc-tieu-smart-2027-ma-tran-4-o", "title": "Thiết Kế Mục Tiêu SMART 2027 & Ma Trận 4 Ô Ưu Tiên Tỉnh Thức", "short_title": "Mục Tiêu SMART 2027", "url": "bai-giang/muc-tieu-smart-2027-ma-tran-4-o.html", "date": "23/12/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "level": "Cơ bản", "read_time": "12 phút", "icon": "🎯", "badge": "Chuyên Đề Mới • 03", "summary": "Lòng tốt cần đi kèm đích đến rõ ràng: biến ước mong mơ hồ thành mục tiêu đo được, tập trung vào Ô 2 “Mài Rìu” và giữ bình an trọn năm 2027.", "keywords": "muc tieu smart 2027 ma tran 4 o eisenhower o 2 mai riu ke hoach nam binh da tang", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "chuyen-hoa-ap-luc-cho-khe-nhan-vang", "title": "Chuyển Hóa Áp Lực Cuối Năm Thành Bình An & Nghệ Thuật Cho Đi Thông Minh", "short_title": "Chuyển Hóa Áp Lực", "url": "bai-giang/chuyen-hoa-ap-luc-cho-khe-nhan-vang.html", "date": "23/12/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "level": "Cơ bản", "read_time": "12 phút", "icon": "🪷", "badge": "Chuyên Đề Mới • 04", "summary": "Không phải tháng 12 làm ta mệt mà cách ta gán nghĩa cho áp lực mới làm ta mệt: bài học củ khoai – quả trứng – hạt cà phê và cách cho đi không kiệt sức.", "keywords": "chuyen hoa ap luc cuoi nam binh an cho di thong minh khong bun khong sen biet on", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "cong-dong-hoc-tap-tich-cuc-va-tinh-thuong", "title": "Sức Mạnh Cộng Đồng Học Tập Tích Cực, Rễ Rừng Đan Chặt & Tình Yêu Thương", "short_title": "Cộng Đồng Tỉnh Thức", "url": "bai-giang/cong-dong-hoc-tap-tich-cuc-va-tinh-thuong.html", "date": "23/12/2026", "category": "leadership", "category_label": "Lãnh Đạo & Cộng Đồng", "level": "Cơ bản", "read_time": "12 phút", "icon": "🌲", "badge": "Chuyên Đề Mới • 05", "summary": "Đi một mình thì nhanh, đi cùng người tử tế mới bền: bài học từ rừng cây cù tùng, đàn ngỗng chữ V, nghiên cứu 85 năm về trường thọ và vòng tròn Moai.", "keywords": "cong dong tich cuc hoc tap suot doi re rung dan ngong chu v harvard moai tinh thuong htx", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "hooponopono-tu-te-va-ung-dung-ai", "title": "Thực Hành Ho'oponopono, Sức Mạnh Sự Tử Tế & Nghi Thức 15 Phút Với AI", "short_title": "Ho'oponopono & Tử Tế", "url": "bai-giang/hooponopono-tu-te-va-ung-dung-ai.html", "date": "23/12/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "level": "Cơ bản", "read_time": "11 phút", "icon": "🕊️", "badge": "Chuyên Đề Mới • 06", "summary": "Nhận 100% trách nhiệm bình an về phía mình qua 4 lời thanh tẩy cổ truyền, 6 nguyên lý tử tế đời thường và cách viết nhật ký chữa lành cùng trợ lý AI.", "keywords": "hooponopono 4 loi thanh tay su tu te chua lanh trang thai khong nhat ky ai 15 phut", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "quyen-nang-lua-chon-thai-do-song-ai", "title": "Quyền Năng Lựa Chọn Thái Độ Sống & Dùng AI Chiều Sâu Biến Trải Nghiệm Thành Di Sản", "short_title": "Thái Độ Sống & AI", "url": "bai-giang/quyen-nang-lua-chon-thai-do-song-ai.html", "date": "23/12/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "level": "Cơ bản – Trung cấp", "read_time": "13 phút", "icon": "✨", "badge": "Chuyên Đề Mới • 07", "summary": "Khoảng dừng tự do giữa kích thích và phản ứng (Viktor Frankl), 3 con đường tìm lẽ sống và cách đúc kết trải nghiệm đời mình thành bộ kỹ năng AI độc bản.", "keywords": "thai do song viktor frankl gan nghia chu dong chieu sau ai skill ca nhan di san", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "tu-goc-than-tam-ngan-nam-den-don-bay-ai", "title": "Từ Gốc Thân – Tâm Ngàn Năm Đến Đòn Bẩy Trí Tuệ Nhân Tạo", "short_title": "Thân – Tâm & Đòn Bẩy AI", "url": "bai-giang/tu-goc-than-tam-ngan-nam-den-don-bay-ai.html", "date": "23/12/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "level": "Cơ bản", "read_time": "12 phút", "icon": "🌅", "badge": "Chuyên Đề Mới • 08", "summary": "Công nghệ là cánh tay nối dài, còn Thân khỏe – Tâm vững – Trí sáng mới là gốc rễ bất biến: nhịp sinh hoạt cân bằng giữa tu thân cổ điển và năng suất thời AI.", "keywords": "than tam tri goc re don bay ai can bang suc khoe thoi quen hang ngay nguoi trung nien", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "dan-dat-doi-nhom-7-chuong-chuyen-hoa", "title": "Nghệ Thuật Dẫn Dắt Cộng Đồng & Đội Nhóm Tỉnh Thức (7 Chương Thực Chiến)", "short_title": "Dẫn Dắt Đội Nhóm", "url": "bai-giang/dan-dat-doi-nhom-7-chuong-chuyen-hoa.html", "date": "23/12/2026", "category": "leadership", "category_label": "Lãnh Đạo & Cộng Đồng", "level": "Trung cấp", "read_time": "14 phút", "icon": "🧭", "badge": "Chuyên Đề Mới • 09", "summary": "7 nguyên lý cốt lõi cho người cầm lái tổ chức nhỏ, HTX hoặc nhóm học tập: Bắt đầu từ Tại sao, Vòng tròn an toàn, Lòng bền bỉ, Lắng nghe H-A-I-L và cam kết 14 ngày.", "keywords": "dan dat doi nhom 7 chuong start with why vong tron an toan grit lang nghe hail cam ket 14 ngay", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "ky-quan-cuoc-doi-va-doi-tho-ai", "title": "Kiến Tạo Kỳ Quan Cuộc Đời, Bánh Xe Thân – Tâm – Trí & Đội Thợ AI Phục Vụ Giá Trị", "short_title": "Kỳ Quan & Đội Thợ AI", "url": "bai-giang/ky-quan-cuoc-doi-va-doi-tho-ai.html", "date": "23/12/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "level": "Cơ bản – Trung cấp", "read_time": "12 phút", "icon": "🏗️", "badge": "Nâng Cấp Tinh Túy • 10", "summary": "Giữ tròn đều Bánh xe cuộc đời, hiểu rõ tháp nhu cầu và 6 tầng tư duy để sắp xếp “đội thợ trợ lý AI” xoay quanh sứ mệnh thật của chính bạn.", "keywords": "ky quan cuoc doi banh xe cuoc doi maslow 6 tang tu duy doi tho ai su menh", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "thu-vien-7-bai-viet-nen-tang-ai", "title": "Thư Viện 7 Chuyên Đề Nền Tảng: Luyện Thân, Khai Tâm, Mở Trí & Ứng Dụng AI Thực Chiến", "short_title": "7 Bài Nền Tảng AI", "url": "bai-giang/thu-vien-7-bai-viet-nen-tang-ai.html", "date": "23/12/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "level": "Cơ bản", "read_time": "16 phút", "icon": "📚", "badge": "Tổng Hợp 7 Chuyên Đề • 11", "summary": "Trọn bộ 7 bài viết gốc rễ về NotebookLM, đánh thức nội lực, tạo website bằng lời nói, tự động hóa nhẹ 24/7 và 3 trụ cột Luyện Thân – Khai Tâm – Mở Trí.", "keywords": "7 bai viet nen tang notebooklm website bang loi noi tu dong hoa 24 7 luyen than khai tam mo tri", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}, {"slug": "bo-12-tuong-phan-tu-duy-tinh-thuc-ai", "title": "Bộ 12 Tương Phản Tư Duy Tỉnh Thức & Làm Chủ AI Tuổi Trung Niên", "short_title": "12 Tương Phản Tư Duy", "url": "bai-giang/bo-12-tuong-phan-tu-duy-tinh-thuc-ai.html", "date": "23/12/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "level": "Cơ bản", "read_time": "14 phút", "icon": "🎭", "badge": "Bộ 12 Thẻ Tương Phản • 12", "summary": "Nhìn rõ sự khác biệt giữa lối mòn phản xạ và lựa chọn tỉnh thức qua 12 cặp tương phản thực tế: Sức khỏe, Hành động, Báo hiếu, Cơ hội, EQ, Tự chủ AI & Tư duy thịnh vượng.", "keywords": "12 tuong phan suc khoe la tai san hanh dong tri hoan eq giao tiep tren dong ke tuoi trung nien ai 17 khac biet", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới"}];
+  var lessons = FALLBACK_LESSONS;
+  var activeCat = 'ALL';
+  var query = '';
+  function normVi(s) {
+    return String(s || '').replace(/đ/g, 'd').replace(/Đ/g, 'D').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function renderLessons() {
+    var grid = document.getElementById('roadmapGrid');
+    var cnt = document.getElementById('lessonResultCount');
+    if (!grid) return;
+    var qn = normVi(query);
+    var filtered = lessons.filter(function (it) {
+      if (activeCat !== 'ALL' && it.category !== activeCat) return false;
+      if (qn && normVi([it.title, it.summary, it.keywords || '', it.category_label].join(' ')).indexOf(qn) === -1) return false;
+      return true;
+    });
+    if (cnt) cnt.textContent = 'Đang hiển thị ' + filtered.length + ' / ' + lessons.length + ' bài giảng';
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty-state">Chưa tìm thấy bài giảng khớp từ khóa.</div>';
+      return;
+    }
+    grid.innerHTML = filtered.map(function (it) {
+      return '<article class="roadmap-card">' +
+        '<div>' +
+          '<div class="roadmap-card-top">' +
+            '<span style="font-size:1.65rem;" aria-hidden="true">' + esc(it.icon) + '</span>' +
+            '<span class="badge">' + esc(it.badge || it.category_label) + '</span>' +
+          '</div>' +
+          '<h3 class="roadmap-title">' + esc(it.title) + '</h3>' +
+          '<p class="roadmap-desc">' + esc(it.summary) + '</p>' +
+          '<div class="roadmap-meta">📅 ' + esc(it.date) + ' • ⏱️ ' + esc(it.read_time) + ' • ' + esc(it.level) + '</div>' +
+        '</div>' +
+        '<a class="roadmap-open-btn" href="' + esc(it.url) + '">📖 Mở bài giảng →</a>' +
+      '</article>';
+    }).join('');
+  }
+  var tabs = document.getElementById('lessonTabs');
+  if (tabs) tabs.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-lcat]');
+    if (!b) return;
+    activeCat = b.getAttribute('data-lcat');
+    tabs.querySelectorAll('button[role="tab"]').forEach(function (t) {
+      t.setAttribute('aria-selected', t === b ? 'true' : 'false');
+    });
+    renderLessons();
+  });
+  var sb = document.getElementById('lessonSearchBox');
+  if (sb) sb.addEventListener('input', function () { query = sb.value || ''; renderLessons(); });
+  renderLessons();
+  if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+    fetch('./kho-bai-giang-lpn.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && Array.isArray(data.lessons) && data.lessons.length) {
+          lessons = data.lessons;
+          renderLessons();
+        }
+      }).catch(function () {});
+  }
+})();
+</script>
+<!-- LPN_AUTO_UPGRADE_END:HOCAI_ROADMAP_JS -->
 </body>
 </html>

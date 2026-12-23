@@ -1,164 +1,694 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lịch sử các buổi LPN Đào Tạo - Sẻ Chia, được lưu theo ngày, chủ đề và nội dung chia sẻ.">
-  <title>LPN Đào Tạo - Sẻ Chia | lephucnhat.vn</title>
+  <meta name="theme-color" content="#0f2439">
+  <title>LPN Đào Tạo - Sẻ Chia | Kho Trọn Bộ 22 Bài Giảng — Lê Phúc Nhật</title>
+  <meta name="description" content="Trọn bộ 22 bài giảng 4D và chuyên đề thực chiến AI độc bản của Lê Phúc Nhật — Hiểu Sâu • Sống Tỉnh • Hành Đúng.">
+  <link rel="canonical" href="https://lephucnhat.vn/lpn-dao-tao-se-chia/">
   <style>
-    :root {
-      color-scheme: dark;
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: #07111f;
-      color: #e2e8f0;
-    }
 
-    * { box-sizing: border-box; }
+:root {
+  --lpn-font-scale: 1;
+  --bg-page: #faf7f0;
+  --bg-surface: #ffffff;
+  --bg-soft: #f2ece0;
+  --bg-hero-start: #0c1f33;
+  --bg-hero-end: #173a59;
+  --brand-deep: #0f2439;
+  --brand-main: #1b3f60;
+  --gold: #d49b35;
+  --gold-bright: #f2ca70;
+  --gold-soft: #fdf4dc;
+  --text-main: #17212b;
+  --text-muted: #4a5766;
+  --text-on-dark: #faf7f0;
+  --border: #dfd6c5;
+  --ok: #0e6f52;
+  --ok-soft: #e6f5ef;
+  --warn-soft: #fef2e4;
+  --warn-border: #e7be89;
+  --shadow-sm: 0 4px 14px rgba(15, 36, 57, 0.06);
+  --shadow-md: 0 12px 30px rgba(15, 36, 57, 0.12);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --header-h: 64px;
+}
+html[data-theme="warm-sepia"] {
+  --bg-page: #f7f1e3;
+  --bg-surface: #fcf8ef;
+  --bg-soft: #ece3cf;
+  --bg-hero-start: #1f2b36;
+  --bg-hero-end: #2f3e4b;
+  --brand-deep: #1c1917;
+  --brand-main: #3f301e;
+  --gold: #a66a0e;
+  --gold-bright: #e5b85c;
+  --gold-soft: #efe3c8;
+  --text-main: #1c1917;
+  --text-muted: #4b4338;
+  --text-on-dark: #f7f1e3;
+  --border: #d7ccb4;
+  --ok: #135d42;
+  --ok-soft: #e1efe6;
+  --warn-soft: #f2e4cc;
+  --warn-border: #c9a775;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  font-size: calc(16px * var(--lpn-font-scale, 1));
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  padding-top: var(--header-h);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.76;
+  min-height: 100vh;
+}
+a { color: inherit; }
+.skip-link {
+  position: fixed; top: -120px; left: 12px; z-index: 3000;
+  background: var(--gold-bright); color: #111b24; font-weight: 800;
+  padding: 10px 16px; border-radius: 10px; text-decoration: none;
+}
+.skip-link:focus { top: 10px; }
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1260;
+  height: var(--header-h);
+  background: var(--bg-hero-start);
+  border-bottom: 2px solid var(--gold);
+  color: #faf7f0;
+}
+.header-inner {
+  max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
+}
+.brand-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  text-decoration: none; color: #faf7f0; min-width: 0; flex-shrink: 1;
+}
+.brand-dot {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  background: radial-gradient(circle at 35% 35%, #f7db8e, #c5851d);
+  border: 2px solid #f7db8e; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; color: #0f2439; font-weight: 900;
+}
+.brand-name { font-size: 15px; font-weight: 800; white-space: nowrap; }
+.brand-domain { font-size: 12px; color: #f2ca70; display: block; line-height: 1.1; white-space: nowrap; }
+.header-nav { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.header-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.hbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 0 11px; border-radius: 10px;
+  border: 1px solid rgba(242, 202, 112, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #faf7f0; font-family: inherit; font-size: 13px; font-weight: 700;
+  line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.hbtn:hover, .hbtn:focus-visible { background: rgba(242, 202, 112, 0.22); border-color: #f2ca70; outline: none; }
+.hbtn.active-theme { background: #f2ca70; color: #17212b; border-color: #f2ca70; }
+.zalo-banner {
+  display: none; background: var(--warn-soft); border-bottom: 2px solid var(--warn-border);
+  color: #4f2c07; padding: 10px 14px; font-size: 0.92rem; font-weight: 600;
+}
+.zalo-banner.show { display: block; }
+.zalo-banner-inner {
+  max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.zalo-banner button {
+  min-width: 38px; min-height: 38px; border-radius: 8px; border: 1px solid var(--warn-border);
+  background: #fff; color: #4f2c07; font-weight: 800; cursor: pointer;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.hero {
+  background: linear-gradient(145deg, var(--bg-hero-start), var(--bg-hero-end));
+  color: var(--text-on-dark); padding: 34px 0 32px; border-bottom: 4px solid var(--gold);
+}
+.hero-kicker {
+  display: inline-block; font-size: 0.85rem; font-weight: 700; color: #f6d583;
+  background: rgba(242, 202, 112, 0.14); border: 1px solid rgba(242, 202, 112, 0.4);
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 12px; font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+  line-height: 1.28; font-weight: 800; color: #fffaf0; text-wrap: balance;
+}
+.hero-summary { margin: 0 0 16px; font-size: 1.04rem; color: #e8eef5; line-height: 1.7; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.9rem; color: #f4ebd8; }
+.hero-pill {
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.poem-box {
+  margin: 18px 0 0; padding: 14px 18px; border-left: 4px solid #f0ca75;
+  background: rgba(255, 255, 255, 0.08); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic; color: #fff8e6; line-height: 1.75;
+}
+.toolbar-card {
+  margin: 22px auto 0; background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 16px 18px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.voice-select, .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 8px 14px; border-radius: 12px;
+  font-family: inherit; font-size: 0.94rem; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.voice-select {
+  border: 1.5px solid var(--border); background: var(--bg-page); color: var(--text-main);
+}
+.btn-dark { background: var(--brand-deep); color: #fffaf0; border: 1.5px solid var(--brand-deep); }
+.btn-dark.speaking { background: #a5372b; border-color: #a5372b; }
+.btn-primary { background: linear-gradient(135deg, #e5b44c, #c5851d); color: #131c24; border: 1.5px solid #b77916; }
+.btn-soft { background: var(--bg-soft); color: var(--brand-deep); border: 1.5px solid var(--border); }
+.btn-soft:hover { background: var(--gold-soft); border-color: var(--gold); }
+.btn-copy {
+  background: var(--brand-deep); color: #fffaf0; border: 1.5px solid var(--brand-deep);
+  min-height: 44px; padding: 8px 14px; font-size: 0.9rem;
+}
+.btn-copy.copied { background: var(--ok); border-color: var(--ok); }
+.toc-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px;
+  border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border);
+  text-decoration: none; font-size: 0.9rem; font-weight: 700; color: var(--brand-deep);
+}
+.toc-link:hover { background: var(--gold-soft); border-color: var(--gold); }
+.voice-status { font-size: 0.9rem; color: var(--ok); font-weight: 700; min-height: 1.2em; }
+.lesson-section {
+  background: var(--bg-surface); border: 1px solid var(--border); border-top: 5px solid var(--gold);
+  border-radius: var(--radius-lg); padding: 24px 26px; margin: 22px 0; box-shadow: var(--shadow-sm);
+}
+.lesson-section h2 {
+  margin: 0 0 12px; font-size: clamp(1.26rem, 2.4vw, 1.62rem);
+  line-height: 1.32; color: var(--brand-deep); text-wrap: balance;
+}
+.lesson-lead { font-size: 1.03rem; margin: 0 0 14px; }
+.points-list { margin: 0; padding-left: 22px; }
+.points-list li { margin-bottom: 10px; }
+.compare-wrap { overflow-x: auto; margin-top: 12px; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
+.compare-table th, .compare-table td {
+  border: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top;
+}
+.compare-table th.col-a { background: var(--warn-soft); color: #5f3409; width: 45%; }
+.compare-table th.col-b { background: var(--ok-soft); color: #0e593e; width: 55%; }
+.prompt-card {
+  background: var(--bg-soft); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px; margin: 14px 0;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.prompt-title { font-weight: 800; color: var(--brand-deep); font-size: 0.98rem; }
+.prompt-code {
+  margin: 0; padding: 14px; background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: 10px; white-space: pre-wrap; word-break: break-word;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 0.96rem; line-height: 1.65; color: var(--text-main);
+}
+.progress-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0 14px; }
+.progress-track {
+  flex: 1 1 200px; height: 12px; border-radius: 999px;
+  background: var(--bg-soft); border: 1px solid var(--border); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--ok));
+  transition: width 0.25s ease;
+}
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+  background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px;
+  margin-bottom: 10px; cursor: pointer;
+}
+.check-item input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--ok); flex-shrink: 0; }
+.check-item.done { background: var(--ok-soft); border-color: rgba(14, 111, 82, 0.35); }
+.lesson-nav-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 14px;
+}
+.nav-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px;
+  background: var(--bg-surface); border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  text-decoration: none; color: var(--brand-deep); box-shadow: var(--shadow-sm);
+}
+.nav-card:hover { border-color: var(--gold); background: var(--gold-soft); }
+.nav-card small { color: var(--text-muted); font-weight: 700; }
+.nav-card strong { font-size: 1rem; line-height: 1.4; }
+.site-footer {
+  background: var(--bg-hero-start); color: #f4ebd8; border-top: 4px solid var(--gold);
+  padding: 26px 0 30px; margin-top: 30px;
+}
+.footer-inner {
+  max-width: 960px; margin: 0 auto; padding: 0 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.94rem; }
+.footer-links a { color: #f5d382; text-decoration: none; font-weight: 700; }
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--ok); color: #fff; padding: 11px 18px; border-radius: 999px;
+  font-size: 0.94rem; font-weight: 700; z-index: 2500; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease; box-shadow: var(--shadow-md);
+}
+.toast.show { opacity: 1; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(10, 20, 32, 0.72); z-index: 2600;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: min(620px, 100%); background: var(--bg-surface); border-radius: var(--radius-lg);
+  padding: 20px; border: 2px solid var(--gold); box-shadow: var(--shadow-md);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.modal-textarea {
+  width: 100%; min-height: 180px; padding: 12px; border-radius: 10px;
+  border: 1.5px solid var(--border); font-size: 0.95rem; line-height: 1.55;
+  background: var(--bg-page); color: var(--text-main);
+}
+.scroll-top-btn {
+  position: fixed; right: 16px; bottom: 20px; width: 46px; height: 46px;
+  border-radius: 50%; border: 2px solid var(--gold-bright); background: var(--brand-deep);
+  color: #fffaf0; font-size: 1.2rem; font-weight: 800; cursor: pointer; z-index: 1500;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s ease;
+}
+.scroll-top-btn.visible { opacity: 1; pointer-events: auto; }
+@media (max-width: 720px) {
+  .hide-sm { display: none !important; }
+  .brand-domain { display: none; }
+  .lesson-section { padding: 18px 16px; }
+  .lesson-nav-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .hbtn { padding: 0 8px; font-size: 12px; }
+  .brand-name { font-size: 14px; }
+}
 
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at top, #172554 0, #07111f 55%);
-      min-height: 100vh;
-    }
-
-    a { color: #67e8f9; }
-
-    .page {
-      width: min(980px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 36px 0 64px;
-    }
-
-    .home-link {
-      display: inline-block;
-      margin-bottom: 36px;
-      color: #a7f3d0;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .eyebrow {
-      color: #6ee7b7;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 10px 0;
-      color: #f8fafc;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      line-height: 1.08;
-    }
-
-    .intro {
-      max-width: 700px;
-      color: #cbd5e1;
-      font-size: 1.08rem;
-      line-height: 1.7;
-    }
-
-    h2 { margin: 42px 0 16px; color: #fde68a; }
-
-    .session {
-      padding: clamp(20px, 4vw, 34px);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(6, 78, 59, 0.36));
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
-    }
-
-    .session-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      color: #a7f3d0;
-      font-weight: 800;
-    }
-
-    .session-meta time {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-    }
-
-    h3 {
-      margin: 22px 0 12px;
-      color: #fff;
-      font-size: clamp(1.35rem, 4vw, 2rem);
-      line-height: 1.25;
-    }
-
-    .session p, .session li {
-      color: #cbd5e1;
-      line-height: 1.7;
-    }
-
-    .session ul { padding-left: 1.3rem; }
-
-    .button {
-      display: inline-flex;
-      margin-top: 12px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: #f59e0b;
-      color: #111827;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .next-note {
-      margin-top: 20px;
-      padding: 18px 20px;
-      border-left: 3px solid #38bdf8;
-      background: rgba(15, 23, 42, 0.7);
-      color: #cbd5e1;
-      line-height: 1.65;
-    }
+.hub-controls {
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 18px; margin: 22px 0; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.hub-search {
+  width: 100%; min-height: 46px; padding: 10px 16px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg-page); color: var(--text-main);
+  font-size: 1rem; font-family: inherit;
+}
+.hub-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.hub-tab {
+  min-height: 42px; padding: 6px 14px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--bg-soft); color: var(--brand-deep);
+  font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+}
+.hub-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, #e5b44c, #c5851d); color: #131c24; border-color: #b77916;
+}
+.hub-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 28px;
+}
+.hub-card {
+  background: var(--bg-surface); border: 1px solid var(--border); border-top: 4px solid var(--gold);
+  border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm);
+}
+.hub-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hub-icon { font-size: 1.7rem; }
+.hub-badge {
+  font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  background: var(--gold-soft); color: #5d3d07; border: 1px solid rgba(212, 155, 53, 0.5);
+}
+.hub-card h3 { margin: 0; font-size: 1.08rem; line-height: 1.38; color: var(--brand-deep); }
+.hub-meta { font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+.hub-desc { margin: 0; font-size: 0.94rem; color: var(--text-main); line-height: 1.62; }
+.hub-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 9px 14px; border-radius: 12px; background: var(--brand-deep); color: #fffaf0;
+  text-decoration: none; font-weight: 700; font-size: 0.92rem;
+}
+.hub-btn:hover { background: var(--gold); color: #131c24; }
   </style>
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="vi_VN" />
-  <meta property="og:site_name" content="Lê Phúc Nhật • lephucnhat.vn" />
-  <meta property="og:url" content="https://lephucnhat.vn/lpn-dao-tao-se-chia/" />
-  <meta property="og:title" content="LPN Đào Tạo - Sẻ Chia | lephucnhat.vn" />
-  <meta property="og:description" content="LPN Đào Tạo - Sẻ Chia | lephucnhat.vn — Thuộc hệ sinh thái tri thức, lâm nghiệp bền vững &amp; AI thực chiến Lê Phúc Nhật (Hiểu sâu • Sống tỉnh • Hành đúng)." />
-  <meta property="og:image" content="https://lephucnhat.vn/og-banner.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
 </head>
-<body>
-  <main class="page">
-    <a class="home-link" href="https://lephucnhat.vn/">← Về trang chủ lephucnhat.vn</a>
-    <header>
-      <div class="eyebrow">Chuyên mục đào tạo</div>
-      <h1>LPN Đào Tạo - Sẻ Chia</h1>
-      <p class="intro">Mỗi buổi đào tạo được lưu theo ngày, chủ đề và những nội dung đã chia sẻ để học viên dễ dàng xem lại.</p>
-    </header>
+<body data-lesson-slug="dao-tao-hub">
+  <a class="skip-link" href="#hubMain">Chuyển thẳng tới danh sách bài giảng</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../" title="Về trang chủ lephucnhat.vn">
+        <span class="brand-dot" aria-hidden="true">☀</span>
+        <span>
+          <span class="brand-name">Lê Phúc Nhật</span>
+          <span class="brand-domain">lephucnhat.vn</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <a class="hbtn hide-sm" href="../">← Trang chủ</a>
+        <a class="hbtn hide-sm" href="../hoc-ai/">Cổng Học AI</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" id="btnThemeSepia" class="hbtn" onclick="window.lpnToggleSepia()" title="Bật hoặc tắt chế độ Giấy Dó Dịu Mắt">Giấy Dó</button>
+        <button type="button" class="hbtn" onclick="window.lpnAdjustFont(-0.08)" title="Thu nhỏ cỡ chữ">A-</button>
+        <button type="button" class="hbtn hide-sm" onclick="window.lpnResetFont()" title="Đặt lại cỡ chữ chuẩn 100%">Chuẩn</button>
+        <button type="button" class="hbtn" onclick="window.lpnAdjustFont(0.08)" title="Phóng to cỡ chữ">A+</button>
+      </div>
+    </div>
+  </header>
 
-    <section aria-labelledby="sessions-title">
-      <h2 id="sessions-title">Các buổi đào tạo</h2>
-      <article class="session">
-        <div class="session-meta">
-          <time datetime="2026-11-18">18/11/2026</time>
-          <span>Buổi chia sẻ hôm nay · 30 trang</span>
-        </div>
-        <h3>LPN xAI Thực Chiến: Nền Tảng Giá Trị và Di Sản Vĩnh Cửu</h3>
-        <p><strong>Nội dung chia sẻ:</strong> Xây dựng cuộc sống có chủ đích trong kỷ nguyên AI, bắt đầu từ giá trị cốt lõi và hành trang Thân - Tâm - Trí.</p>
-        <ul>
-          <li>Nhận diện thông điệp cá nhân, giao tiếp có sức kết nối và di sản muốn để lại.</li>
-          <li>Rèn nội lực, nhìn nghịch cảnh như chất liệu trưởng thành và chuyển hóa bằng hành động bền bỉ.</li>
-          <li>Ứng dụng tư duy AI có bối cảnh, kết hợp phản biện và ba sàng lọc thông tin của Socrates.</li>
-        </ul>
-        <a class="button" href="../lpn-thong-diep-gia-tri-di-san-4d/">Mở bài giảng 4D</a>
-      </article>
-    </section>
+  <section class="hero">
+    <div class="container">
+      <span class="hero-kicker">Chuyên Mục Đào Tạo &amp; Sẻ Chia • 23/12/2026</span>
+      <h1>Kho Trọn Bộ 22 Bài Giảng &amp; Lộ Trình AI Tỉnh Thức</h1>
+      <p class="hero-summary">Tổng hợp toàn bộ bài giảng 4D và chuyên đề thực chiến AI độc bản của Lê Phúc Nhật — sắp xếp rõ theo chủ đề, hỗ trợ tìm kiếm không dấu tiếng Việt, cỡ chữ A-/A+ và Giấy Dó Dịu Mắt.</p>
+      <div class="hero-meta">
+        <span class="hero-pill">📚 22 bài giảng &amp; chuyên đề</span>
+        <span class="hero-pill">🔊 Hỗ trợ giọng đọc tiếng Việt</span>
+        <span class="hero-pill">📱 Tối ưu điện thoại &amp; Zalo WebView</span>
+      </div>
+    </div>
+  </section>
 
-    <p class="next-note">Các buổi tiếp theo sẽ được bổ sung tại đây theo cùng cấu trúc: ngày đào tạo, chủ đề, nội dung chia sẻ và liên kết tài liệu.</p>
+  <main class="container" id="hubMain" style="max-width:1120px;">
+    <div class="hub-controls">
+      <input type="search" id="hubSearch" class="hub-search" placeholder="Tìm nhanh không dấu (vd: 'smart', 'hooponopono', 'rung', 'doi nhom', 'offline')...">
+      <div class="hub-tabs" id="hubTabs" role="tablist" aria-label="Lọc theo nhóm chủ đề">
+        <button type="button" class="hub-tab" role="tab" data-cat="ALL" aria-selected="true">Tất Cả (22)</button>
+        <button type="button" class="hub-tab" role="tab" data-cat="ai-opensource" aria-selected="false">🚀 Làm Chủ AI &amp; Mở</button>
+        <button type="button" class="hub-tab" role="tab" data-cat="mindset" aria-selected="false">🪷 Thân – Tâm – Trí</button>
+        <button type="button" class="hub-tab" role="tab" data-cat="leadership" aria-selected="false">🌲 Lãnh Đạo &amp; Cộng Đồng</button>
+        <button type="button" class="hub-tab" role="tab" data-cat="practice" aria-selected="false">🎯 Thực Chiến &amp; Tương Phản</button>
+      </div>
+      <div id="hubCount" style="font-size:0.9rem;font-weight:700;color:var(--text-muted);">Đang hiển thị 22 bài giảng</div>
+    </div>
+    <div class="hub-grid" id="hubGrid"></div>
   </main>
-  <!-- lpn_font_scale font-size-switcher senior-comfort -->
-  <script src="/assets/js/lpn-universal-bar.min.js?v=1c068192" defer></script>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+  <div id="lpnToast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#fffaf0;">Lê Phúc Nhật — Hiểu Sâu • Sống Tỉnh • Hành Đúng</div>
+        <div style="font-size:0.9rem;color:#c9d9e8;">Ba trụ cột: Thân Khỏe • Tâm An • Trí Sáng</div>
+      </div>
+      <div class="footer-links">
+        <a href="../">Trang chủ</a>
+        <a href="../hoc-ai/">Cổng Học AI</a>
+        <a href="mailto:lephucnhat.vn@gmail.com">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+(function () {
+  'use strict';
+  var SCALE_KEY = 'lpn_hocai_font_scale';
+  var THEME_KEY = 'lpn_hocai_theme';
+  var currentScale = Number(localStorage.getItem(SCALE_KEY) || 1);
+  if (!currentScale || isNaN(currentScale)) currentScale = 1;
+
+  function showToast(msg) {
+    var t = document.getElementById('lpnToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+  function applyScale() {
+    currentScale = Math.min(1.25, Math.max(0.9, Number(currentScale.toFixed(2))));
+    document.documentElement.style.setProperty('--lpn-font-scale', String(currentScale));
+    try { localStorage.setItem(SCALE_KEY, String(currentScale)); } catch (e) {}
+  }
+  function applyTheme(theme) {
+    var btn = document.getElementById('btnThemeSepia');
+    if (theme === 'warm-sepia') {
+      document.documentElement.setAttribute('data-theme', 'warm-sepia');
+      if (btn) btn.classList.add('active-theme');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (btn) btn.classList.remove('active-theme');
+    }
+    try { localStorage.setItem(THEME_KEY, theme || 'default'); } catch (e) {}
+  }
+  window.lpnAdjustFont = function (delta) {
+    currentScale += delta; applyScale();
+    showToast('Cỡ chữ: ' + Math.round(currentScale * 100) + '%');
+  };
+  window.lpnResetFont = function () {
+    currentScale = 1; applyScale(); showToast('Cỡ chữ: Chuẩn 100%');
+  };
+  window.lpnToggleSepia = function () {
+    var isSepia = document.documentElement.getAttribute('data-theme') === 'warm-sepia';
+    applyTheme(isSepia ? 'default' : 'warm-sepia');
+    showToast(isSepia ? 'Đã chuyển: Bình Minh Tỉnh Thức' : 'Đã chuyển: Giấy Dó Dịu Mắt');
+  };
+  applyScale();
+  try { if (localStorage.getItem(THEME_KEY) === 'warm-sepia') applyTheme('warm-sepia'); } catch (e) {}
+
+  // Zalo WebView hint
+  (function () {
+    var b = document.getElementById('zaloHintBanner');
+    if (!b) return;
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem('lpn_zalo_dismissed') === '1'; } catch (e) {}
+    if (!dismissed && /zalo/i.test(navigator.userAgent || '')) b.classList.add('show');
+    var c = document.getElementById('zaloHintClose');
+    if (c) c.addEventListener('click', function () {
+      b.classList.remove('show');
+      try { sessionStorage.setItem('lpn_zalo_dismissed', '1'); } catch (e) {}
+    });
+  })();
+
+  // 3-tier copy for Zalo WebView & iOS Safari
+  function openFallbackModal(text) {
+    var m = document.getElementById('copyFallbackModal');
+    var ta = document.getElementById('copyFallbackText');
+    if (!m || !ta) return;
+    ta.value = text;
+    m.classList.add('open');
+    setTimeout(function () {
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    }, 60);
+  }
+  window.lpnCloseCopyFallback = function () {
+    var m = document.getElementById('copyFallbackModal');
+    if (m) m.classList.remove('open');
+  };
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch (e) { return false; }
+  }
+  function markCopied(btn) {
+    if (!btn) return;
+    if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+    btn.textContent = '✅ Đã copy!';
+    btn.classList.add('copied');
+    clearTimeout(btn._tm);
+    btn._tm = setTimeout(function () {
+      btn.textContent = btn.dataset.origText;
+      btn.classList.remove('copied');
+    }, 2200);
+  }
+  window.lpnCopyPrompt = function (id, btn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var text = el.textContent || el.value || '';
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        markCopied(btn); showToast('Đã sao chép câu lệnh! Dán vào AI để dùng ngay.');
+      }).catch(function () {
+        if (legacyCopy(text)) { markCopied(btn); showToast('Đã sao chép câu lệnh!'); }
+        else openFallbackModal(text);
+      });
+    } else if (legacyCopy(text)) {
+      markCopied(btn); showToast('Đã sao chép câu lệnh!');
+    } else {
+      openFallbackModal(text);
+    }
+  };
+
+  // Chunked Vietnamese Web Speech API reader (avoids Chrome 15s cutoff)
+  var reading = false;
+  var queue = [];
+  var qIdx = 0;
+  function sanitizeVoice(s) {
+    return String(s || '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+      .replace(/->|=>|➔|↗|•/g, ', ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function pickViVoice() {
+    if (!window.speechSynthesis) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) {
+      if ((voices[i].lang || '').toLowerCase().indexOf('vi') === 0) return voices[i];
+    }
+    return null;
+  }
+  function stopReading() {
+    reading = false; queue = []; qIdx = 0;
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    var btn = document.getElementById('btnVoiceToggle');
+    var st = document.getElementById('voiceStatus');
+    if (btn) { btn.classList.remove('speaking'); btn.textContent = '🔊 Nghe giọng đọc'; }
+    if (st) st.textContent = '';
+  }
+  function speakNext() {
+    if (!reading || qIdx >= queue.length) { stopReading(); return; }
+    var rateEl = document.getElementById('voiceRate');
+    var rate = rateEl ? Number(rateEl.value || 1) : 1;
+    var u = new SpeechSynthesisUtterance(queue[qIdx]);
+    u.lang = 'vi-VN'; u.rate = rate;
+    var v = pickViVoice(); if (v) u.voice = v;
+    var st = document.getElementById('voiceStatus');
+    if (st) st.textContent = 'Đang đọc đoạn ' + (qIdx + 1) + ' / ' + queue.length + '...';
+    u.onend = function () { qIdx += 1; if (reading) speakNext(); };
+    u.onerror = function () { stopReading(); };
+    window.speechSynthesis.speak(u);
+  }
+  var vBtn = document.getElementById('btnVoiceToggle');
+  if (vBtn) {
+    vBtn.addEventListener('click', function () {
+      if (reading) { stopReading(); return; }
+      if (!window.speechSynthesis) { showToast('Trình duyệt này chưa hỗ trợ giọng đọc tự động.'); return; }
+      var body = document.getElementById('lessonBody');
+      if (!body) return;
+      var raw = sanitizeVoice(body.innerText || body.textContent || '');
+      var parts = raw.match(/[^.!?\n]+[.!?\n]*/g) || [raw];
+      queue = parts.map(function (p) { return p.trim(); }).filter(function (p) { return p.length > 3; }).slice(0, 120);
+      if (!queue.length) return;
+      reading = true; qIdx = 0;
+      vBtn.classList.add('speaking'); vBtn.textContent = '⏹ Dừng đọc';
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      speakNext();
+    });
+  }
+  window.addEventListener('beforeunload', stopReading);
+
+  // Interactive checklist with localStorage
+  var pageSlug = document.body.getAttribute('data-lesson-slug') || 'lpn';
+  var storeKey = 'lpn_chk_' + pageSlug;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { saved = {}; }
+  var boxes = document.querySelectorAll('input[data-check-id]');
+  function updateProgress() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      var wrap = b.closest('.check-item');
+      if (b.checked) { done += 1; if (wrap) wrap.classList.add('done'); }
+      else if (wrap) wrap.classList.remove('done');
+    });
+    var fill = document.getElementById('checkProgressFill');
+    var lbl = document.getElementById('checkProgressLabel');
+    var pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+    if (fill) fill.style.width = pct + '%';
+    if (lbl) lbl.textContent = 'Hoàn thành ' + done + ' / ' + boxes.length + ' bước (' + pct + '%)';
+  }
+  boxes.forEach(function (b) {
+    var cid = b.getAttribute('data-check-id');
+    if (saved[cid]) b.checked = true;
+    b.addEventListener('change', function () {
+      saved[cid] = b.checked;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {}
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  // Scroll to top button
+  var sbtn = document.getElementById('scrollTopBtn');
+  if (sbtn) {
+    window.addEventListener('scroll', function () {
+      sbtn.classList.toggle('visible', window.scrollY > 360);
+    }, { passive: true });
+    sbtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(function (m) { m.classList.remove('open'); });
+    }
+  });
+  document.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.classList && ev.target.classList.contains('modal-backdrop')) {
+      ev.target.classList.remove('open');
+    }
+  });
+})();
+</script>
+  <script>
+  (function () {
+    'use strict';
+    var ITEMS = [{"slug": "bai-giang-bat-dau-tu-so-0", "title": "Bài Giảng Bắt Đầu Từ Số 0 (6 Chương)", "short_title": "Bắt Đầu Từ Số 0", "url": "bai-giang-bat-dau-tu-so-0.html", "date": "21/12/2026", "category": "ai-opensource", "category_label": "Làm Chủ AI & Mở", "level": "Cơ bản", "read_time": "20 phút", "icon": "📘", "badge": "Nền Tảng 6 Chương", "summary": "Lộ trình 6 chương dịu mắt cho người chưa từng viết code: từ bỡ ngỡ công nghệ đến tự tin giao việc cho AI mỗi ngày, có giọng đọc tiếng Việt và tải offline.", "is_new": false, "source_group": "Cổng Học AI", "href": "../hoc-ai/bai-giang-bat-dau-tu-so-0.html"}, {"slug": "nap-skill-10-giay", "title": "Cẩm Nang Nạp Skill AI LPN Trong 10 Giây", "short_title": "Nạp Skill 10 Giây", "url": "nap-skill-10-giay.html", "date": "21/12/2026", "category": "ai-opensource", "category_label": "Làm Chủ AI & Mở", "level": "Cơ bản", "read_time": "15 phút", "icon": "⚡", "badge": "Kỹ Năng Cốt Lõi", "summary": "Hướng dẫn nạp tệp SKILL.md chuẩn LPN giúp AI luôn tôn trọng kiến trúc 3 ngăn an toàn, giữ nguyên gia tài riêng của học viên qua mọi lần nâng cấp.", "is_new": false, "source_group": "Cổng Học AI", "href": "../hoc-ai/nap-skill-10-giay.html"}, {"slug": "lam-chu-ai-va-ma-nguon-mo-github", "title": "Tư Duy Làm Chủ AI & Tiếp Nhận Kho Mã Nguồn Mở Cho Người Chưa Từng Viết Code", "short_title": "Làm Chủ AI & Kho Mở", "url": "bai-giang/lam-chu-ai-va-ma-nguon-mo-github.html", "date": "23/12/2026", "category": "ai-opensource", "category_label": "Làm Chủ AI & Mở", "level": "Cơ bản – Trung cấp", "read_time": "12 phút", "icon": "🚀", "badge": "Chuyên Đề Mới • 01", "summary": "Khi tiếng Việt đời thường trở thành ngôn ngữ giao việc cho máy tính: cách đứng trên vai kho mở cộng đồng, giữ 3 ngăn an toàn và tránh 5 lỗi thường gặp.", "keywords": "lam chu ai ma nguon mo github nguoi moi khong biet code 3 ngan chong fomo", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/lam-chu-ai-va-ma-nguon-mo-github.html"}, {"slug": "tu-duy-ma-nguon-mo-va-6-cong-cu-tinh-hoa", "title": "Tư Duy Mã Nguồn Mở, Bảo Mật 3 Lớp & 6 Công Cụ Thực Chiến Chạy Ngay Tại Máy", "short_title": "6 Công Cụ Offline", "url": "bai-giang/tu-duy-ma-nguon-mo-va-6-cong-cu-tinh-hoa.html", "date": "23/12/2026", "category": "ai-opensource", "category_label": "Làm Chủ AI & Mở", "level": "Trung cấp", "read_time": "14 phút", "icon": "🧰", "badge": "Chuyên Đề Mới • 02", "summary": "Tinh thần cho đi có kỷ luật kiểu mã nguồn mở, nguyên tắc chọn 1 viên đá tảng trước khi mở rộng, và bản đồ 6 công cụ miễn phí an toàn dữ liệu.", "keywords": "6 cong cu offline memos stirling pdf excalidraw losslesscut actual budget openhabittracker bao mat 3 lop", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/tu-duy-ma-nguon-mo-va-6-cong-cu-tinh-hoa.html"}, {"slug": "muc-tieu-smart-2027-ma-tran-4-o", "title": "Thiết Kế Mục Tiêu SMART 2027 & Ma Trận 4 Ô Ưu Tiên Tỉnh Thức", "short_title": "Mục Tiêu SMART 2027", "url": "bai-giang/muc-tieu-smart-2027-ma-tran-4-o.html", "date": "23/12/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "level": "Cơ bản", "read_time": "12 phút", "icon": "🎯", "badge": "Chuyên Đề Mới • 03", "summary": "Lòng tốt cần đi kèm đích đến rõ ràng: biến ước mong mơ hồ thành mục tiêu đo được, tập trung vào Ô 2 “Mài Rìu” và giữ bình an trọn năm 2027.", "keywords": "muc tieu smart 2027 ma tran 4 o eisenhower o 2 mai riu ke hoach nam binh da tang", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/muc-tieu-smart-2027-ma-tran-4-o.html"}, {"slug": "chuyen-hoa-ap-luc-cho-khe-nhan-vang", "title": "Chuyển Hóa Áp Lực Cuối Năm Thành Bình An & Nghệ Thuật Cho Đi Thông Minh", "short_title": "Chuyển Hóa Áp Lực", "url": "bai-giang/chuyen-hoa-ap-luc-cho-khe-nhan-vang.html", "date": "23/12/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "level": "Cơ bản", "read_time": "12 phút", "icon": "🪷", "badge": "Chuyên Đề Mới • 04", "summary": "Không phải tháng 12 làm ta mệt mà cách ta gán nghĩa cho áp lực mới làm ta mệt: bài học củ khoai – quả trứng – hạt cà phê và cách cho đi không kiệt sức.", "keywords": "chuyen hoa ap luc cuoi nam binh an cho di thong minh khong bun khong sen biet on", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/chuyen-hoa-ap-luc-cho-khe-nhan-vang.html"}, {"slug": "cong-dong-hoc-tap-tich-cuc-va-tinh-thuong", "title": "Sức Mạnh Cộng Đồng Học Tập Tích Cực, Rễ Rừng Đan Chặt & Tình Yêu Thương", "short_title": "Cộng Đồng Tỉnh Thức", "url": "bai-giang/cong-dong-hoc-tap-tich-cuc-va-tinh-thuong.html", "date": "23/12/2026", "category": "leadership", "category_label": "Lãnh Đạo & Cộng Đồng", "level": "Cơ bản", "read_time": "12 phút", "icon": "🌲", "badge": "Chuyên Đề Mới • 05", "summary": "Đi một mình thì nhanh, đi cùng người tử tế mới bền: bài học từ rừng cây cù tùng, đàn ngỗng chữ V, nghiên cứu 85 năm về trường thọ và vòng tròn Moai.", "keywords": "cong dong tich cuc hoc tap suot doi re rung dan ngong chu v harvard moai tinh thuong htx", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/cong-dong-hoc-tap-tich-cuc-va-tinh-thuong.html"}, {"slug": "hooponopono-tu-te-va-ung-dung-ai", "title": "Thực Hành Ho'oponopono, Sức Mạnh Sự Tử Tế & Nghi Thức 15 Phút Với AI", "short_title": "Ho'oponopono & Tử Tế", "url": "bai-giang/hooponopono-tu-te-va-ung-dung-ai.html", "date": "23/12/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "level": "Cơ bản", "read_time": "11 phút", "icon": "🕊️", "badge": "Chuyên Đề Mới • 06", "summary": "Nhận 100% trách nhiệm bình an về phía mình qua 4 lời thanh tẩy cổ truyền, 6 nguyên lý tử tế đời thường và cách viết nhật ký chữa lành cùng trợ lý AI.", "keywords": "hooponopono 4 loi thanh tay su tu te chua lanh trang thai khong nhat ky ai 15 phut", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/hooponopono-tu-te-va-ung-dung-ai.html"}, {"slug": "quyen-nang-lua-chon-thai-do-song-ai", "title": "Quyền Năng Lựa Chọn Thái Độ Sống & Dùng AI Chiều Sâu Biến Trải Nghiệm Thành Di Sản", "short_title": "Thái Độ Sống & AI", "url": "bai-giang/quyen-nang-lua-chon-thai-do-song-ai.html", "date": "23/12/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "level": "Cơ bản – Trung cấp", "read_time": "13 phút", "icon": "✨", "badge": "Chuyên Đề Mới • 07", "summary": "Khoảng dừng tự do giữa kích thích và phản ứng (Viktor Frankl), 3 con đường tìm lẽ sống và cách đúc kết trải nghiệm đời mình thành bộ kỹ năng AI độc bản.", "keywords": "thai do song viktor frankl gan nghia chu dong chieu sau ai skill ca nhan di san", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/quyen-nang-lua-chon-thai-do-song-ai.html"}, {"slug": "tu-goc-than-tam-ngan-nam-den-don-bay-ai", "title": "Từ Gốc Thân – Tâm Ngàn Năm Đến Đòn Bẩy Trí Tuệ Nhân Tạo", "short_title": "Thân – Tâm & Đòn Bẩy AI", "url": "bai-giang/tu-goc-than-tam-ngan-nam-den-don-bay-ai.html", "date": "23/12/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "level": "Cơ bản", "read_time": "12 phút", "icon": "🌅", "badge": "Chuyên Đề Mới • 08", "summary": "Công nghệ là cánh tay nối dài, còn Thân khỏe – Tâm vững – Trí sáng mới là gốc rễ bất biến: nhịp sinh hoạt cân bằng giữa tu thân cổ điển và năng suất thời AI.", "keywords": "than tam tri goc re don bay ai can bang suc khoe thoi quen hang ngay nguoi trung nien", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/tu-goc-than-tam-ngan-nam-den-don-bay-ai.html"}, {"slug": "dan-dat-doi-nhom-7-chuong-chuyen-hoa", "title": "Nghệ Thuật Dẫn Dắt Cộng Đồng & Đội Nhóm Tỉnh Thức (7 Chương Thực Chiến)", "short_title": "Dẫn Dắt Đội Nhóm", "url": "bai-giang/dan-dat-doi-nhom-7-chuong-chuyen-hoa.html", "date": "23/12/2026", "category": "leadership", "category_label": "Lãnh Đạo & Cộng Đồng", "level": "Trung cấp", "read_time": "14 phút", "icon": "🧭", "badge": "Chuyên Đề Mới • 09", "summary": "7 nguyên lý cốt lõi cho người cầm lái tổ chức nhỏ, HTX hoặc nhóm học tập: Bắt đầu từ Tại sao, Vòng tròn an toàn, Lòng bền bỉ, Lắng nghe H-A-I-L và cam kết 14 ngày.", "keywords": "dan dat doi nhom 7 chuong start with why vong tron an toan grit lang nghe hail cam ket 14 ngay", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/dan-dat-doi-nhom-7-chuong-chuyen-hoa.html"}, {"slug": "ky-quan-cuoc-doi-va-doi-tho-ai", "title": "Kiến Tạo Kỳ Quan Cuộc Đời, Bánh Xe Thân – Tâm – Trí & Đội Thợ AI Phục Vụ Giá Trị", "short_title": "Kỳ Quan & Đội Thợ AI", "url": "bai-giang/ky-quan-cuoc-doi-va-doi-tho-ai.html", "date": "23/12/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "level": "Cơ bản – Trung cấp", "read_time": "12 phút", "icon": "🏗️", "badge": "Nâng Cấp Tinh Túy • 10", "summary": "Giữ tròn đều Bánh xe cuộc đời, hiểu rõ tháp nhu cầu và 6 tầng tư duy để sắp xếp “đội thợ trợ lý AI” xoay quanh sứ mệnh thật của chính bạn.", "keywords": "ky quan cuoc doi banh xe cuoc doi maslow 6 tang tu duy doi tho ai su menh", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/ky-quan-cuoc-doi-va-doi-tho-ai.html"}, {"slug": "thu-vien-7-bai-viet-nen-tang-ai", "title": "Thư Viện 7 Chuyên Đề Nền Tảng: Luyện Thân, Khai Tâm, Mở Trí & Ứng Dụng AI Thực Chiến", "short_title": "7 Bài Nền Tảng AI", "url": "bai-giang/thu-vien-7-bai-viet-nen-tang-ai.html", "date": "23/12/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "level": "Cơ bản", "read_time": "16 phút", "icon": "📚", "badge": "Tổng Hợp 7 Chuyên Đề • 11", "summary": "Trọn bộ 7 bài viết gốc rễ về NotebookLM, đánh thức nội lực, tạo website bằng lời nói, tự động hóa nhẹ 24/7 và 3 trụ cột Luyện Thân – Khai Tâm – Mở Trí.", "keywords": "7 bai viet nen tang notebooklm website bang loi noi tu dong hoa 24 7 luyen than khai tam mo tri", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/thu-vien-7-bai-viet-nen-tang-ai.html"}, {"slug": "bo-12-tuong-phan-tu-duy-tinh-thuc-ai", "title": "Bộ 12 Tương Phản Tư Duy Tỉnh Thức & Làm Chủ AI Tuổi Trung Niên", "short_title": "12 Tương Phản Tư Duy", "url": "bai-giang/bo-12-tuong-phan-tu-duy-tinh-thuc-ai.html", "date": "23/12/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "level": "Cơ bản", "read_time": "14 phút", "icon": "🎭", "badge": "Bộ 12 Thẻ Tương Phản • 12", "summary": "Nhìn rõ sự khác biệt giữa lối mòn phản xạ và lựa chọn tỉnh thức qua 12 cặp tương phản thực tế: Sức khỏe, Hành động, Báo hiếu, Cơ hội, EQ, Tự chủ AI & Tư duy thịnh vượng.", "keywords": "12 tuong phan suc khoe la tai san hanh dong tri hoan eq giao tiep tren dong ke tuoi trung nien ai 17 khac biet", "is_new": true, "source_group": "Chuyên Đề SHUHARI Mới", "href": "../hoc-ai/bai-giang/bo-12-tuong-phan-tu-duy-tinh-thuc-ai.html"}, {"slug": "ktcs-nha-lanh-dao-khong-chuc-danh-4d", "title": "Nhà Lãnh Đạo Không Chức Danh (25 Trang 4D)", "url": "../ktcs-nha-lanh-dao-khong-chuc-danh-4d/", "date": "25/11/2026", "category": "leadership", "category_label": "Lãnh Đạo & Cộng Đồng", "icon": "🏆", "summary": "Phẩm chất lãnh đạo chính mình từ gốc Thân – Tâm – Trí, công thức 80/10/10 và nghệ thuật tạo giá trị thực không cần chức danh.", "href": "../ktcs-nha-lanh-dao-khong-chuc-danh-4d/", "level": "4D Tương tác", "badge": "Bài Giảng 4D Gốc", "keywords": "Nhà Lãnh Đạo Không Chức Danh (25 Trang 4D) Phẩm chất lãnh đạo chính mình từ gốc Thân – Tâm – Trí, công thức 80/10/10 và nghệ thuật tạo giá trị thực không cần chức danh."}, {"slug": "lpn-khai-phong-nguoi-thay-4d", "title": "Khai Phóng Người Thầy Bên Trong (22 Trang 4D)", "url": "../lpn-khai-phong-nguoi-thay-4d/", "date": "21/11/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "icon": "🔺", "summary": "Tháp 6 tầng nhận thức và hành trình đánh thức trí tuệ dẫn đường bên trong mỗi con người thời đại AI.", "href": "../lpn-khai-phong-nguoi-thay-4d/", "level": "4D Tương tác", "badge": "Bài Giảng 4D Gốc", "keywords": "Khai Phóng Người Thầy Bên Trong (22 Trang 4D) Tháp 6 tầng nhận thức và hành trình đánh thức trí tuệ dẫn đường bên trong mỗi con người thời đại AI."}, {"slug": "lpn-thong-diep-gia-tri-di-san-4d", "title": "Thông Điệp Giá Trị Cốt Lõi & Di Sản Vĩnh Cửu (30 Trang 4D)", "url": "../lpn-thong-diep-gia-tri-di-san-4d/", "date": "18/11/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "icon": "🏛️", "summary": "Xây dựng cuộc sống có chủ đích, nhận diện thông điệp cá nhân và ứng dụng ba sàng lọc thông tin của Socrates.", "href": "../lpn-thong-diep-gia-tri-di-san-4d/", "level": "4D Tương tác", "badge": "Bài Giảng 4D Gốc", "keywords": "Thông Điệp Giá Trị Cốt Lõi & Di Sản Vĩnh Cửu (30 Trang 4D) Xây dựng cuộc sống có chủ đích, nhận diện thông điệp cá nhân và ứng dụng ba sàng lọc thông tin của Socrates."}, {"slug": "ktcs-lien-tuc-phat-trien", "title": "Liên Tục Phát Triển Trong Kỷ Nguyên AI", "url": "../ktcs-lien-tuc-phat-trien/", "date": "15/11/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "icon": "🌱", "summary": "Rèn kỷ luật phát triển từng bước nhỏ mỗi ngày để không bị cuốn trôi trước làn sóng công nghệ thay đổi nhanh.", "href": "../ktcs-lien-tuc-phat-trien/", "level": "4D Tương tác", "badge": "Bài Giảng 4D Gốc", "keywords": "Liên Tục Phát Triển Trong Kỷ Nguyên AI Rèn kỷ luật phát triển từng bước nhỏ mỗi ngày để không bị cuốn trôi trước làn sóng công nghệ thay đổi nhanh."}, {"slug": "lpn-bac-si-cunningham-4d", "title": "Bác Sĩ Glenn Cunningham: Nội Lực Vượt Ngưỡng & Đôi Cánh AI", "url": "../lpn-bac-si-cunningham-4d/", "date": "28/10/2026", "category": "mindset", "category_label": "Thân – Tâm – Trí", "icon": "🏃", "summary": "Bài học nghị lực từ đôi chân bỏng nặng đến kỷ lục đường chạy, gắn với tinh thần bền bỉ học AI ở tuổi trưởng thành.", "href": "../lpn-bac-si-cunningham-4d/", "level": "4D Tương tác", "badge": "Bài Giảng 4D Gốc", "keywords": "Bác Sĩ Glenn Cunningham: Nội Lực Vượt Ngưỡng & Đôi Cánh AI Bài học nghị lực từ đôi chân bỏng nặng đến kỷ lục đường chạy, gắn với tinh thần bền bỉ học AI ở tuổi trưởng thành."}, {"slug": "lpn-bi-mat-may-man-4d", "title": "Bí Mật Của May Mắn Thật Sự — AI Thực Chiến", "url": "../lpn-bi-mat-may-man-4d/", "date": "28/10/2026", "category": "practice", "category_label": "Thực Chiến & Tương Phản", "icon": "🍀", "summary": "May mắn không tự rơi xuống: nó đến khi sự chuẩn bị tỉnh thức gặp gỡ công cụ đúng thời đại.", "href": "../lpn-bi-mat-may-man-4d/", "level": "4D Tương tác", "badge": "Bài Giảng 4D Gốc", "keywords": "Bí Mật Của May Mắn Thật Sự — AI Thực Chiến May mắn không tự rơi xuống: nó đến khi sự chuẩn bị tỉnh thức gặp gỡ công cụ đúng thời đại."}, {"slug": "lpn-6-tang-nhan-thuc-v08", "title": "6 Tầng Nhận Thức & Bản Đồ Làm Chủ Tâm Trí (V08)", "url": "../lpn-6-tang-nhan-thuc-v08/", "date": "26/10/2026", "category": "leadership", "category_label": "Lãnh Đạo & Cộng Đồng", "icon": "🧭", "summary": "16 chặng rèn độ cao nhận thức giúp người điều hành giữ bình an giữa biến động.", "href": "../lpn-6-tang-nhan-thuc-v08/", "level": "4D Tương tác", "badge": "Bài Giảng 4D Gốc", "keywords": "6 Tầng Nhận Thức & Bản Đồ Làm Chủ Tâm Trí (V08) 16 chặng rèn độ cao nhận thức giúp người điều hành giữ bình an giữa biến động."}, {"slug": "nguoi-gieo-rung-4d", "title": "Di Sản Số: Từ Vấp Ngã Đến Người Gieo Rừng (4D)", "url": "../nguoi-gieo-rung-4d/", "date": "01/11/2026", "category": "leadership", "category_label": "Lãnh Đạo & Cộng Đồng", "icon": "🌲", "summary": "Câu chuyện thật từ 0,8 ha rừng vấp ngã năm 2016 đến hành trình gây dựng HTX Lâm Nghiệp Bền Vững Keo Sơn.", "href": "../nguoi-gieo-rung-4d/", "level": "4D Tương tác", "badge": "Bài Giảng 4D Gốc", "keywords": "Di Sản Số: Từ Vấp Ngã Đến Người Gieo Rừng (4D) Câu chuyện thật từ 0,8 ha rừng vấp ngã năm 2016 đến hành trình gây dựng HTX Lâm Nghiệp Bền Vững Keo Sơn."}];
+    var cat = 'ALL';
+    var q = '';
+    function normVi(s) {
+      return String(s || '').replace(/đ/g, 'd').replace(/Đ/g, 'D').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function render() {
+      var grid = document.getElementById('hubGrid');
+      var cnt = document.getElementById('hubCount');
+      if (!grid) return;
+      var qn = normVi(q);
+      var list = ITEMS.filter(function (it) {
+        if (cat !== 'ALL' && it.category !== cat) return false;
+        if (qn && normVi([it.title, it.summary, it.keywords, it.category_label].join(' ')).indexOf(qn) === -1) return false;
+        return true;
+      });
+      if (cnt) cnt.textContent = 'Đang hiển thị ' + list.length + ' / ' + ITEMS.length + ' bài giảng';
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;background:var(--bg-surface);border-radius:16px;border:1px dashed var(--border);">Chưa tìm thấy bài giảng khớp từ khóa.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(function (it) {
+        return '<article class="hub-card">' +
+          '<div>' +
+            '<div class="hub-card-top"><span class="hub-icon" aria-hidden="true">' + esc(it.icon) + '</span><span class="hub-badge">' + esc(it.badge || it.category_label) + '</span></div>' +
+            '<div class="hub-meta" style="margin:8px 0 6px;">📅 ' + esc(it.date) + ' • ' + esc(it.category_label) + '</div>' +
+            '<h3>' + esc(it.title) + '</h3>' +
+            '<p class="hub-desc" style="margin-top:8px;">' + esc(it.summary) + '</p>' +
+          '</div>' +
+          '<a class="hub-btn" href="' + esc(it.href) + '">Mở bài giảng →</a>' +
+        '</article>';
+      }).join('');
+    }
+    var tabs = document.getElementById('hubTabs');
+    if (tabs) tabs.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-cat]');
+      if (!b) return;
+      cat = b.getAttribute('data-cat');
+      tabs.querySelectorAll('[role="tab"]').forEach(function (t) {
+        t.setAttribute('aria-selected', t === b ? 'true' : 'false');
+      });
+      render();
+    });
+    var sb = document.getElementById('hubSearch');
+    if (sb) sb.addEventListener('input', function () { q = sb.value || ''; render(); });
+    render();
+  })();
+  </script>
 </body>
 </html>
