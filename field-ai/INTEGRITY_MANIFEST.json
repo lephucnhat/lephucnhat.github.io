@@ -1,10 +1,10 @@
 {
   "app": "LPN Field AI",
-  "version": "V03",
-  "sw_cache_name": "lpn-field-ai-v03-24185b88",
-  "packaged_at": "2026-12-24T02:06:33",
+  "version": "V04",
+  "sw_cache_name": "lpn-field-ai-v04-21c51461",
+  "packaged_at": "2026-12-24T03:42:54",
   "file_count": 30,
-  "total_bytes": 1741262,
+  "total_bytes": 1743924,
   "files": [
     {
       "path": "assets/css/lpn-field.css",
@@ -28,8 +28,8 @@
     },
     {
       "path": "assets/js/app.js",
-      "bytes": 78906,
-      "sha256": "a011986c71f3b21e77379a551e29e1766dca83d804a387de17f6d2305aa3aba9"
+      "bytes": 80578,
+      "sha256": "053c49e6831f6b311210d24a654f6c70c1f85b8c02b0d32d569d4f5fecc55398"
     },
     {
       "path": "assets/js/backup-shield.js",
@@ -138,13 +138,13 @@
     },
     {
       "path": "evolution_log.json",
-      "bytes": 1693,
-      "sha256": "f29d43befd72162a70bce475cad24d7d23b913ccef6ac48f781d2e31a39d7786"
+      "bytes": 2032,
+      "sha256": "d2e56b6529e2a255399bbb9019deae9ce5051173f57b129e2030a085fe95405e"
     },
     {
       "path": "index.html",
-      "bytes": 33709,
-      "sha256": "2c4afc5b2b31652308400987b756e1731eb042d284a47c01a9329df8e6c73940"
+      "bytes": 34360,
+      "sha256": "05d04cedab10f171fd10039cb71b973c50a5ae490d6f13cd45861525c1f8faed"
     },
     {
       "path": "manifest.webmanifest",
@@ -154,7 +154,7 @@
     {
       "path": "sw.js",
       "bytes": 3852,
-      "sha256": "98b51bc37e7388dafc909957e0ac836e2c1618090c1082fa97989cb9b9ae6a87"
+      "sha256": "fd243a12db7ca921554d72bcb87d72ae3bd9c1d4d045b2ce1997a32b70c8d7f6"
     }
   ]
 }

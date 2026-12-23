@@ -1403,6 +1403,7 @@
       if (state.map) { switchTab('map'); state.map.setView([r.lat, r.lon], 17); }
     });
     $('btnRefreshCacheStats').addEventListener('click', refreshTileCacheStats);
+    if ($('btnCacheStatsQuick')) $('btnCacheStatsQuick').addEventListener('click', function () { switchTab('settings'); refreshTileCacheStats(); });
     $('btnClearTileCache').addEventListener('click', function () {
       window.LPN_TILES.clearTileCache().then(function () { refreshTileCacheStats(); toast('Đã xóa bộ nhớ đệm tile bản đồ.', 'info'); });
     });

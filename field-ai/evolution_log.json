@@ -1,8 +1,15 @@
 {
-  "current_version": "V03",
-  "build": 3,
-  "updated_at": "24/12 02:05",
+  "current_version": "V04",
+  "build": 4,
+  "updated_at": "24/12 03:42",
   "history": [
+    {
+      "version": "V04",
+      "ts": "24/12 03:42",
+      "model": "deterministic-code",
+      "title": "Nút kiểm tra nhanh dung lượng cache Offline ngay tại tab Dữ liệu",
+      "detail": "Thêm nút kiểm tra nhanh bộ nhớ đệm Offline (Cache) tại tab Dữ liệu & EUDR."
+    },
     {
       "version": "V03",
       "ts": "24/12 02:05",
