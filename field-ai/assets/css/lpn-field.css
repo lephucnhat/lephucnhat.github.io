@@ -1004,3 +1004,5 @@ body.oled-locked {
 .data-card-actions {
   flex-wrap: wrap;
 }
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #f5c542; outline-offset: 2px; }

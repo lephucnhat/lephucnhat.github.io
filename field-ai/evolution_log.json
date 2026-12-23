@@ -1,8 +1,15 @@
 {
-  "current_version": "V04",
-  "build": 4,
-  "updated_at": "24/12 03:42",
+  "current_version": "V05",
+  "build": 5,
+  "updated_at": "24/12 05:42",
   "history": [
+    {
+      "version": "V05",
+      "ts": "24/12 05:42",
+      "model": "deterministic-code",
+      "title": "Viền focus-visible vàng AAA hỗ trợ ngoài trời & bàn phím",
+      "detail": "Bổ sung viền focus-visible vàng AAA hỗ trợ điều hướng ngoài trời."
+    },
     {
       "version": "V04",
       "ts": "24/12 03:42",
