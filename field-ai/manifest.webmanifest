@@ -1,0 +1,26 @@
+{
+  "name": "LPN Field AI — Thu thập GIS Hiện trường",
+  "short_name": "LPN Field AI",
+  "description": "Web-PWA thu thập dữ liệu GIS hiện trường, VN-2000, EUDR, Offline-First và 3 Lõi AI cho lâm nghiệp, nông nghiệp, địa chính & HTX.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

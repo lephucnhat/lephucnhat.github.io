@@ -1,0 +1,19 @@
+{
+  "current_version": "V02",
+  "build": 2,
+  "updated_at": "24/12 01:40",
+  "history": [
+    {
+      "version": "V02",
+      "ts": "24/12 01:40",
+      "title": "Nâng cấp đột phá V02 vượt chuẩn LVTField",
+      "detail": "Tích hợp Leaflet-Geoman (vẽ/sửa/cắt/bắt dính/ghép lô), Shapefile .zip tự nhận VN-2000, Dexie Offline Area Tile Cache, phân hệ OTC Lâm nghiệp + biểu đồ cấp kính + Carbon, CSDL 699 loài cây tìm kiếm <50ms, chuẩn EUDR EU 2023/1115, [AI 4] + giọng đọc TTS tiếng Việt, nhãn Tiến hóa trực tiếp."
+    },
+    {
+      "version": "V01",
+      "ts": "24/12 01:22",
+      "title": "Bản dựng nền tảng Offline-First PWA",
+      "detail": "Leaflet 1.9.4 + Turf.js 7.2 + PMTiles 3.2 vendored cục bộ, VN-2000 7 tham số QĐ 05/2007 (sai số 0.0000 m vs pyproj), 63/34 tỉnh, ảnh đóng dấu watermark, xuất QGIS (GeoJSON/KML/GPX/CSV BOM), 3 lõi AI & Zalo WebView."
+    }
+  ]
+}
