@@ -1,8 +1,15 @@
 {
-  "current_version": "V05",
-  "build": 5,
-  "updated_at": "24/12 05:42",
+  "current_version": "V06",
+  "build": 6,
+  "updated_at": "24/12 15:42",
   "history": [
+    {
+      "version": "V06",
+      "ts": "24/12 15:42",
+      "model": "gemini/gemini-3-flash-preview",
+      "title": "Phân tích độ dốc & hướng phơi địa hình DEM ngoại tuyến",
+      "detail": "AI xuất đặc tả kỹ thuật docs/EVOLVE_U03.md (gemini/gemini-3-flash-preview)."
+    },
     {
       "version": "V05",
       "ts": "24/12 05:42",
