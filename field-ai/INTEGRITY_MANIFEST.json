@@ -1,15 +1,15 @@
 {
   "app": "LPN Field AI",
-  "version": "V11",
-  "sw_cache_name": "lpn-field-ai-v11-85df59fe",
-  "packaged_at": "2026-12-24T23:51:51",
-  "file_count": 38,
-  "total_bytes": 1892128,
+  "version": "V12",
+  "sw_cache_name": "lpn-field-ai-v12-197b7f72",
+  "packaged_at": "2026-12-25T00:17:22",
+  "file_count": 39,
+  "total_bytes": 1905072,
   "files": [
     {
       "path": "assets/css/lpn-field.css",
-      "bytes": 20274,
-      "sha256": "f7112882261b135c64b451e5b1c33044c2c0ee0964ab27e136af1bd3c7bfddb9"
+      "bytes": 20878,
+      "sha256": "12b1db9aecd54e0d89a4f59db0ae0ec3e51afc046b8fb1f7b5884beeaf3d3c79"
     },
     {
       "path": "assets/icon-192.png",
@@ -28,8 +28,8 @@
     },
     {
       "path": "assets/js/app.js",
-      "bytes": 110369,
-      "sha256": "6510fb8d19505d31b2636ae340ac95e64f879e5af036464b2b9a3120b973d668"
+      "bytes": 116300,
+      "sha256": "f67b342721a86f5956cffaf482158fe9b7e010da21d1ccb4745923066b683e11"
     },
     {
       "path": "assets/js/backup-shield.js",
@@ -75,6 +75,11 @@
       "path": "assets/js/i18n.js",
       "bytes": 5852,
       "sha256": "adba9dbbd74a57e92ccea057ade4d837d742ac340e599d925c27832088412a95"
+    },
+    {
+      "path": "assets/js/lazy-loader.js",
+      "bytes": 6466,
+      "sha256": "d410725afd39919f5a14170543fd5566269e460f28219db4f98886784f74e1b2"
     },
     {
       "path": "assets/js/mbtiles-reader.js",
@@ -173,13 +178,13 @@
     },
     {
       "path": "evolution_log.json",
-      "bytes": 4981,
-      "sha256": "d4441608b3512620a97d96a46c98a456dc984d5b505e2a63830cfb644e089552"
+      "bytes": 5799,
+      "sha256": "d8d623e6c2434cf6e502db5064fca25d5bafeb83c45b787f8fc3dac2232259c0"
     },
     {
       "path": "index.html",
-      "bytes": 44597,
-      "sha256": "16c3b9df4b9a7c2503d2d34d9ecb00ced5c48d8e3c58ceb09a5a048c6c59a127"
+      "bytes": 43689,
+      "sha256": "7799e46f0127f8ec6d976917177c6d2e4da9e81926de48d18ce8a85d47326e71"
     },
     {
       "path": "manifest.webmanifest",
@@ -188,8 +193,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 3866,
-      "sha256": "f493391c78797ef05cbc88fa763be990084c7d8e5dbf2424361d5ce1ba97e901"
+      "bytes": 3899,
+      "sha256": "c6417f7179a7395821e1b4004e9342aa40e90333f957f8c70b3e563b105acd2a"
     },
     {
       "path": "tools/LPN_Field_QGIS_Bridge.zip",
