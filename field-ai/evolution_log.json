@@ -1,8 +1,15 @@
 {
-  "current_version": "V06",
-  "build": 6,
-  "updated_at": "24/12 15:42",
+  "current_version": "V07",
+  "build": 7,
+  "updated_at": "24/12 17:42",
   "history": [
+    {
+      "version": "V07",
+      "ts": "24/12 17:42",
+      "model": "gemini/gemini-3-flash-preview",
+      "title": "Tính sinh khối & tín chỉ Carbon rừng theo loài đặc thù Việt Nam",
+      "detail": "AI xuất đặc tả kỹ thuật docs/EVOLVE_U04.md (gemini/gemini-3-flash-preview)."
+    },
     {
       "version": "V06",
       "ts": "24/12 15:42",

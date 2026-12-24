@@ -1,10 +1,10 @@
 {
   "app": "LPN Field AI",
-  "version": "V06",
-  "sw_cache_name": "lpn-field-ai-v06-d33ab0b2",
-  "packaged_at": "2026-12-24T15:43:01",
+  "version": "V07",
+  "sw_cache_name": "lpn-field-ai-v07-71d9418c",
+  "packaged_at": "2026-12-24T17:42:57",
   "file_count": 30,
-  "total_bytes": 1745687,
+  "total_bytes": 1746008,
   "files": [
     {
       "path": "assets/css/lpn-field.css",
@@ -138,8 +138,8 @@
     },
     {
       "path": "evolution_log.json",
-      "bytes": 2645,
-      "sha256": "ea8432fdb56c537b9ff4095bd32dc29e72a59b6a33c54cee7bdeec2f3568dd3c"
+      "bytes": 2966,
+      "sha256": "a53e96c7243379c7e6c68a7b47e8a6f8f71c7b96d78273d813de60fe7b66ff51"
     },
     {
       "path": "index.html",
@@ -154,7 +154,7 @@
     {
       "path": "sw.js",
       "bytes": 3852,
-      "sha256": "6fa2859e4bd8fd75d98d1e88167df0325f476a1352f3b65bd0fad8dfb45ddd65"
+      "sha256": "4bb023fa86a0e0ff5d5006cfaf638823619c083430fefc9b3690095187bb8e7d"
     }
   ]
 }
