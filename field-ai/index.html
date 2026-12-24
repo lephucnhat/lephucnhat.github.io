@@ -129,6 +129,48 @@
 
         <div id="liveMetricBar" class="metric-bar">Chạm bản đồ, dùng công cụ Leaflet-Geoman bên trái bản đồ (vẽ/sửa/cắt/bắt dính) hoặc bấm "Chấm GPS".</div>
         <div id="eudrWarningBanner" class="warn-banner" hidden></div>
+
+        <details class="frms-details" id="fieldToolsAccordion" style="margin-top:10px;">
+          <summary>🧭 Bộ công cụ Thực&nbsp;địa Nâng&nbsp;cao (Độ dốc DEM • Mặt cắt • Hội giao La bàn • Dẫn đường VN-2000)</summary>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <strong>📍 Dẫn đường tới mốc VN-2000 (Go-To Waypoint — U09)</strong>
+              <div class="form-grid" style="margin-top:6px;">
+                <div class="field"><label for="gotoVnX">X Bắc (Northing, m)</label><input id="gotoVnX" type="number" step="0.01" value="1859050"></div>
+                <div class="field"><label for="gotoVnY">Y Đông (Easting, m)</label><input id="gotoVnY" type="number" step="0.01" value="578050"></div>
+              </div>
+              <div class="toolbar-row" style="margin-bottom:4px;">
+                <button id="btnGoToVn2000" type="button" class="btn btn-primary">🧭 Chỉ đường tới mốc</button>
+              </div>
+              <div id="gotoResult" class="data-card-meta">Nhập tọa độ VN-2000 từ sổ đỏ để hiển thị hướng la bàn &amp; khoảng cách mét.</div>
+            </div>
+
+            <div>
+              <strong>🔥 Cắt hội giao La bàn 2 trạm (U06)</strong>
+              <div class="form-grid" style="margin-top:6px;">
+                <div class="field"><label for="triLat1">Trạm 1 Lat</label><input id="triLat1" type="number" step="0.000001" value="16.8050"></div>
+                <div class="field"><label for="triLon1">Trạm 1 Lon</label><input id="triLon1" type="number" step="0.000001" value="106.9800"></div>
+                <div class="field"><label for="triAz1">Phương vị 1 (°)</label><input id="triAz1" type="number" step="0.5" value="45"></div>
+                <div class="field"><label for="triLat2">Trạm 2 Lat</label><input id="triLat2" type="number" step="0.000001" value="16.8050"></div>
+                <div class="field"><label for="triLon2">Trạm 2 Lon</label><input id="triLon2" type="number" step="0.000001" value="106.9880"></div>
+                <div class="field"><label for="triAz2">Phương vị 2 (°)</label><input id="triAz2" type="number" step="0.5" value="315"></div>
+              </div>
+              <div class="toolbar-row" style="margin-bottom:4px;">
+                <button id="btnTriangulate" type="button" class="btn btn-accent">🎯 Tính điểm hội giao</button>
+              </div>
+              <div id="triResult" class="data-card-meta">Xác định điểm cháy rừng / sạt lở từ xa bằng 2 góc la bàn.</div>
+            </div>
+
+            <div>
+              <strong>⛰️ Độ dốc Horn 3×3 &amp; Mặt cắt Cao độ tuyến (U03 + U05)</strong>
+              <div class="toolbar-row" style="margin-bottom:4px;">
+                <button id="btnCalcTerrainProfile" type="button" class="btn">📈 Phân tích địa hình &amp; Vẽ mặt cắt</button>
+              </div>
+              <div id="terrainSummary" class="data-card-meta">Dùng tuyến GPS đang ghi (nếu có cao độ) hoặc tự nạp tuyến đồi Cam Lộ mẫu.</div>
+              <canvas id="elevProfileCanvas" class="chart-canvas" width="560" height="180" style="height:180px;"></canvas>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -194,6 +236,7 @@
           <div class="otc-kpi"><div class="k-lbl">Trữ lượng M (m³/ha)</div><div id="kpiMHa" class="k-val">0.00</div></div>
           <div class="otc-kpi"><div class="k-lbl">D1.3 TB (cm)</div><div id="kpiMeanD" class="k-val">0.0</div></div>
           <div class="otc-kpi"><div class="k-lbl">Carbon (tấn C/ha)</div><div id="kpiCarbon" class="k-val">0.00</div></div>
+          <div class="otc-kpi"><div class="k-lbl">CO₂e theo loài (t/ha)</div><div id="kpiCo2e" class="k-val">0.00</div></div>
         </div>
 
         <canvas id="otcChartCanvas" class="chart-canvas" width="560" height="200"></canvas>
@@ -548,6 +591,7 @@
   <script src="./assets/js/pocket-tracker.js"></script>
   <script src="./assets/js/backup-shield.js"></script>
   <script src="./assets/js/qr-share.js"></script>
+  <script src="./assets/js/field-tools.js"></script>
   <script src="./assets/js/camera-watermark.js"></script>
   <script src="./assets/js/exporters.js"></script>
   <script src="./assets/js/ai-copilot.js"></script>

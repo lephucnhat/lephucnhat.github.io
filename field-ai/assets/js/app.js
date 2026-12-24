@@ -619,12 +619,16 @@
     var area = parseFloat($('otcAreaM2') ? $('otcAreaM2').value : 500) || 500;
     var ff = parseFloat($('otcFormFactor') ? $('otcFormFactor').value : 0.45) || 0.45;
     var sum = window.LPN_OTC.summarizePlot(state.otcTrees, area, ff);
+    var spCarbon = window.LPN_OTC.summarizePlotSpeciesCarbon
+      ? window.LPN_OTC.summarizePlotSpeciesCarbon(state.otcTrees, area, ff)
+      : { carbonTonPerHa: sum.carbonTonPerHa, co2eTonPerHa: sum.co2eTonPerHa };
     if ($('kpiTreeCount')) $('kpiTreeCount').textContent = String(sum.treeCount);
     if ($('kpiDensity')) $('kpiDensity').textContent = String(Math.round(sum.densityPerHa));
     if ($('kpiGHa')) $('kpiGHa').textContent = sum.gPerHa.toFixed(2);
     if ($('kpiMHa')) $('kpiMHa').textContent = sum.stockM3PerHa.toFixed(2);
     if ($('kpiMeanD')) $('kpiMeanD').textContent = sum.meanD13.toFixed(1);
-    if ($('kpiCarbon')) $('kpiCarbon').textContent = sum.carbonTonPerHa.toFixed(2);
+    if ($('kpiCarbon')) $('kpiCarbon').textContent = spCarbon.carbonTonPerHa.toFixed(2);
+    if ($('kpiCo2e')) $('kpiCo2e').textContent = spCarbon.co2eTonPerHa.toFixed(2);
     window.LPN_OTC.renderDiameterChart($('otcChartCanvas'), sum.diameterClasses, state.theme);
 
     var tb = $('otcTableBody');
@@ -1249,6 +1253,63 @@
       toast('Đã hủy tuyến GPS dở.', 'info');
     });
 
+    // V10: Offline Field Tools (U03 DEM Slope, U05 Elevation Profile, U06 Triangulation, U09 Go-To VN-2000)
+    if ($('btnGoToVn2000')) {
+      $('btnGoToVn2000').addEventListener('click', function () {
+        if (!window.LPN_TOOLS || !window.LPN_VN2000) return;
+        var x = parseFloat($('gotoVnX').value), y = parseFloat($('gotoVnY').value);
+        if (isNaN(x) || isNaN(y)) { toast('Nhập đủ X Bắc và Y Đông VN-2000.', 'warn'); return; }
+        var target = window.LPN_VN2000.vn2000ToWgs84(y, x, state.lon0, state.k0);
+        var curLat = state.currentGps ? state.currentGps.lat : DEFAULT_CENTER[0];
+        var curLon = state.currentGps ? state.currentGps.lon : DEFAULT_CENTER[1];
+        var vec = window.LPN_TOOLS.computeGoToVector(curLat, curLon, target.lat, target.lon);
+        $('gotoResult').textContent = '➡️ Cách ' + vec.distanceM + ' m • Phương vị ' + vec.bearingDeg + '° (' + vec.directionLabel + ') → (' + target.lat.toFixed(6) + ', ' + target.lon.toFixed(6) + ')';
+        if (state.draftLayerGroup && state.map) {
+          L.polyline([[curLat, curLon], [target.lat, target.lon]], { color: '#ea580c', weight: 3, dashArray: '6 5' }).addTo(state.draftLayerGroup);
+          L.circleMarker([target.lat, target.lon], { radius: 8, color: '#fff', weight: 2, fillColor: '#ea580c', fillOpacity: 1 }).bindPopup('Mốc VN-2000: X=' + x + ', Y=' + y).addTo(state.draftLayerGroup);
+          state.map.fitBounds([[curLat, curLon], [target.lat, target.lon]], { padding: [40, 40], maxZoom: 17 });
+        }
+        toast('Đã tính hướng dẫn tới mốc VN-2000 (' + vec.distanceM + ' m).', 'ok');
+      });
+    }
+    if ($('btnTriangulate')) {
+      $('btnTriangulate').addEventListener('click', function () {
+        if (!window.LPN_TOOLS) return;
+        var res = window.LPN_TOOLS.triangulateBearingIntersection(
+          parseFloat($('triLat1').value), parseFloat($('triLon1').value), parseFloat($('triAz1').value),
+          parseFloat($('triLat2').value), parseFloat($('triLon2').value), parseFloat($('triAz2').value)
+        );
+        if (!res.ok) {
+          $('triResult').textContent = '⚠️ ' + res.error;
+          toast(res.error, 'warn');
+          return;
+        }
+        var vn = window.LPN_VN2000.wgs84ToVn2000(res.lat, res.lon, state.lon0, state.k0);
+        $('triResult').textContent = '🎯 Giao điểm: ' + res.lat.toFixed(6) + ', ' + res.lon.toFixed(6) + ' | VN-2000: X=' + vn.xNorth.toFixed(1) + ', Y=' + vn.yEast.toFixed(1) + ' | Cách Trạm 1: ' + res.dist1M + 'm, Trạm 2: ' + res.dist2M + 'm (góc cắt ' + res.intersectAngleDeg + '°)';
+        if (state.draftLayerGroup && state.map) {
+          L.circleMarker([res.lat, res.lon], { radius: 9, color: '#fff', weight: 2, fillColor: '#dc2626', fillOpacity: 1 }).bindPopup('Điểm hội giao la bàn').addTo(state.draftLayerGroup);
+          state.map.setView([res.lat, res.lon], 16);
+        }
+        toast('Đã cắt hội giao thành công!', 'ok');
+      });
+    }
+    if ($('btnCalcTerrainProfile')) {
+      $('btnCalcTerrainProfile').addEventListener('click', function () {
+        if (!window.LPN_TOOLS) return;
+        var srcPts = state.trackPoints.filter(function (p) { return typeof p.alt === 'number' && !isNaN(p.alt); });
+        var usedDemo = false;
+        if (srcPts.length < 2) { srcPts = window.LPN_TOOLS.DEMO_TERRAIN_TRACK; usedDemo = true; }
+        var prof = window.LPN_TOOLS.buildElevationProfile(srcPts);
+        var demSample = [[45, 52, 60], [42, 55, 68], [40, 50, 65]];
+        var horn = window.LPN_TOOLS.calcHornSlopeAspect(demSample, 30);
+        window.LPN_TOOLS.renderElevationChart($('elevProfileCanvas'), prof, state.theme);
+        $('terrainSummary').textContent =
+          (usedDemo ? '[Tuyến mẫu Cam Lộ] ' : '[Tuyến GPS thực] ') +
+          'Dài ' + prof.totalDistM + 'm • Cao ' + prof.minAltM + '–' + prof.maxAltM + 'm • Lên +' + prof.ascentM + 'm / Xuống -' + prof.descentM + 'm • Dốc max ' + prof.maxGradePct + '% | Horn 3×3: ' + horn.slopePct + '% (' + horn.slopeDeg + '°), hướng phơi ' + horn.aspectLabel + ' — Rủi ro sạt lở: ' + horn.landslideRisk;
+        toast('Đã vẽ mặt cắt địa hình & phân tích độ dốc Horn 3×3!', 'ok');
+      });
+    }
+
     // V03: SW update banner & backup reminder banner
     if ($('btnSwBannerUpdate')) {
       $('btnSwBannerUpdate').addEventListener('click', function () {
@@ -1477,6 +1538,13 @@
         if (!state.features.length) return false;
         openQrShareModal(state.features[0]);
         return true;
+      },
+      runFieldToolsSmoke: function () {
+        if (!window.LPN_TOOLS) return { ok: false };
+        var horn = window.LPN_TOOLS.calcHornSlopeAspect([[100, 105, 110], [100, 105, 110], [100, 105, 110]], 10);
+        var tri = window.LPN_TOOLS.triangulateBearingIntersection(16.805, 106.98, 45, 16.805, 106.988, 315);
+        var gt = window.LPN_TOOLS.computeGoToVector(16.805, 106.98, 16.806, 106.98);
+        return { ok: true, slopePct: horn.slopePct, triOk: tri.ok, gotoDir: gt.directionLabel };
       }
     };
 

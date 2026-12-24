@@ -221,7 +221,84 @@
     return '\uFEFF' + rows.join('\r\n');
   }
 
+  // U04: Species-specific wood density (WD), BEF & root-to-shoot ratio (TCVN 11567 / IPCC references)
+  var SPECIES_CARBON_FACTORS = [
+    { match: ['lim xanh', 'lim'], label: 'Lim xanh (Gỗ lớn)', wd: 0.80, bef: 1.40, rootRatio: 0.28 },
+    { match: ['sao den', 'lat hoa', 'doi xanh', 'gioi'], label: 'Gỗ lớn bản địa', wd: 0.65, bef: 1.38, rootRatio: 0.26 },
+    { match: ['ngap man', 'duoc', 'mam', 'ban chua', 'su'], label: 'Rừng ngập mặn', wd: 0.72, bef: 1.32, rootRatio: 0.39 },
+    { match: ['bach dan'], label: 'Bạch đàn', wd: 0.58, bef: 1.30, rootRatio: 0.24 },
+    { match: ['keo tai tuong', 'keo la tram'], label: 'Keo tai tượng / lá tràm', wd: 0.54, bef: 1.34, rootRatio: 0.24 },
+    { match: ['keo lai', 'keo'], label: 'Keo lai', wd: 0.52, bef: 1.35, rootRatio: 0.24 },
+    { match: ['thong nhua', 'thong ba la', 'thong'], label: 'Thông nhựa / ba lá', wd: 0.45, bef: 1.30, rootRatio: 0.23 }
+  ];
+  var DEFAULT_CARBON_PROFILE = { label: 'Rừng hỗn giao VN (mặc định)', wd: 0.55, bef: 1.35, rootRatio: 0.25 };
+
+  function normalizeSimple(str) {
+    var s = String(str || '').toLowerCase();
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.replace(/đ/g, 'd');
+  }
+
+  function getSpeciesCarbonProfile(speciesName) {
+    var norm = normalizeSimple(speciesName);
+    for (var i = 0; i < SPECIES_CARBON_FACTORS.length; i++) {
+      var pf = SPECIES_CARBON_FACTORS[i];
+      for (var j = 0; j < pf.match.length; j++) {
+        if (norm.indexOf(pf.match[j]) >= 0) {
+          return { label: pf.label, wd: pf.wd, bef: pf.bef, rootRatio: pf.rootRatio };
+        }
+      }
+    }
+    return Object.assign({}, DEFAULT_CARBON_PROFILE);
+  }
+
+  function summarizePlotSpeciesCarbon(trees, plotAreaM2, formFactor) {
+    var list = Array.isArray(trees) ? trees : [];
+    var area = Math.max(1, Number(plotAreaM2) || 500);
+    var f = (formFactor === undefined || formFactor === null || isNaN(formFactor)) ? 0.45 : Number(formFactor);
+    var scale = 10000 / area;
+
+    var agbPlotTon = 0;
+    var bgbPlotTon = 0;
+    var profileCounts = {};
+    for (var i = 0; i < list.length; i++) {
+      var tr = list[i] || {};
+      var m = calcTreeMetrics(tr.d13Cm, tr.hvnM, f);
+      var pf = getSpeciesCarbonProfile(tr.species);
+      var agb = m.vM3 * pf.wd * pf.bef;
+      var bgb = agb * pf.rootRatio;
+      agbPlotTon += agb;
+      bgbPlotTon += bgb;
+      profileCounts[pf.label] = (profileCounts[pf.label] || 0) + 1;
+    }
+
+    var dominantLabel = DEFAULT_CARBON_PROFILE.label;
+    var maxCnt = 0;
+    Object.keys(profileCounts).forEach(function (k) {
+      if (profileCounts[k] > maxCnt) { maxCnt = profileCounts[k]; dominantLabel = k; }
+    });
+
+    var agbHa = agbPlotTon * scale;
+    var bgbHa = bgbPlotTon * scale;
+    var totalBiomassHa = agbHa + bgbHa;
+    var carbonHa = totalBiomassHa * 0.47;
+    var co2eHa = carbonHa * 3.67;
+
+    return {
+      agbTonPerHa: agbHa,
+      bgbTonPerHa: bgbHa,
+      totalBiomassTonPerHa: totalBiomassHa,
+      carbonTonPerHa: carbonHa,
+      co2eTonPerHa: co2eHa,
+      dominantProfile: dominantLabel,
+      profileCounts: profileCounts
+    };
+  }
+
   return {
+    SPECIES_CARBON_FACTORS: SPECIES_CARBON_FACTORS,
+    getSpeciesCarbonProfile: getSpeciesCarbonProfile,
+    summarizePlotSpeciesCarbon: summarizePlotSpeciesCarbon,
     calcTreeMetrics: calcTreeMetrics,
     summarizePlot: summarizePlot,
     auditOtcTrees: auditOtcTrees,

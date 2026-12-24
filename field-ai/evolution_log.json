@@ -1,8 +1,15 @@
 {
-  "current_version": "V09",
-  "build": 9,
-  "updated_at": "24/12 21:42",
+  "current_version": "V10",
+  "build": 10,
+  "updated_at": "24/12 22:15",
   "history": [
+    {
+      "version": "V10",
+      "ts": "24/12 22:15",
+      "model": "system-upgrade+deepseek-verified",
+      "title": "Thực thi mã thật U03/U04/U05/U06/U09, vá BYOK Gemini 3 & khóa Real-Code Gate",
+      "detail": "Hiện thực hóa 100% offline: field-tools.js (Horn 3×3 độ dốc/hướng phơi, Mặt cắt cao độ Canvas, Cắt hội giao la bàn 2 trạm, Dẫn đường mốc VN-2000), Carbon/CO2e theo loài đặc thù VN trong otc-engine.js, vá BYOK ai-copilot.js sang gemini-3-flash-preview, xác minh DeepSeek HTTP 200 ($1.99) + failover đa khóa và khóa Real-Code Gate chặn tăng bản ảo."
+    },
     {
       "version": "V09",
       "ts": "24/12 21:42",

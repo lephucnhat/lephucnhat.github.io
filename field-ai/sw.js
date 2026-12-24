@@ -1,7 +1,7 @@
-/* LPN Field AI V03 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
+/* LPN Field AI V10 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
 'use strict';
 
-var CACHE_NAME = 'lpn-field-ai-v09-0bbc63f7';
+var CACHE_NAME = 'lpn-field-ai-v10-1cd5741a';
 var TILE_CACHE = 'lpn-field-tiles-v3';
 
 var SHELL_ASSETS = [
@@ -31,6 +31,7 @@ var SHELL_ASSETS = [
   './assets/js/pocket-tracker.js',
   './assets/js/backup-shield.js',
   './assets/js/qr-share.js',
+  './assets/js/field-tools.js',
   './assets/js/camera-watermark.js',
   './assets/js/exporters.js',
   './assets/js/ai-copilot.js',

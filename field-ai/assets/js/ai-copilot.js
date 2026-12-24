@@ -69,34 +69,54 @@
     return 'Offline Heuristic Thông minh (0 cần key)';
   }
 
-  function callDirectGeminiText(prompt, systemPrompt, jsonMode) {
+  var GEMINI_LIVE_MODELS = [
+    'gemini-3-flash-preview',
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite'
+  ];
+
+  function callGeminiWithFallback(body, timeoutLabel) {
     var key = getUserKey();
     if (!key) return Promise.reject(new Error('Chưa nhập Gemini API Key'));
-    var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key);
+    var idx = 0;
+    function tryNext(lastErr) {
+      if (idx >= GEMINI_LIVE_MODELS.length) {
+        return Promise.reject(lastErr || new Error(timeoutLabel + ': không model Gemini khả dụng'));
+      }
+      var model = GEMINI_LIVE_MODELS[idx++];
+      var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key);
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        if (!r.ok) {
+          return tryNext(new Error(timeoutLabel + ' (' + model + ') HTTP ' + r.status));
+        }
+        return r.json().then(function (d) {
+          var parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
+          var text = parts.map(function (p) { return p.text || ''; }).join('').trim();
+          if (!text) return tryNext(new Error(timeoutLabel + ' (' + model + ') empty response'));
+          return text;
+        });
+      }).catch(function (err) {
+        return tryNext(err);
+      });
+    }
+    return tryNext(null);
+  }
+
+  function callDirectGeminiText(prompt, systemPrompt, jsonMode) {
     var body = {
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { temperature: 0.2 }
     };
     if (systemPrompt) body.systemInstruction = { parts: [{ text: systemPrompt }] };
     if (jsonMode) body.generationConfig.responseMimeType = 'application/json';
-    return fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    })
-      .then(function (r) {
-        if (!r.ok) throw new Error('Gemini HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function (d) {
-        var parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
-        return parts.map(function (p) { return p.text || ''; }).join('').trim();
-      });
+    return callGeminiWithFallback(body, 'Gemini');
   }
 
   function callDirectGeminiVision(prompt, dataUrl) {
-    var key = getUserKey();
-    if (!key) return Promise.reject(new Error('Chưa nhập Gemini API Key'));
     var mime = 'image/jpeg';
     var b64 = dataUrl;
     if (dataUrl.indexOf(',') > 0 && dataUrl.indexOf('data:') === 0) {
@@ -105,24 +125,11 @@
       if (parts[0].indexOf('image/png') >= 0) mime = 'image/png';
       else if (parts[0].indexOf('image/webp') >= 0) mime = 'image/webp';
     }
-    var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key);
     var body = {
       contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: mime, data: b64 } }] }],
       generationConfig: { temperature: 0.25 }
     };
-    return fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    })
-      .then(function (r) {
-        if (!r.ok) throw new Error('Gemini Vision HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function (d) {
-        var p = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
-        return p.map(function (x) { return x.text || ''; }).join('').trim();
-      });
+    return callGeminiWithFallback(body, 'Gemini Vision');
   }
 
   function safeParseJson(text) {
@@ -201,7 +208,7 @@
       return callDirectGeminiText('Câu hiện trường: "' + text + '"', sysPrompt, true)
         .then(function (resp) {
           var parsed = safeParseJson(resp);
-          if (parsed && parsed.name) return Object.assign({}, parsed, { source: 'Gemini 2.5 Flash (BYOK)' });
+          if (parsed && parsed.name) return Object.assign({}, parsed, { source: 'Gemini 3 Flash (BYOK)' });
           return offlineVoiceExtract(text);
         })
         .catch(function () { return offlineVoiceExtract(text); });
@@ -226,7 +233,7 @@
     }
     if (getUserKey()) {
       return callDirectGeminiVision(prompt, imageDataUrl)
-        .then(function (txt) { return { ok: true, text: txt, source: 'Gemini 2.5 Flash Vision (BYOK)' }; })
+        .then(function (txt) { return { ok: true, text: txt, source: 'Gemini 3 Flash Vision (BYOK)' }; })
         .catch(function (err) { return { ok: false, text: 'Lỗi Gemini Vision: ' + err.message, source: 'BYOK' }; });
     }
     return Promise.resolve({
@@ -288,7 +295,7 @@
     }
     if (getUserKey()) {
       return callDirectGeminiText('Tóm tắt báo cáo kiểm toán GIS hiện trường tiếng Việt (5-7 dòng súc tích):\n' + JSON.stringify(payload), 'Bạn là chuyên gia GIS & EUDR Việt Nam.', false)
-        .then(function (txt) { return { text: txt, source: 'Gemini 2.5 Flash (BYOK)' }; })
+        .then(function (txt) { return { text: txt, source: 'Gemini 3 Flash (BYOK)' }; })
         .catch(function () { return { text: fallback, source: 'Offline Audit Rule Engine' }; });
     }
     return Promise.resolve({ text: fallback, source: 'Offline Audit Rule Engine' });
@@ -340,7 +347,7 @@
         'Bạn là kỹ sư lâm nghiệp thực chiến tại Việt Nam.',
         false
       )
-        .then(function (txt) { return { text: fallbackText + '\n\n' + txt, source: 'Gemini 2.5 Flash (BYOK)', score: otcAudit.score }; })
+        .then(function (txt) { return { text: fallbackText + '\n\n' + txt, source: 'Gemini 3 Flash (BYOK)', score: otcAudit.score }; })
         .catch(function () { return { text: fallbackText, source: 'Offline OTC Rule Engine', score: otcAudit.score }; });
     }
 
