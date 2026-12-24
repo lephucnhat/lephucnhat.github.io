@@ -189,9 +189,13 @@ body {
 }
 
 @media (max-width: 480px) {
+  .header-inner { padding: 0 8px; gap: 4px; }
+  .brand-wrap { gap: 5px; }
+  .brand-logo { width: 26px; height: 26px; }
   .brand-title { font-size: 13px; }
   .hdr-scale { display: none; }
-  .hdr-btn { padding: 0 6px; font-size: 11.5px; min-height: 44px; }
+  .hdr-btn { padding: 0 6px; font-size: 11.5px; min-height: 44px; min-width: 34px; }
+  .status-pill { font-size: 11px; padding: 3px 6px; }
 }
 
 .zalo-banner {
@@ -217,26 +221,6 @@ body {
 @media (max-width: 560px) {
   .tab-bar {
     grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.hdr-ver {
-  background: rgba(245, 197, 66, 0.22);
-  border-color: #f5c542;
-  color: #fef3c7;
-  max-width: 150px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media (max-width: 480px) {
-  .hdr-ver {
-    max-width: 82px;
-    font-size: 11px;
-    padding: 0 5px;
-  }
-  .status-pill {
-    display: none;
   }
 }
 

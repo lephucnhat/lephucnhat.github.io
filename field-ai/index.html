@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#064e3b">
-  <meta name="description" content="LPN Field AI V12 — Web-PWA GIS hiện trường 12/12 trục: Lazy-load Cold Start siêu tốc, MBTiles 133×, 5.000 lô Canvas, GeoTIFF DEM, EUDR CCW RFC 7946, AutoCAD DXF, In A4–A0, Plugin QGIS, Android 15 (API 35) & 4 Trụ cột AI.">
-  <title>LPN Field AI V12 — GIS Hiện&nbsp;trường, OTC &amp; GeoAI</title>
+  <meta name="description" content="LPN Field AI — Đo đạc &amp; Lâm nghiệp Thông minh 100% Offline: VN-2000 chuẩn 7 tham số, MBTiles, GeoTIFF DEM, EUDR CCW RFC 7946, AutoCAD DXF, In A4–A0, Plugin QGIS, Tổ đội &amp; 4 Trụ cột AI.">
+  <title>LPN Field AI — Đo đạc &amp; Lâm nghiệp Thông minh</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
@@ -19,7 +19,6 @@
         <img src="./assets/icon-192.png" alt="Logo LPN Field AI" class="brand-logo">
         <span class="brand-title">LPN Field&nbsp;AI</span>
         <span id="netStatusBadge" class="status-pill pill-online">Online</span>
-        <button id="btnEvolutionBadge" type="button" class="hdr-btn hdr-ver" title="Xem nhật ký tự tiến hóa &amp; cập nhật bản mới">V12 • 25/12</button>
       </div>
       <div class="header-controls">
         <button id="btnFontDown" type="button" class="hdr-btn" title="Giảm cỡ chữ">A-</button>
@@ -35,7 +34,7 @@
   </div>
 
   <div id="swUpdateBanner" class="update-banner" hidden>
-    <span id="swUpdateText">🚀 Có bản V12 mới — Chạm để cập nhật ngay</span>
+    <span id="swUpdateText">🚀 Có bản cập nhật mới — Chạm để làm mới</span>
     <button id="btnSwBannerUpdate" type="button" class="btn-mini btn-update-cta">Cập nhật ngay</button>
   </div>
 
@@ -521,6 +520,18 @@
         </div>
       </div>
 
+      <div class="card" id="versionInfoCard">
+        <h2>Thông tin Phiên&nbsp;bản &amp; Nhật&nbsp;ký Cập&nbsp;nhật</h2>
+        <p style="margin:4px 0 8px;">
+          Phiên bản hiện tại: <strong id="settingsVersionLabel">V12</strong>
+          <span id="settingsVersionUpdated" style="color:var(--muted);"></span>
+        </p>
+        <div class="toolbar-row">
+          <button id="btnEvolutionBadge" type="button" class="btn">📜 Xem nhật ký tiến hóa</button>
+          <button id="btnCheckAppUpdate" type="button" class="btn btn-primary">🔄 Kiểm tra bản mới</button>
+        </div>
+      </div>
+
       <div class="card">
         <h2>Kết nối AI bảo mật &amp;&nbsp;Giao&nbsp;diện</h2>
         <p style="margin:4px 0 8px;">Trạng thái AI: <strong id="aiModeStatus">Đang kiểm tra…</strong></p>
@@ -541,13 +552,13 @@
   </main>
 
   <footer class="app-footer">
-    <strong>LPN Field AI V12</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
+    <strong>LPN Field AI</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
   </footer>
 
   <!-- OLED Pocket Tracker Overlay -->
   <div id="oledPocketOverlay" class="oled-overlay" hidden aria-hidden="true">
     <div class="oled-inner">
-      <div class="oled-title">LPN FIELD AI V12 • ĐANG GHI GPS NGẦM</div>
+      <div class="oled-title">LPN FIELD AI • ĐANG GHI GPS NGẦM</div>
       <div id="oledWakeStatus" class="oled-sub">Wake Lock: ĐANG GIỮ SÁNG</div>
       <div id="oledPowerSave" class="oled-sub" style="color:#fcd34d;">Chế độ thích ứng: Đang dò tốc độ…</div>
       <div class="oled-stats">

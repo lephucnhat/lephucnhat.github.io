@@ -1472,7 +1472,7 @@
           fontScale: state.fontScale,
           province: { list: state.activeProvinceList, id: state.selectedProvinceId, lon0: state.lon0, name: state.provinceName }
         },
-        meta: { app: 'LPN Field AI', version: 'V03', exportedAt: new Date().toISOString() }
+        meta: { app: 'LPN Field AI', version: 'V12', exportedAt: new Date().toISOString() }
       };
     });
   }
@@ -1629,10 +1629,11 @@
     fetch('./evolution_log.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('no log'); return r.json(); })
       .then(function (data) {
-        var ver = data.current_version || 'V11';
-        var badge = $('btnEvolutionBadge');
-        if (badge) badge.textContent = ver + ' • ' + (data.updated_at || '');
-        document.title = 'LPN Field AI ' + ver + ' — GIS Hiện trường, OTC & GeoAI';
+        var ver = data.current_version || 'V12';
+        if ($('settingsVersionLabel')) $('settingsVersionLabel').textContent = ver;
+        if ($('settingsVersionUpdated')) {
+          $('settingsVersionUpdated').textContent = data.updated_at ? (' • cập nhật ' + data.updated_at) : '';
+        }
         var list = $('evolutionList');
         if (!list) return;
         list.innerHTML = '';
@@ -1676,8 +1677,26 @@
     $('btnThemeToggle').addEventListener('click', function () { applyTheme(state.theme === 'sunlight' ? 'warm-sepia' : (state.theme === 'warm-sepia' ? 'dark' : 'sunlight')); });
     $('settingTheme').addEventListener('change', function (e) { applyTheme(e.target.value); });
 
-    // Evolution drawer
-    $('btnEvolutionBadge').addEventListener('click', function () { loadEvolutionLog(); $('evolutionModal').hidden = false; });
+    // Evolution drawer & Settings update check
+    if ($('btnEvolutionBadge')) {
+      $('btnEvolutionBadge').addEventListener('click', function () { loadEvolutionLog(); $('evolutionModal').hidden = false; });
+    }
+    if ($('btnCheckAppUpdate')) {
+      $('btnCheckAppUpdate').addEventListener('click', function () {
+        if (state.swReg) {
+          state.swReg.update().then(function () {
+            if (state.swReg.waiting && $('swUpdateBanner')) {
+              $('swUpdateBanner').hidden = false;
+              toast('Đã có bản cập nhật mới — chạm thanh thông báo để làm mới!', 'ok');
+            } else {
+              toast('Bạn đang dùng phiên bản mới nhất!', 'ok');
+            }
+          }).catch(function () { toast('Không kiểm tra được cập nhật khi đang offline.', 'info'); });
+        } else {
+          toast('Chưa đăng ký Service Worker hoặc đang chạy cục bộ.', 'info');
+        }
+      });
+    }
     $('btnCloseEvolution').addEventListener('click', function () { $('evolutionModal').hidden = true; });
     $('btnForceUpdateApp').addEventListener('click', function () {
       if (state.swReg) {
