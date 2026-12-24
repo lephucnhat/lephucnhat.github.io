@@ -1,8 +1,15 @@
 {
-  "current_version": "V08",
-  "build": 8,
-  "updated_at": "24/12 19:42",
+  "current_version": "V09",
+  "build": 9,
+  "updated_at": "24/12 21:42",
   "history": [
+    {
+      "version": "V09",
+      "ts": "24/12 21:42",
+      "model": "gemini/gemini-3-flash-preview",
+      "title": "Đo khoảng cách quang học & la bàn phương vị cắt hội giao",
+      "detail": "AI xuất đặc tả kỹ thuật docs/EVOLVE_U06.md (gemini/gemini-3-flash-preview)."
+    },
     {
       "version": "V08",
       "ts": "24/12 19:42",
