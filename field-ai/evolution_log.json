@@ -1,8 +1,15 @@
 {
-  "current_version": "V07",
-  "build": 7,
-  "updated_at": "24/12 17:42",
+  "current_version": "V08",
+  "build": 8,
+  "updated_at": "24/12 19:42",
   "history": [
+    {
+      "version": "V08",
+      "ts": "24/12 19:42",
+      "model": "gemini/gemini-3-flash-preview",
+      "title": "Vẽ mặt cắt địa hình dọc tuyến tuần tra (Elevation Profile)",
+      "detail": "AI xuất đặc tả kỹ thuật docs/EVOLVE_U05.md (gemini/gemini-3-flash-preview)."
+    },
     {
       "version": "V07",
       "ts": "24/12 17:42",
