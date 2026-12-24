@@ -494,7 +494,49 @@
     };
   }
 
+  // ===== U13: EUDR RFC 7946 Right-Hand Rule (Exterior CCW, Holes CW, Dedupe < 0.5m, 6-dec) =====
+  function signedRingArea(ring) {
+    if (!Array.isArray(ring) || ring.length < 3) return 0;
+    var sum = 0;
+    for (var i = 0; i < ring.length - 1; i++) {
+      sum += (ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]);
+    }
+    return sum / 2;
+  }
+
+  function cleanAndOrientRing(ring, wantCcw, minMeters) {
+    if (!Array.isArray(ring) || ring.length < 4) return ring;
+    var minD = (minMeters === undefined || minMeters === null) ? 0.5 : minMeters;
+    var out = [[Number(ring[0][0].toFixed(6)), Number(ring[0][1].toFixed(6))]];
+    for (var i = 1; i < ring.length - 1; i++) {
+      var prev = out[out.length - 1];
+      var cur = [Number(ring[i][0].toFixed(6)), Number(ring[i][1].toFixed(6))];
+      var dx = (cur[0] - prev[0]) * 106000;
+      var dy = (cur[1] - prev[1]) * 111000;
+      if (Math.sqrt(dx * dx + dy * dy) >= minD) out.push(cur);
+    }
+    out.push([out[0][0], out[0][1]]);
+    if (out.length < 4) return ring;
+    var area = signedRingArea(out);
+    if (wantCcw && area < 0) out.reverse();
+    if (!wantCcw && area > 0) out.reverse();
+    return out;
+  }
+
+  function normalizePolygonEudrRfc7946(feature) {
+    if (!feature || !feature.geometry || feature.geometry.type !== 'Polygon') return feature;
+    var rings = feature.geometry.coordinates || [];
+    var normRings = rings.map(function (ring, idx) {
+      return cleanAndOrientRing(ring, idx === 0, 0.5);
+    });
+    return Object.assign({}, feature, {
+      geometry: { type: 'Polygon', coordinates: normRings }
+    });
+  }
+
   return {
+    signedRingArea: signedRingArea,
+    normalizePolygonEudrRfc7946: normalizePolygonEudrRfc7946,
     analyzeGeometry: analyzeGeometry,
     trackPointsToLine: trackPointsToLine,
     trackPointsToPolygon: trackPointsToPolygon,

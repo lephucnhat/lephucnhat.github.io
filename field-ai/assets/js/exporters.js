@@ -339,6 +339,25 @@
     }
   }
 
+  function ensureEudrCcwRing(ring, wantCcw) {
+    if (!Array.isArray(ring) || ring.length < 4) return roundCoords(ring);
+    var out = [[round6(ring[0][0]), round6(ring[0][1])]];
+    for (var i = 1; i < ring.length - 1; i++) {
+      var prev = out[out.length - 1];
+      var cur = [round6(ring[i][0]), round6(ring[i][1])];
+      var dx = (cur[0] - prev[0]) * 106000;
+      var dy = (cur[1] - prev[1]) * 111000;
+      if (Math.sqrt(dx * dx + dy * dy) >= 0.5) out.push(cur);
+    }
+    out.push([out[0][0], out[0][1]]);
+    if (out.length < 4) return roundCoords(ring);
+    var a2 = 0;
+    for (var j = 0; j < out.length - 1; j++) a2 += (out[j][0] * out[j + 1][1] - out[j + 1][0] * out[j][1]);
+    if (wantCcw && a2 < 0) out.reverse();
+    if (!wantCcw && a2 > 0) out.reverse();
+    return out;
+  }
+
   function toEudrGeoJSON(features, options) {
     var list = Array.isArray(features) ? features : [];
     var opts = options || {};
@@ -353,7 +372,15 @@
       var m = p.metrics || {};
       var areaHa = Number(m.areaHa || p.declaredAreaHa || 0);
       var geom = f.geometry;
-      var exportGeom = { type: geom.type, coordinates: roundCoords(geom.coordinates) };
+      var exportGeom;
+      if (geom.type === 'Polygon') {
+        exportGeom = {
+          type: 'Polygon',
+          coordinates: (geom.coordinates || []).map(function (rg, rIdx) { return ensureEudrCcwRing(rg, rIdx === 0); })
+        };
+      } else {
+        exportGeom = { type: geom.type, coordinates: roundCoords(geom.coordinates) };
+      }
 
       if (geom.type === 'LineString') return; // EUDR only accepts Point or Polygon
       if (geom.type === 'Polygon' && pointUnder4Ha && areaHa > 0 && areaHa < 4.0) {

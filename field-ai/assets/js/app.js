@@ -45,7 +45,13 @@
     gpsAlertTimer: null,
     unsavedBackupCount: 0,
     qrScannerStop: null,
-    pendingCrashTrack: null
+    pendingCrashTrack: null,
+    loadedDem: null,
+    kalman: null,
+    lastSpeedMps: 0,
+    stationarySinceTs: Date.now(),
+    logisticsEntries: [],
+    lang: 'vi'
   };
 
   function $(id) { return document.getElementById(id); }
@@ -406,6 +412,13 @@
     });
     if (state.trackActive && !health.ok && health.alerts.length) {
       window.LPN_POCKET.triggerAlert(health.alerts[0].kind, health.primaryMessage, false);
+    }
+    if (window.LPN_POCKET.computeAdaptiveSampling) {
+      var stMs = Math.max(0, Date.now() - (state.stationarySinceTs || Date.now()));
+      var adapt = window.LPN_POCKET.computeAdaptiveSampling(state.lastSpeedMps, stMs, window.LPN_POCKET.getBatteryPct());
+      window.LPN_POCKET.updateOledStats({
+        powerSaveLabel: 'GPS thích ứng: ' + adapt.mode + ' (' + (adapt.intervalMs / 1000) + 's • tiết kiệm ~' + adapt.estSavingPct + '% pin)'
+      });
     }
   }
 
@@ -891,6 +904,23 @@
     var prov = getSelectedProvince();
     var provLabel = prov ? (prov.name + ' (' + prov.label + ')') : ('VN-2000 ' + state.lon0 + '°');
     var exp = window.LPN_EXPORTERS;
+    if (format === 'dxf') {
+      if (!window.LPN_CAD_PRINT) return;
+      var dxf = window.LPN_CAD_PRINT.toDxfVn2000(state.features, window.LPN_VN2000, { provinceName: state.provinceName, lon0: state.lon0, k0: state.k0 });
+      exp.safeDownload('LPN_VN2000_' + stamp + '.dxf', dxf, 'application/dxf;charset=utf-8', showZaloExportModal);
+      toast('Đã xuất AutoCAD DXF (VN-2000, 3 Layer: RanhLo/GocRanh/NhanDienTich)!', 'ok');
+      return;
+    }
+    if (format === 'print-map') {
+      if (!window.LPN_CAD_PRINT) return;
+      var paper = ($('printPaperSelect') && $('printPaperSelect').value) || 'A4';
+      var unitName = ($('printUnitInput') && $('printUnitInput').value) || 'HTX Lâm Nghiệp Bền Vững Keo Sơn';
+      var svg = window.LPN_CAD_PRINT.toTechnicalMapSvg(state.features, window.LPN_VN2000, { provinceName: state.provinceName, lon0: state.lon0, k0: state.k0 }, { paper: paper, unitName: unitName });
+      exp.safeDownload('LPN_BanDo_' + paper + '_' + stamp + '.svg', svg, 'image/svg+xml;charset=utf-8', showZaloExportModal);
+      if ($('printReportSection')) $('printReportSection').innerHTML = svg;
+      toast('Đã xuất Bản đồ Kỹ thuật khổ ' + paper + ' (SVG mở in PDF chuẩn tỷ lệ)!', 'ok');
+      return;
+    }
     if (format === 'qgis-zip') {
       exp.toQgisPackageZip(
         state.features,
@@ -921,6 +951,42 @@
     var file = ev.target.files && ev.target.files[0];
     if (!file) return;
     var name = file.name.toLowerCase();
+
+    if (name.endsWith('.mbtiles')) {
+      var frMb = new FileReader();
+      frMb.onload = function (e) {
+        try {
+          if (!window.LPN_MBTILES) throw new Error('Thiếu module mbtiles-reader.js');
+          var mb = window.LPN_MBTILES.openMbTiles(e.target.result);
+          var layer = mb.createLeafletLayer(window.L);
+          layer.addTo(state.offlineOverlayGroup);
+          if (mb.bounds && state.map) {
+            state.map.fitBounds([[mb.bounds[1], mb.bounds[0]], [mb.bounds[3], mb.bounds[2]]], { maxZoom: mb.maxZoom });
+          }
+          toast('Đã nạp MBTiles offline: ' + mb.name + ' (' + mb.tileCount + ' tile, z' + mb.minZoom + '–' + mb.maxZoom + ')!', 'ok');
+        } catch (err) { toast('Lỗi đọc MBTiles: ' + err.message, 'warn'); }
+      };
+      frMb.readAsArrayBuffer(file);
+      ev.target.value = '';
+      return;
+    }
+
+    if (name.endsWith('.tif') || name.endsWith('.tiff')) {
+      var frDem = new FileReader();
+      frDem.onload = function (e) {
+        if (!window.LPN_DEM) { toast('Thiếu module dem-geotiff.js', 'warn'); return; }
+        window.LPN_DEM.parseGeoTiff(e.target.result).then(function (dem) {
+          state.loadedDem = dem;
+          if ($('demLoadedStatus')) {
+            $('demLoadedStatus').textContent = '✅ DEM đã nạp: ' + file.name + ' (' + dem.width + '×' + dem.height + ' px, cao độ ' + dem.minElev + '–' + dem.maxElev + ' m, cell≈' + dem.cellSizeM + 'm)';
+          }
+          toast('Đã nạp GeoTIFF DEM thật: ' + file.name + '!', 'ok');
+        }).catch(function (err) { toast('Lỗi đọc GeoTIFF DEM: ' + err.message, 'warn'); });
+      };
+      frDem.readAsArrayBuffer(file);
+      ev.target.value = '';
+      return;
+    }
 
     if (name.endsWith('.zip')) {
       var fr = new FileReader();
@@ -1150,12 +1216,58 @@
     }
   }
 
+  function renderLogisticsView() {
+    var tb = $('logisticsTableBody');
+    if (!tb || !window.LPN_TEAM) return;
+    var sum = window.LPN_TEAM.summarizeLogistics(state.logisticsEntries);
+    if ($('logisticsSummary')) {
+      $('logisticsSummary').textContent = sum.entryCount
+        ? ('Tổng: ' + sum.entryCount + ' dòng • ' + sum.totalWorkdays + ' công • ' + sum.totalMeals + ' suất ăn (' + sum.totalMealCost.toLocaleString('vi-VN') + 'đ) • Xăng ' + sum.totalFuelCost.toLocaleString('vi-VN') + 'đ • Quyết toán: ' + sum.grandTotalVnd.toLocaleString('vi-VN') + 'đ')
+        : 'Chưa có dòng chấm công nào.';
+    }
+    if (!state.logisticsEntries.length) {
+      tb.innerHTML = '<tr><td colspan="6" style="text-align:center;">Chưa có bản ghi.</td></tr>';
+      return;
+    }
+    tb.innerHTML = '';
+    state.logisticsEntries.forEach(function (e, i) {
+      var meals = Number(e.breakfast || 0) + Number(e.lunch || 0) + Number(e.dinner || 0);
+      var tot = meals * Number(e.mealPrice || 35000) + Number(e.fuelCost || 0) + Number(e.supplyCost || 0);
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + escapeHtml(e.date) + '</td><td>' + escapeHtml(e.member) + '</td><td>' + e.workdays + '</td><td>' + meals + '</td><td>' + tot.toLocaleString('vi-VN') + '</td><td><button type="button" class="btn-mini btn-danger-outline" data-logdel="' + i + '">X</button></td>';
+      tr.querySelector('[data-logdel]').addEventListener('click', function () {
+        state.logisticsEntries.splice(i, 1);
+        window.LPN_DB.setSetting('logisticsEntries', state.logisticsEntries);
+        renderLogisticsView();
+      });
+      tb.appendChild(tr);
+    });
+  }
+
+  function updateCloudQueueLabel() {
+    if ($('cloudSyncStatus') && window.LPN_CLOUD) {
+      var cnt = window.LPN_CLOUD.getQueue().length;
+      $('cloudSyncStatus').textContent = 'Hàng đợi hiện có: ' + cnt + ' mục chờ đồng bộ khi có sóng.';
+    }
+  }
+
+  function applyAppLanguage(lang) {
+    state.lang = lang || 'vi';
+    if (window.LPN_I18N) window.LPN_I18N.applyLanguage(state.lang);
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.classList.toggle('btn-primary', b.getAttribute('data-lang') === state.lang);
+    });
+    if (window.LPN_DB) window.LPN_DB.setSetting('lang', state.lang);
+  }
+
   function loadEvolutionLog() {
     fetch('./evolution_log.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('no log'); return r.json(); })
       .then(function (data) {
+        var ver = data.current_version || 'V11';
         var badge = $('btnEvolutionBadge');
-        if (badge) badge.textContent = (data.current_version || 'V03') + ' • ' + (data.updated_at || '');
+        if (badge) badge.textContent = ver + ' • ' + (data.updated_at || '');
+        document.title = 'LPN Field AI ' + ver + ' — GIS Hiện trường, OTC & GeoAI';
         var list = $('evolutionList');
         if (!list) return;
         list.innerHTML = '';
@@ -1299,12 +1411,21 @@
         var srcPts = state.trackPoints.filter(function (p) { return typeof p.alt === 'number' && !isNaN(p.alt); });
         var usedDemo = false;
         if (srcPts.length < 2) { srcPts = window.LPN_TOOLS.DEMO_TERRAIN_TRACK; usedDemo = true; }
-        var prof = window.LPN_TOOLS.buildElevationProfile(srcPts);
         var demSample = [[45, 52, 60], [42, 55, 68], [40, 50, 65]];
-        var horn = window.LPN_TOOLS.calcHornSlopeAspect(demSample, 30);
+        var cellM = 30;
+        var demTag = usedDemo ? '[Tuyến mẫu Cam Lộ] ' : '[Tuyến GPS thực] ';
+        if (state.loadedDem && window.LPN_DEM) {
+          srcPts = window.LPN_DEM.sampleProfileAlongPoints(state.loadedDem, srcPts);
+          var mid = srcPts[Math.floor(srcPts.length / 2)];
+          demSample = window.LPN_DEM.sample3x3Grid(state.loadedDem, mid.lon, mid.lat);
+          cellM = state.loadedDem.cellSizeM;
+          demTag = '[GeoTIFF DEM thực] ';
+        }
+        var prof = window.LPN_TOOLS.buildElevationProfile(srcPts);
+        var horn = window.LPN_TOOLS.calcHornSlopeAspect(demSample, cellM);
         window.LPN_TOOLS.renderElevationChart($('elevProfileCanvas'), prof, state.theme);
         $('terrainSummary').textContent =
-          (usedDemo ? '[Tuyến mẫu Cam Lộ] ' : '[Tuyến GPS thực] ') +
+          demTag +
           'Dài ' + prof.totalDistM + 'm • Cao ' + prof.minAltM + '–' + prof.maxAltM + 'm • Lên +' + prof.ascentM + 'm / Xuống -' + prof.descentM + 'm • Dốc max ' + prof.maxGradePct + '% | Horn 3×3: ' + horn.slopePct + '% (' + horn.slopeDeg + '°), hướng phơi ' + horn.aspectLabel + ' — Rủi ro sạt lở: ' + horn.landslideRisk;
         toast('Đã vẽ mặt cắt địa hình & phân tích độ dốc Horn 3×3!', 'ok');
       });
@@ -1463,6 +1584,105 @@
       $('convResult').textContent = 'WGS-84: ' + r.lat.toFixed(6) + ', ' + r.lon.toFixed(6);
       if (state.map) { switchTab('map'); state.map.setView([r.lat, r.lon], 17); }
     });
+    // V11: Team, Attendance/Meal Logistics, Cloud Sync & 4-Language Switcher
+    if ($('teamMergeInput')) {
+      $('teamMergeInput').addEventListener('change', function (ev) {
+        var files = Array.from(ev.target.files || []);
+        if (!files.length || !window.LPN_TEAM) return;
+        var member = ($('teamMemberName') && $('teamMemberName').value.trim()) || 'Thành viên';
+        var color = window.LPN_TEAM.pickMemberColor(Math.floor(Math.random() * 7));
+        Promise.all(files.map(function (file) {
+          return new Promise(function (resolve) {
+            var fr = new FileReader();
+            if (file.name.toLowerCase().endsWith('.lpn-backup') || file.name.toLowerCase().endsWith('.zip')) {
+              fr.onload = function (e) {
+                window.LPN_BACKUP.parseAndVerifyBackup(new Uint8Array(e.target.result), window.LPN_ZIP)
+                  .then(function (res) { resolve((res.payload && res.payload.features) || []); })
+                  .catch(function () { resolve([]); });
+              };
+              fr.readAsArrayBuffer(file);
+            } else {
+              fr.onload = function (e) {
+                try { var obj = JSON.parse(e.target.result || '{}'); resolve(obj.features || []); }
+                catch (_e) { resolve([]); }
+              };
+              fr.readAsText(file, 'utf-8');
+            }
+          });
+        })).then(function (allLists) {
+          var flat = [].concat.apply([], allLists);
+          var merged = window.LPN_TEAM.mergeTeamFeatures(state.features, flat, member, color);
+          state.features = merged.features;
+          Promise.all(state.features.slice(0, merged.added).map(function (f) { return window.LPN_DB.saveFeature(f); })).then(function () {
+            recomputeAllTopology(); renderFeaturesOnMap(); renderDataList();
+            if ($('teamMergeStatus')) $('teamMergeStatus').textContent = '✅ Đã gộp ' + merged.added + ' đối tượng mới của ' + member + ' (bỏ qua ' + merged.skippedDup + ' bản trùng ID).';
+            toast('Đã gộp dữ liệu tổ đội (+ ' + merged.added + ' lô)!', 'ok');
+          });
+        });
+        ev.target.value = '';
+      });
+    }
+    if ($('btnAddLogistics')) {
+      $('btnAddLogistics').addEventListener('click', function () {
+        var entry = {
+          date: ($('logDate').value || new Date().toISOString().slice(0, 10)).trim(),
+          member: ($('logMember').value || 'Thành viên').trim(),
+          lotCode: ($('logLot').value || '').trim(),
+          workdays: parseFloat($('logWorkdays').value) || 0,
+          breakfast: parseInt($('logBreakfast').value, 10) || 0,
+          lunch: parseInt($('logLunch').value, 10) || 0,
+          dinner: parseInt($('logDinner').value, 10) || 0,
+          mealPrice: parseInt($('logMealPrice').value, 10) || 35000,
+          fuelCost: parseInt($('logFuel').value, 10) || 0,
+          supplyCost: parseInt($('logSupply').value, 10) || 0
+        };
+        state.logisticsEntries.unshift(entry);
+        window.LPN_DB.setSetting('logisticsEntries', state.logisticsEntries);
+        if (window.LPN_CLOUD) window.LPN_CLOUD.enqueueItem('logistics', entry.member + ' (' + entry.date + ')', 0, entry);
+        renderLogisticsView(); updateCloudQueueLabel();
+        toast('Đã ghi chấm công / suất ăn cho ' + entry.member + '!', 'ok');
+      });
+    }
+    if ($('btnExportLogisticsCsv')) {
+      $('btnExportLogisticsCsv').addEventListener('click', function () {
+        if (!state.logisticsEntries.length || !window.LPN_TEAM) { toast('Chưa có bản ghi chấm công để xuất.', 'warn'); return; }
+        var csv = window.LPN_TEAM.exportLogisticsCsv({ teamCode: $('teamCodeInput').value || 'DOAN-QT-01' }, state.logisticsEntries);
+        window.LPN_EXPORTERS.safeDownload('LPN_ChamCong_ChamCom_' + new Date().toISOString().slice(0, 10) + '.csv', csv, 'text/csv;charset=utf-8', showZaloExportModal);
+        toast('Đã xuất Sổ Chấm Công & Chấm Cơm (CSV UTF-8 BOM)!', 'ok');
+      });
+    }
+    if ($('btnSaveWebhook')) {
+      $('btnSaveWebhook').addEventListener('click', function () {
+        if (!window.LPN_CLOUD) return;
+        window.LPN_CLOUD.setWebhookUrl($('cloudWebhookInput').value);
+        toast('Đã lưu URL Google Apps Script Webhook!', 'ok');
+      });
+    }
+    if ($('btnCopyAppsScript')) {
+      $('btnCopyAppsScript').addEventListener('click', function () {
+        if (!window.LPN_CLOUD) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.LPN_CLOUD.APPS_SCRIPT_TEMPLATE).then(function () { toast('Đã copy mã Google Apps Script mẫu!', 'ok'); });
+        } else showZaloExportModal('Google_Apps_Script_LPN_FieldAI.gs', window.LPN_CLOUD.APPS_SCRIPT_TEMPLATE);
+      });
+    }
+    if ($('btnFlushCloudQueue')) {
+      $('btnFlushCloudQueue').addEventListener('click', function () {
+        if (!window.LPN_CLOUD) return;
+        window.LPN_CLOUD.flushQueue($('teamCodeInput').value || 'DOAN-QT-01').then(function (r) {
+          updateCloudQueueLabel();
+          toast('Đã đồng bộ ' + r.sent + ' mục lên Google Sheets!', 'ok');
+        }).catch(function (err) { toast('Đồng bộ tạm hoãn: ' + err.message, 'warn'); });
+      });
+    }
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyAppLanguage(btn.getAttribute('data-lang'));
+        toast('Đã chuyển ngôn ngữ: ' + btn.textContent.trim(), 'ok');
+      });
+    });
+    if ($('btnCacheStatsQuick')) $('btnCacheStatsQuick').addEventListener('click', function () { switchTab('settings'); refreshTileCacheStats(); });
+
     $('btnRefreshCacheStats').addEventListener('click', refreshTileCacheStats);
     if ($('btnCacheStatsQuick')) $('btnCacheStatsQuick').addEventListener('click', function () { switchTab('settings'); refreshTileCacheStats(); });
     $('btnClearTileCache').addEventListener('click', function () {
@@ -1554,7 +1774,9 @@
         window.LPN_DB.getSetting('fontScale', 1.0),
         window.LPN_DB.getSetting('province', null),
         window.LPN_DB.getAllFeatures(),
-        window.LPN_DB.getSetting('unsavedBackupCount', 0)
+        window.LPN_DB.getSetting('unsavedBackupCount', 0),
+        window.LPN_DB.getSetting('logisticsEntries', []),
+        window.LPN_DB.getSetting('lang', 'vi')
       ]);
     }).then(function (vals) {
       applyTheme(vals[0] || 'sunlight');
@@ -1569,6 +1791,12 @@
       }
       state.features = vals[3] || [];
       state.unsavedBackupCount = Number(vals[4] || 0);
+      state.logisticsEntries = Array.isArray(vals[5]) ? vals[5] : [];
+      if ($('logDate')) $('logDate').value = new Date().toISOString().slice(0, 10);
+      if ($('cloudWebhookInput') && window.LPN_CLOUD) $('cloudWebhookInput').value = window.LPN_CLOUD.getWebhookUrl();
+      applyAppLanguage(vals[6] || 'vi');
+      renderLogisticsView();
+      updateCloudQueueLabel();
       recomputeAllTopology();
       renderFeaturesOnMap();
       renderDataList();

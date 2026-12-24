@@ -1,8 +1,8 @@
-/* LPN Field AI V10 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
+/* LPN Field AI V11 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
 'use strict';
 
-var CACHE_NAME = 'lpn-field-ai-v10-1cd5741a';
-var TILE_CACHE = 'lpn-field-tiles-v3';
+var CACHE_NAME = 'lpn-field-ai-v11-fb1531d0';
+var TILE_CACHE = 'lpn-field-tiles-v4';
 
 var SHELL_ASSETS = [
   './',
@@ -32,6 +32,12 @@ var SHELL_ASSETS = [
   './assets/js/backup-shield.js',
   './assets/js/qr-share.js',
   './assets/js/field-tools.js',
+  './assets/js/mbtiles-reader.js',
+  './assets/js/dem-geotiff.js',
+  './assets/js/cad-print.js',
+  './assets/js/team-logistics.js',
+  './assets/js/cloud-sync.js',
+  './assets/js/i18n.js',
   './assets/js/camera-watermark.js',
   './assets/js/exporters.js',
   './assets/js/ai-copilot.js',
@@ -73,13 +79,7 @@ self.addEventListener('message', function (event) {
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
-
-  if (req.url.indexOf('/api/') >= 0) {
-    event.respondWith(fetch(req));
-    return;
-  }
-
-  // Always network-first for evolution_log.json so users see latest deployed version when online
+  if (req.url.indexOf('/api/') >= 0) { event.respondWith(fetch(req)); return; }
   if (req.url.indexOf('evolution_log.json') >= 0) {
     event.respondWith(
       fetch(req).then(function (resp) {
@@ -92,8 +92,6 @@ self.addEventListener('fetch', function (event) {
     );
     return;
   }
-
-  // External map tiles handled by Dexie offline-tiles.js (runtime fallback cache here too)
   if (/arcgisonline\.com|opentopomap\.org|tile\.openstreetmap\.org/i.test(req.url)) {
     event.respondWith(
       caches.open(TILE_CACHE).then(function (cache) {
@@ -107,7 +105,6 @@ self.addEventListener('fetch', function (event) {
     );
     return;
   }
-
   event.respondWith(
     caches.match(req).then(function (cached) {
       if (cached) return cached;

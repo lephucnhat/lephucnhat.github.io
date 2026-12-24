@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#064e3b">
-  <meta name="description" content="LPN Field AI V03 — Web-PWA GIS hiện trường vượt trội: OLED Pocket GPS bất tử, Lá chắn sao lưu SHA-256 (.lpn-backup), Gói QGIS .qml + QR ngoại tuyến, OTC Lâm nghiệp, 699 loài cây, EUDR EU 2023/1115 và 4 Trụ cột AI.">
-  <title>LPN Field AI V03 — GIS Hiện&nbsp;trường, OTC &amp; GeoAI</title>
+  <meta name="description" content="LPN Field AI V11 — Web-PWA GIS hiện trường 12/12 trục: MBTiles, GeoTIFF DEM, EUDR CCW RFC 7946, AutoCAD DXF, In A4–A0, Plugin QGIS, Tổ đội Chấm cơm, Đồng bộ Google Drive, 4 ngôn ngữ VI/EN/LO/ID & 4 Trụ cột AI.">
+  <title>LPN Field AI V11 — GIS Hiện&nbsp;trường, OTC &amp; GeoAI</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
@@ -20,7 +20,7 @@
         <img src="./assets/icon-192.png" alt="Logo LPN Field AI" class="brand-logo">
         <span class="brand-title">LPN Field&nbsp;AI</span>
         <span id="netStatusBadge" class="status-pill pill-online">Online</span>
-        <button id="btnEvolutionBadge" type="button" class="hdr-btn hdr-ver" title="Xem nhật ký tự tiến hóa &amp; cập nhật bản mới">V03 • 24/12</button>
+        <button id="btnEvolutionBadge" type="button" class="hdr-btn hdr-ver" title="Xem nhật ký tự tiến hóa &amp; cập nhật bản mới">V11 • 24/12</button>
       </div>
       <div class="header-controls">
         <button id="btnFontDown" type="button" class="hdr-btn" title="Giảm cỡ chữ">A-</button>
@@ -36,7 +36,7 @@
   </div>
 
   <div id="swUpdateBanner" class="update-banner" hidden>
-    <span id="swUpdateText">🚀 Có bản V03 mới — Chạm để cập nhật ngay</span>
+    <span id="swUpdateText">🚀 Có bản V11 mới — Chạm để cập nhật ngay</span>
     <button id="btnSwBannerUpdate" type="button" class="btn-mini btn-update-cta">Cập nhật ngay</button>
   </div>
 
@@ -46,16 +46,17 @@
     <button id="btnReminderDismiss" type="button" class="btn-mini">Để sau</button>
   </div>
 
-  <nav class="tab-bar" role="tablist" aria-label="Điều hướng chính LPN Field AI">
-    <button type="button" role="tab" aria-selected="true" data-tab="map" class="tab-btn active">Bản đồ &amp; Đo đạc</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="otc" class="tab-btn">OTC Lâm nghiệp</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="form" class="tab-btn">Biểu mẫu &amp; AI</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="data" class="tab-btn">Dữ liệu &amp; EUDR</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="settings" class="tab-btn">Cài đặt &amp; VN-2000</button>
+  <nav class="tab-bar tab-bar-6" role="tablist" aria-label="Điều hướng chính LPN Field AI">
+    <button type="button" role="tab" aria-selected="true" data-tab="map" class="tab-btn active" data-i18n="tab_map">Bản đồ</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="otc" class="tab-btn" data-i18n="tab_otc">OTC Rừng</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="form" class="tab-btn" data-i18n="tab_form">Biểu mẫu AI</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="data" class="tab-btn" data-i18n="tab_data">Dữ liệu</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="team" class="tab-btn" data-i18n="tab_team">Tổ đội &amp; Cơm</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="settings" class="tab-btn" data-i18n="tab_settings">Cài đặt</button>
   </nav>
 
   <main class="main-wrap">
-    <!-- TAB 1: MAP, GEOMAN, SHAPEFILE, OFFLINE TILES -->
+    <!-- TAB 1: MAP (LEAN 8 CORE VISIBLE BUTTONS ON MOBILE 390px) -->
     <section id="panel-map" role="tabpanel" class="active">
       <div class="card">
         <div class="gps-strip">
@@ -77,20 +78,14 @@
         </div>
 
         <div class="toolbar-row">
-          <select id="baseLayerSelect" style="width:auto;min-width:170px;" title="Chọn lớp bản đồ nền">
+          <select id="baseLayerSelect" style="width:auto;min-width:155px;flex:1;" title="Chọn lớp bản đồ nền">
             <option value="satellite">🛰️ Vệ tinh (Esri + Cache)</option>
             <option value="topo">⛰️ Địa hình (Topo + Cache)</option>
             <option value="osm">🗺️ OpenStreetMap (Cache)</option>
             <option value="offline">📴 Lưới 100% Offline</option>
           </select>
-          <button id="btnLocateGps" type="button" class="btn btn-primary">📡 Bật GPS</button>
-          <button id="btnPinGps" type="button" class="btn btn-accent">📍 Chấm GPS</button>
-          <label class="btn file-btn" title="Nạp Shapefile (.zip), PMTiles, GeoJSON, KML, GPX ngoại tuyến">
-            📂 Nạp SHP.zip / PMTiles / GeoJSON
-            <input id="offlineFileInput" type="file" accept=".zip,.pmtiles,.geojson,.json,.kml,.gpx">
-          </label>
-          <button id="btnDownloadTiles" type="button" class="btn" title="Tải trước bản đồ vùng đang xem vào IndexedDB để đi rừng mất sóng">📥 Tải vùng Offline</button>
-          <button id="btnLoadDemo" type="button" class="btn">🧪 Nạp dữ liệu mẫu</button>
+          <button id="btnLocateGps" type="button" class="btn btn-primary" data-i18n="btn_gps">📡 Bật GPS</button>
+          <button id="btnPinGps" type="button" class="btn btn-accent" data-i18n="btn_pin">📍 Chấm GPS</button>
         </div>
 
         <div id="tileDownloadStatus" class="metric-bar" hidden></div>
@@ -100,14 +95,12 @@
         </div>
 
         <div class="toolbar-row">
-          <button type="button" class="btn mode-btn active" data-mode="point">• Điểm</button>
-          <button type="button" class="btn mode-btn" data-mode="line">╱ Tuyến</button>
-          <button type="button" class="btn mode-btn" data-mode="polygon">⬠ Vùng (Lô)</button>
-          <button type="button" class="btn mode-btn" data-mode="track">🚶 Đi bộ bám vết</button>
-          <button id="btnUndoVertex" type="button" class="btn">↶ Hoàn tác</button>
-          <button id="btnMergeSelected" type="button" class="btn" title="Ghép 2 lô rừng liền kề đầu tiên (Turf union)">🔗 Ghép 2 lô</button>
-          <button id="btnClearDraft" type="button" class="btn">✕ Xóa nháp</button>
-          <button id="btnOpenForm" type="button" class="btn btn-primary">💾 Nhập hồ sơ &amp; Lưu</button>
+          <button type="button" class="btn mode-btn active" data-mode="point" data-i18n="mode_point">• Điểm</button>
+          <button type="button" class="btn mode-btn" data-mode="line" data-i18n="mode_line">╱ Tuyến</button>
+          <button type="button" class="btn mode-btn" data-mode="polygon" data-i18n="mode_poly">⬠ Vùng</button>
+          <button type="button" class="btn mode-btn" data-mode="track" data-i18n="mode_track">🚶 Bám vết</button>
+          <button id="btnOpenForm" type="button" class="btn btn-primary" data-i18n="btn_save_form">💾 Lưu hồ sơ</button>
+          <button id="btnPocketMode" type="button" class="btn btn-pocket" data-i18n="btn_pocket" title="Chế độ màn hình đen tuyền OLED giữ GPS sống khi bỏ túi đi rừng">🌙 Đút túi OLED</button>
         </div>
 
         <div id="crashTrackBanner" class="crash-banner" hidden>
@@ -122,27 +115,38 @@
         <div id="trackControls" class="toolbar-row" hidden>
           <button id="btnTrackStart" type="button" class="btn btn-primary">▶ Bắt đầu ghi vết GPS</button>
           <button id="btnTrackStop" type="button" class="btn btn-danger" disabled>⏹ Khép vùng &amp; Lưu</button>
-          <button id="btnPocketMode" type="button" class="btn btn-pocket" title="Chế độ màn hình đen tuyền OLED giữ GPS sống khi bỏ túi đi rừng">🌙 Đút túi OLED</button>
           <span id="trackPointCount" class="stat-chip">0 điểm GPS</span>
           <span id="wakeLockMiniStatus" class="tag-pill">Wake Lock: Chờ bật</span>
         </div>
 
-        <div id="liveMetricBar" class="metric-bar">Chạm bản đồ, dùng công cụ Leaflet-Geoman bên trái bản đồ (vẽ/sửa/cắt/bắt dính) hoặc bấm "Chấm GPS".</div>
+        <div id="liveMetricBar" class="metric-bar">Chạm bản đồ, dùng công cụ Leaflet-Geoman bên trái bản đồ hoặc bấm "Chấm GPS".</div>
         <div id="eudrWarningBanner" class="warn-banner" hidden></div>
 
-        <details class="frms-details" id="fieldToolsAccordion" style="margin-top:10px;">
-          <summary>🧭 Bộ công cụ Thực&nbsp;địa Nâng&nbsp;cao (Độ dốc DEM • Mặt cắt • Hội giao La bàn • Dẫn đường VN-2000)</summary>
-          <div style="margin-top:10px;display:flex;flex-direction:column;gap:12px;">
+        <!-- Drawer: Secondary Map Tools & Offline Files (MBTiles / GeoTIFF DEM / SHP / PMTiles) -->
+        <details class="frms-details" id="mapMoreTools" style="margin-top:10px;">
+          <summary data-i18n="btn_more_map">🧰 Công cụ mở rộng (Nạp SHP / MBTiles / GeoTIFF / DEM / La bàn / Mẫu)</summary>
+          <div class="toolbar-row" style="margin-top:8px;">
+            <label class="btn file-btn" title="Nạp Shapefile (.zip), MBTiles (.mbtiles), GeoTIFF DEM (.tif), PMTiles, GeoJSON, KML, GPX">
+              📂 Nạp SHP / MBTiles / GeoTIFF
+              <input id="offlineFileInput" type="file" accept=".zip,.mbtiles,.tif,.tiff,.pmtiles,.geojson,.json,.kml,.gpx">
+            </label>
+            <button id="btnDownloadTiles" type="button" class="btn">📥 Tải vùng Offline</button>
+            <button id="btnLoadDemo" type="button" class="btn">🧪 Nạp dữ liệu mẫu</button>
+            <button id="btnUndoVertex" type="button" class="btn">↶ Hoàn tác</button>
+            <button id="btnMergeSelected" type="button" class="btn">🔗 Ghép 2 lô</button>
+            <button id="btnClearDraft" type="button" class="btn">✕ Xóa nháp</button>
+          </div>
+          <div id="demLoadedStatus" class="data-card-meta" style="margin-bottom:8px;">Chưa nạp tệp DEM GeoTIFF (tự dùng cao độ GPS hoặc tuyến mẫu Cam Lộ).</div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px;">
             <div>
-              <strong>📍 Dẫn đường tới mốc VN-2000 (Go-To Waypoint — U09)</strong>
+              <strong>📍 Dẫn đường mốc VN-2000 (Go-To Waypoint — U09)</strong>
               <div class="form-grid" style="margin-top:6px;">
-                <div class="field"><label for="gotoVnX">X Bắc (Northing, m)</label><input id="gotoVnX" type="number" step="0.01" value="1859050"></div>
-                <div class="field"><label for="gotoVnY">Y Đông (Easting, m)</label><input id="gotoVnY" type="number" step="0.01" value="578050"></div>
+                <div class="field"><label for="gotoVnX">X Bắc (m)</label><input id="gotoVnX" type="number" step="0.01" value="1859050"></div>
+                <div class="field"><label for="gotoVnY">Y Đông (m)</label><input id="gotoVnY" type="number" step="0.01" value="578050"></div>
               </div>
-              <div class="toolbar-row" style="margin-bottom:4px;">
-                <button id="btnGoToVn2000" type="button" class="btn btn-primary">🧭 Chỉ đường tới mốc</button>
-              </div>
-              <div id="gotoResult" class="data-card-meta">Nhập tọa độ VN-2000 từ sổ đỏ để hiển thị hướng la bàn &amp; khoảng cách mét.</div>
+              <div class="toolbar-row"><button id="btnGoToVn2000" type="button" class="btn btn-primary">🧭 Chỉ đường tới mốc</button></div>
+              <div id="gotoResult" class="data-card-meta">Nhập X/Y VN-2000 từ sổ đỏ để hiển thị hướng &amp; khoảng cách mét.</div>
             </div>
 
             <div>
@@ -155,18 +159,14 @@
                 <div class="field"><label for="triLon2">Trạm 2 Lon</label><input id="triLon2" type="number" step="0.000001" value="106.9880"></div>
                 <div class="field"><label for="triAz2">Phương vị 2 (°)</label><input id="triAz2" type="number" step="0.5" value="315"></div>
               </div>
-              <div class="toolbar-row" style="margin-bottom:4px;">
-                <button id="btnTriangulate" type="button" class="btn btn-accent">🎯 Tính điểm hội giao</button>
-              </div>
-              <div id="triResult" class="data-card-meta">Xác định điểm cháy rừng / sạt lở từ xa bằng 2 góc la bàn.</div>
+              <div class="toolbar-row"><button id="btnTriangulate" type="button" class="btn btn-accent">🎯 Tính điểm hội giao</button></div>
+              <div id="triResult" class="data-card-meta">Xác định điểm cháy / sạt lở từ xa bằng 2 góc la bàn.</div>
             </div>
 
             <div>
-              <strong>⛰️ Độ dốc Horn 3×3 &amp; Mặt cắt Cao độ tuyến (U03 + U05)</strong>
-              <div class="toolbar-row" style="margin-bottom:4px;">
-                <button id="btnCalcTerrainProfile" type="button" class="btn">📈 Phân tích địa hình &amp; Vẽ mặt cắt</button>
-              </div>
-              <div id="terrainSummary" class="data-card-meta">Dùng tuyến GPS đang ghi (nếu có cao độ) hoặc tự nạp tuyến đồi Cam Lộ mẫu.</div>
+              <strong>⛰️ Độ dốc Horn 3×3 (DEM thật / mẫu) &amp; Mặt cắt Cao độ (U03 + U05)</strong>
+              <div class="toolbar-row"><button id="btnCalcTerrainProfile" type="button" class="btn">📈 Phân tích địa hình &amp; Vẽ mặt cắt</button></div>
+              <div id="terrainSummary" class="data-card-meta">Sẵn sàng phân tích địa hình.</div>
               <canvas id="elevProfileCanvas" class="chart-canvas" width="560" height="180" style="height:180px;"></canvas>
             </div>
           </div>
@@ -174,59 +174,43 @@
       </div>
     </section>
 
-    <!-- TAB 2: FORESTRY OTC & 699+ SPECIES DB & AI 4 -->
+    <!-- TAB 2: FORESTRY OTC & 699 SPECIES DB & AI 4 -->
     <section id="panel-otc" role="tabpanel" hidden>
       <div class="card">
         <h2>Ô Tiêu Chuẩn (OTC) Lâm&nbsp;nghiệp &amp; Carbon&nbsp;Rừng</h2>
         <div class="form-grid">
-          <div class="field">
-            <label for="otcCode">Mã OTC / Lô khoảnh</label>
-            <input id="otcCode" type="text" value="OTC-QT-01" placeholder="VD: OTC-KeoSon-01">
-          </div>
+          <div class="field"><label for="otcCode">Mã OTC / Lô khoảnh</label><input id="otcCode" type="text" value="OTC-QT-01"></div>
           <div class="field">
             <label for="otcAreaM2">Diện tích OTC (m²)</label>
             <select id="otcAreaM2">
-              <option value="500" selected>500 m² (20 × 25 m — Phổ biến)</option>
-              <option value="1000">1.000 m² (25 × 40 m — Rừng tự nhiên)</option>
-              <option value="400">400 m² (20 × 20 m — Rừng trồng dày)</option>
-              <option value="200">200 m² (10 × 20 m — Kiểm tra nhanh)</option>
+              <option value="500" selected>500 m² (20 × 25 m)</option>
+              <option value="1000">1.000 m² (25 × 40 m)</option>
+              <option value="400">400 m² (20 × 20 m)</option>
+              <option value="200">200 m² (10 × 20 m)</option>
             </select>
           </div>
-          <div class="field">
-            <label for="otcFormFactor">Hình số thân cây (f)</label>
-            <input id="otcFormFactor" type="number" step="0.01" value="0.45" min="0.2" max="0.8">
-          </div>
+          <div class="field"><label for="otcFormFactor">Hình số thân cây (f)</label><input id="otcFormFactor" type="number" step="0.01" value="0.45" min="0.2" max="0.8"></div>
         </div>
 
-        <h2 style="margin-top:12px;">Nhập nhanh từng cây (CSDL <span id="speciesTotalCount">699</span> loài cây VN offline)</h2>
+        <h2 style="margin-top:12px;">Nhập cây (<span id="speciesTotalCount">699</span> loài cây VN offline)</h2>
         <div class="form-grid">
           <div class="field field-full">
-            <label for="otcSpeciesInput">Tìm nhanh loài cây (gõ không dấu &lt;50ms: keo lai, an xoa, che vang, lim xanh…)</label>
-            <input id="otcSpeciesInput" type="text" placeholder="VD: Keo lai BV16" value="Keo lai BV16">
+            <label for="otcSpeciesInput">Tìm nhanh loài cây (gõ không dấu &lt; 1ms)</label>
+            <input id="otcSpeciesInput" type="text" value="Keo lai BV16">
             <div id="otcSpeciesDropdown" class="species-results" hidden></div>
           </div>
-          <div class="field">
-            <label for="otcD13">Đường kính D1.3 (cm)</label>
-            <input id="otcD13" type="number" step="0.1" min="0.5" placeholder="VD: 14.5">
-          </div>
-          <div class="field">
-            <label for="otcHvn">Chiều cao vút ngọn Hvn (m)</label>
-            <input id="otcHvn" type="number" step="0.1" min="0.5" placeholder="VD: 12.0">
-          </div>
+          <div class="field"><label for="otcD13">Đường kính D1.3 (cm)</label><input id="otcD13" type="number" step="0.1" min="0.5" placeholder="VD: 14.5"></div>
+          <div class="field"><label for="otcHvn">Chiều cao Hvn (m)</label><input id="otcHvn" type="number" step="0.1" min="0.5" placeholder="VD: 12.0"></div>
           <div class="field">
             <label for="otcQuality">Phẩm chất thân</label>
-            <select id="otcQuality">
-              <option value="Tốt">Tốt (Thẳng, không sâu bệnh)</option>
-              <option value="Trung bình">Trung bình</option>
-              <option value="Xấu">Xấu (Cong, cụt ngọn, sâu)</option>
-            </select>
+            <select id="otcQuality"><option value="Tốt">Tốt</option><option value="Trung bình">Trung bình</option><option value="Xấu">Xấu</option></select>
           </div>
         </div>
         <div class="toolbar-row">
-          <button id="btnOtcAddTree" type="button" class="btn btn-primary">➕ Thêm cây vào OTC</button>
-          <button id="btnOtcDemo" type="button" class="btn">🧪 Nạp 6 cây mẫu Keo Sơn</button>
-          <button id="btnOtcExportCsv" type="button" class="btn">📊 Xuất CSV OTC (UTF-8)</button>
-          <button id="btnOtcSavePlot" type="button" class="btn btn-accent">💾 Lưu phiếu OTC offline</button>
+          <button id="btnOtcAddTree" type="button" class="btn btn-primary">➕ Thêm cây</button>
+          <button id="btnOtcDemo" type="button" class="btn">🧪 6 cây mẫu</button>
+          <button id="btnOtcExportCsv" type="button" class="btn">📊 Xuất CSV OTC</button>
+          <button id="btnOtcSavePlot" type="button" class="btn btn-accent">💾 Lưu OTC</button>
         </div>
 
         <div class="otc-kpi-grid">
@@ -243,20 +227,17 @@
 
         <div class="ai-box" style="margin-top:10px;">
           <div class="toolbar-row" style="margin-top:0;">
-            <button id="btnAi4OtcAudit" type="button" class="btn btn-accent">🤖 [AI 4] Kiểm định OTC &amp; Nhận diện Loài/Sâu bệnh</button>
-            <label class="btn file-btn">
-              🌿 Ảnh lá/thân cây
-              <input id="otcPhotoInput" type="file" accept="image/*" capture="environment">
-            </label>
-            <button id="btnAi4Speak" type="button" class="btn">🔊 Đọc tiếng Việt</button>
-            <button id="btnAi4StopSpeak" type="button" class="btn">⏹ Dừng đọc</button>
+            <button id="btnAi4OtcAudit" type="button" class="btn btn-accent">🤖 [AI 4] Kiểm định OTC</button>
+            <label class="btn file-btn">🌿 Ảnh lá/thân<input id="otcPhotoInput" type="file" accept="image/*" capture="environment"></label>
+            <button id="btnAi4Speak" type="button" class="btn">🔊 Đọc</button>
+            <button id="btnAi4StopSpeak" type="button" class="btn">⏹ Dừng</button>
           </div>
-          <div id="ai4OtcOutput" class="ai-output">Nhập cây hoặc bấm "Nạp 6 cây mẫu", sau đó bấm "[AI 4] Kiểm định OTC" để AI phát hiện số đo bất thường &amp; đề xuất biện pháp lâm sinh.</div>
+          <div id="ai4OtcOutput" class="ai-output">Nhập cây hoặc bấm "6 cây mẫu", sau đó bấm "[AI 4] Kiểm định OTC".</div>
         </div>
 
         <div class="otc-table-wrap">
           <table class="otc-table">
-            <thead><tr><th>#</th><th>Loài cây</th><th>D1.3 (cm)</th><th>Hvn (m)</th><th>G (m²)</th><th>V (m³)</th><th>Phẩm chất</th><th>Xóa</th></tr></thead>
+            <thead><tr><th>#</th><th>Loài cây</th><th>D1.3</th><th>Hvn</th><th>G (m²)</th><th>V (m³)</th><th>Phẩm chất</th><th>Xóa</th></tr></thead>
             <tbody id="otcTableBody"><tr><td colspan="8" style="text-align:center;">Chưa có cây nào trong phiếu OTC.</td></tr></tbody>
           </table>
         </div>
@@ -268,23 +249,17 @@
       <div class="card">
         <h2>[AI 1] Giọng nói thành Hồ&nbsp;sơ&nbsp;GIS</h2>
         <div class="ai-box">
-          <div class="field">
-            <label for="voiceTranscript">Nói tiếng Việt hoặc gõ nhanh mô tả ngoài hiện trường:</label>
-            <textarea id="voiceTranscript" placeholder="Ví dụ: Lô keo lai BV16 tại Cam Lộ đang phát triển tốt, hoặc phát hiện sạt lở nghiêm trọng gần mốc ranh số 5…"></textarea>
-          </div>
+          <div class="field"><label for="voiceTranscript">Nói tiếng Việt hoặc gõ mô tả:</label><textarea id="voiceTranscript" placeholder="VD: Lô keo lai BV16 tại Cam Lộ đang phát triển tốt…"></textarea></div>
           <div class="toolbar-row">
             <button id="btnVoiceMic" type="button" class="btn btn-accent">🎤 Nói tiếng Việt</button>
-            <button id="btnVoiceExtract" type="button" class="btn btn-primary">✨ AI Bóc tách điền form</button>
+            <button id="btnVoiceExtract" type="button" class="btn btn-primary">✨ AI Bóc tách</button>
           </div>
         </div>
 
         <h2>Biểu mẫu Hiện&nbsp;trường</h2>
         <form id="fieldForm">
           <div class="form-grid">
-            <div class="field">
-              <label for="fName">Tên đối tượng / Lô / Mốc</label>
-              <input id="fName" type="text" placeholder="VD: Lô Keo lai 02 — Thôn An Sơn">
-            </div>
+            <div class="field"><label for="fName">Tên đối tượng / Lô / Mốc</label><input id="fName" type="text" placeholder="VD: Lô Keo lai 02 — An Sơn"></div>
             <div class="field">
               <label for="fCategory">Nhóm nghiệp vụ</label>
               <select id="fCategory">
@@ -295,11 +270,7 @@
                 <option value="Hạ tầng / Giao thông">Hạ tầng / Giao thông</option>
               </select>
             </div>
-            <div class="field">
-              <label for="fSpecies">Loài cây / Đối tượng / Sự cố</label>
-              <input id="fSpecies" type="text" list="speciesQuickList" placeholder="VD: Keo lai BV16, An xoa, Chè vằng…">
-              <datalist id="speciesQuickList"></datalist>
-            </div>
+            <div class="field"><label for="fSpecies">Loài cây / Sự cố</label><input id="fSpecies" type="text" list="speciesQuickList" placeholder="VD: Keo lai BV16, An xoa…"><datalist id="speciesQuickList"></datalist></div>
             <div class="field">
               <label for="fStatus">Hiện trạng</label>
               <select id="fStatus">
@@ -310,28 +281,18 @@
                 <option value="Cần xử lý gấp">Cần xử lý gấp</option>
               </select>
             </div>
-            <div class="field">
-              <label for="fSeverity">Mức độ ưu tiên</label>
-              <select id="fSeverity">
-                <option value="Thấp">Thấp</option>
-                <option value="Trung bình" selected>Trung bình</option>
-                <option value="Cao">Cao</option>
-              </select>
-            </div>
-            <div class="field field-full">
-              <label for="fNotes">Ghi chú hiện trường</label>
-              <textarea id="fNotes" placeholder="Ghi nhận thêm về thực bì, độ dốc, nhân chứng, biên bản…"></textarea>
-            </div>
+            <div class="field"><label for="fSeverity">Mức độ ưu tiên</label><select id="fSeverity"><option value="Thấp">Thấp</option><option value="Trung bình" selected>Trung bình</option><option value="Cao">Cao</option></select></div>
+            <div class="field field-full"><label for="fNotes">Ghi chú hiện trường</label><textarea id="fNotes"></textarea></div>
           </div>
 
           <details class="frms-details">
-            <summary>🌲 Thuộc tính chuẩn Lâm nghiệp (CheckCCRQT / FRMS — dùng cho Gói QGIS)</summary>
+            <summary>🌲 Thuộc tính chuẩn Lâm nghiệp (FRMS / CheckCCRQT)</summary>
             <div class="form-grid" style="margin-top:8px;">
-              <div class="field"><label for="fMaLo">Mã lô rừng (MaLo)</label><input id="fMaLo" type="text" placeholder="VD: QT-CL-001"></div>
-              <div class="field"><label for="fTieuKhu">Tiểu khu (TieuKhu)</label><input id="fTieuKhu" type="text" placeholder="VD: TK-582"></div>
-              <div class="field"><label for="fKhoanh">Khoảnh (Khoanh)</label><input id="fKhoanh" type="text" placeholder="VD: K-04"></div>
+              <div class="field"><label for="fMaLo">Mã lô (MaLo)</label><input id="fMaLo" type="text" placeholder="QT-CL-001"></div>
+              <div class="field"><label for="fTieuKhu">Tiểu khu</label><input id="fTieuKhu" type="text" placeholder="TK-582"></div>
+              <div class="field"><label for="fKhoanh">Khoảnh</label><input id="fKhoanh" type="text" placeholder="K-04"></div>
               <div class="field">
-                <label for="fLoaiRung">Loại rừng (LoaiRung)</label>
+                <label for="fLoaiRung">Loại rừng</label>
                 <select id="fLoaiRung">
                   <option value="Rừng trồng sản xuất">Rừng trồng sản xuất</option>
                   <option value="Rừng tự nhiên sản xuất">Rừng tự nhiên sản xuất</option>
@@ -340,91 +301,163 @@
                   <option value="Đất chưa có rừng">Đất chưa có rừng</option>
                 </select>
               </div>
-              <div class="field"><label for="fNamTrong">Năm trồng (NamTrong)</label><input id="fNamTrong" type="number" min="1950" max="2100" placeholder="VD: 2022"></div>
-              <div class="field"><label for="fNguoiDo">Người đo (NguoiDo)</label><input id="fNguoiDo" type="text" placeholder="VD: Lê Phúc Nhật"></div>
+              <div class="field"><label for="fNamTrong">Năm trồng</label><input id="fNamTrong" type="number" min="1950" max="2100"></div>
+              <div class="field"><label for="fNguoiDo">Người đo</label><input id="fNguoiDo" type="text" placeholder="Lê Phúc Nhật"></div>
             </div>
           </details>
 
           <div class="ai-box" style="margin-top:12px;">
-            <label>[AI 2] Ảnh hiện trường đóng dấu Watermark (WGS-84 &amp; VN-2000) &amp; Thị&nbsp;giác&nbsp;AI</label>
-            <div class="toolbar-row">
-              <label class="btn btn-primary file-btn">
-                📷 Chụp / Chọn ảnh thực địa
-                <input id="photoCaptureInput" type="file" accept="image/*" capture="environment">
-              </label>
-            </div>
+            <label>[AI 2] Ảnh Watermark &amp; Thị&nbsp;giác&nbsp;AI</label>
+            <div class="toolbar-row"><label class="btn btn-primary file-btn">📷 Chụp / Chọn ảnh<input id="photoCaptureInput" type="file" accept="image/*" capture="environment"></label></div>
             <div id="photoPreviewGrid" class="photo-grid"></div>
-            <div id="aiVisionOutput" class="ai-output" aria-live="polite">Chưa có ảnh phân tích. Chụp ảnh rồi bấm "AI Phân tích".</div>
+            <div id="aiVisionOutput" class="ai-output" aria-live="polite">Chưa có ảnh phân tích.</div>
           </div>
 
-          <div class="toolbar-row">
-            <button type="submit" class="btn btn-primary" style="flex:1;min-width:220px;">💾 Lưu hồ sơ Offline (IndexedDB)</button>
-          </div>
+          <div class="toolbar-row"><button type="submit" class="btn btn-primary" style="flex:1;">💾 Lưu hồ sơ Offline (IndexedDB)</button></div>
         </form>
       </div>
     </section>
 
-    <!-- TAB 4: DATA, EUDR EU 2023/1115 & AI 3 COPILOT -->
+    <!-- TAB 4: DATA (LEAN 7 CORE VISIBLE BUTTONS ON MOBILE 390px) -->
     <section id="panel-data" role="tabpanel" hidden>
       <div class="card">
-        <h2>Quản trị Dữ&nbsp;liệu, Chuẩn EUDR &amp; Xuất&nbsp;QGIS&nbsp;1&nbsp;Chạm</h2>
+        <h2>Quản trị Dữ&nbsp;liệu, EUDR CCW, CAD &amp; In&nbsp;Ấn</h2>
         <div class="stats-row">
-          <span class="stat-chip">Tổng đối tượng: <span id="statTotalCount">0</span></span>
-          <span class="stat-chip">Tổng diện tích: <span id="statTotalHa">0.000 ha</span></span>
+          <span class="stat-chip">Đối tượng: <span id="statTotalCount">0</span></span>
+          <span class="stat-chip">Diện tích: <span id="statTotalHa">0.000 ha</span></span>
+          <span id="storagePersistBadge" class="acc-badge acc-mid">Đang kiểm tra…</span>
         </div>
 
+        <div class="quota-track"><div id="storageQuotaBar" class="quota-fill" style="width:0%;"></div></div>
+        <div id="storageQuotaText" class="data-card-meta" style="margin-bottom:8px;">Dung lượng bộ nhớ: Đang đo…</div>
+
+        <!-- Exactly 7 core visible controls -->
         <div class="toolbar-row">
-          <button type="button" class="btn btn-primary" data-export="qgis-zip">📦 Gói QGIS Hoàn Chỉnh (.zip)</button>
-          <button type="button" class="btn" data-export="eudr">🌿 Xuất Hồ sơ EUDR (EU 2023/1115)</button>
-          <button type="button" class="btn" data-export="geojson">GeoJSON (QGIS)</button>
-          <button type="button" class="btn" data-export="kml">KML (Google Earth)</button>
-          <button type="button" class="btn" data-export="gpx">GPX (GPS)</button>
-          <button type="button" class="btn" data-export="csv">CSV (Excel UTF-8)</button>
+          <button type="button" class="btn btn-primary" data-export="qgis-zip" data-i18n="btn_qgis_zip">📦 Gói QGIS (.zip)</button>
+          <button type="button" class="btn" data-export="eudr" data-i18n="btn_eudr">🌿 EUDR CCW</button>
+          <button type="button" class="btn" data-export="dxf" data-i18n="btn_dxf">📐 CAD (.dxf)</button>
+          <button type="button" class="btn" data-export="print-map" data-i18n="btn_print_map">🖨️ In A4–A0</button>
+          <button id="btnQuickBackup" type="button" class="btn btn-primary" data-i18n="btn_backup">💾 .lpn-backup</button>
+          <label class="btn file-btn" data-i18n="btn_restore">♻️ Khôi phục<input id="restoreBackupInput" type="file" accept=".lpn-backup,.zip"></label>
+          <button id="btnRunCopilot" type="button" class="btn btn-accent" data-i18n="btn_copilot">🤖 [AI 3] Kiểm lỗi</button>
         </div>
 
-        <div class="shield-box">
-          <div class="shield-head">
-            <strong>🛡️ Lá chắn Dữ&nbsp;liệu Bất&nbsp;tử (Chống mất bộ nhớ trình duyệt)</strong>
-            <span id="storagePersistBadge" class="acc-badge acc-mid">Đang kiểm tra…</span>
-          </div>
-          <div class="quota-track"><div id="storageQuotaBar" class="quota-fill" style="width:0%;"></div></div>
-          <div id="storageQuotaText" class="data-card-meta">Dung lượng bộ nhớ: Đang đo…</div>
-          <div class="toolbar-row" style="margin:8px 0 0;">
-            <button id="btnQuickBackup" type="button" class="btn btn-primary">💾 Sao lưu nhanh (.lpn-backup)</button>
-            <label class="btn file-btn">
-              ♻️ Khôi phục từ tệp
-              <input id="restoreBackupInput" type="file" accept=".lpn-backup,.zip">
-            </label>
-            <button id="btnOpenQrImport" type="button" class="btn btn-accent">📷 Quét / Nhập QR nhận lô</button>
-          </div>
-          <div id="backupStatusText" class="data-card-meta" style="margin-top:4px;"></div>
-        </div>
+        <div id="backupStatusText" class="data-card-meta"></div>
+        <div id="copilotOutput" class="ai-output" style="margin-bottom:8px;">Bấm "[AI 3] Kiểm lỗi" để rà soát EUDR CCW, chồng lấn ranh và lỗi GPS.</div>
 
-        <div class="ai-box">
-          <div class="toolbar-row" style="margin-top:0;">
-            <button id="btnRunCopilot" type="button" class="btn btn-accent">🤖 [AI 3] Kiểm lỗi EUDR / Geo-Copilot</button>
-            <button type="button" class="btn" data-export="md">Xuất Markdown</button>
-            <button type="button" class="btn" data-export="doc">Xuất Word (.doc)</button>
-            <button type="button" class="btn" data-export="pdf">In / Lưu PDF</button>
+        <!-- Drawer: Secondary Export Formats & Tools -->
+        <details class="frms-details" id="dataMoreTools" style="margin-bottom:10px;">
+          <summary data-i18n="btn_more_data">📂 Định dạng &amp; Tiện ích khác (GeoJSON / KML / GPX / CSV / QR / Plugin QGIS)</summary>
+          <div class="form-grid" style="margin-top:8px;">
+            <div class="field">
+              <label for="printPaperSelect">Khổ giấy in bản đồ kỹ thuật</label>
+              <select id="printPaperSelect">
+                <option value="A4">A4 Ngang (297×210 mm)</option>
+                <option value="A3">A3 Ngang (420×297 mm)</option>
+                <option value="A1">A1 Ngang (841×594 mm)</option>
+                <option value="A0">A0 Ngang (1189×841 mm)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="printUnitInput">Đơn vị lập bản đồ</label>
+              <input id="printUnitInput" type="text" value="HTX Lâm Nghiệp Bền Vững Keo Sơn">
+            </div>
+          </div>
+          <div class="toolbar-row" style="margin-top:8px;">
+            <button type="button" class="btn" data-export="geojson">GeoJSON</button>
+            <button type="button" class="btn" data-export="kml">KML</button>
+            <button type="button" class="btn" data-export="gpx">GPX</button>
+            <button type="button" class="btn" data-export="csv">CSV BOM</button>
+            <button type="button" class="btn" data-export="md">Markdown</button>
+            <button type="button" class="btn" data-export="doc">Word .doc</button>
+            <button type="button" class="btn" data-export="pdf">PDF</button>
             <button id="btnCopilotSpeak" type="button" class="btn">🔊 Đọc báo cáo</button>
+            <button id="btnOpenQrImport" type="button" class="btn btn-accent">📷 Quét / Nhập QR</button>
+            <button id="btnCacheStatsQuick" type="button" class="btn">🗂️ Xem cache</button>
+            <a class="btn" href="./tools/LPN_Field_QGIS_Bridge.zip" download style="text-decoration:none;">🔌 Tải Plugin QGIS</a>
+            <button id="btnClearAllData" type="button" class="btn btn-danger-outline">Xóa tất cả</button>
           </div>
-          <div id="copilotOutput" class="ai-output">Bấm "Kiểm lỗi EUDR / Geo-Copilot" để rà soát lỗi tự cắt, chồng lấn ranh, quy tắc &gt;= 4ha Polygon, điểm lệch GPS và tạo báo cáo.</div>
-        </div>
+        </details>
 
-        <div class="toolbar-row">
-          <input id="dataSearchInput" type="search" placeholder="Tìm nhanh không dấu (keo lai, an xoa, quang tri…)" style="flex:1;min-width:220px;">
-          <button id="btnCacheStatsQuick" type="button" class="btn">🗂️ Xem cache</button>
-          <button id="btnClearAllData" type="button" class="btn btn-danger-outline">Xóa tất cả</button>
+        <div class="toolbar-row" style="margin-top:0;">
+          <input id="dataSearchInput" type="search" placeholder="Tìm nhanh không dấu (keo lai, an xoa…)" style="flex:1;min-width:200px;">
         </div>
-
         <div id="featureListContainer"></div>
       </div>
     </section>
 
-    <!-- TAB 5: SETTINGS, VN-2000 & CACHE -->
+    <!-- TAB 5: TEAM, ATTENDANCE, MEAL TALLY & FREE CLOUD SYNC -->
+    <section id="panel-team" role="tabpanel" hidden>
+      <div class="card">
+        <h2 data-i18n="team_title">Quản lý Tổ đội, Chấm công &amp; Chấm cơm Thực địa</h2>
+        <div class="form-grid">
+          <div class="field"><label for="teamCodeInput">Mã đoàn / Tổ công tác</label><input id="teamCodeInput" type="text" value="DOAN-QT-01"></div>
+          <div class="field"><label for="teamMemberName">Thành viên (gộp dữ liệu / tô màu bản đồ)</label><input id="teamMemberName" type="text" value="Lê Phúc Nhật"></div>
+        </div>
+        <div class="toolbar-row">
+          <label class="btn btn-primary file-btn">
+            👥 Gộp lô từ thành viên (.lpn-backup / .geojson)
+            <input id="teamMergeInput" type="file" multiple accept=".lpn-backup,.zip,.geojson,.json">
+          </label>
+        </div>
+        <div id="teamMergeStatus" class="data-card-meta">Chưa gộp dữ liệu ngoài. Các lô gộp sẽ tự khử trùng ID và tô màu riêng từng người đo.</div>
+
+        <h2 style="margin-top:14px;">Sổ Chấm Công, Chấm Cơm &amp; Chi Phí</h2>
+        <div class="form-grid">
+          <div class="field"><label for="logDate">Ngày</label><input id="logDate" type="text" placeholder="2026-12-24"></div>
+          <div class="field"><label for="logMember">Họ tên thành viên</label><input id="logMember" type="text" value="Lê Phúc Nhật"></div>
+          <div class="field"><label for="logLot">Lô / Khu vực</label><input id="logLot" type="text" placeholder="TK-582 / LO-01"></div>
+          <div class="field"><label for="logWorkdays">Ngày công</label><input id="logWorkdays" type="number" step="0.5" value="1"></div>
+          <div class="field"><label for="logBreakfast">Sáng / Trưa / Tối (suất)</label>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
+              <input id="logBreakfast" type="number" min="0" value="1" title="Bữa sáng">
+              <input id="logLunch" type="number" min="0" value="1" title="Bữa trưa">
+              <input id="logDinner" type="number" min="0" value="1" title="Bữa tối">
+            </div>
+          </div>
+          <div class="field"><label for="logMealPrice">Đơn giá bữa (VNĐ)</label><input id="logMealPrice" type="number" step="1000" value="35000"></div>
+          <div class="field"><label for="logFuel">Xăng xe (VNĐ)</label><input id="logFuel" type="number" step="5000" value="50000"></div>
+          <div class="field"><label for="logSupply">Vật tư / Nước (VNĐ)</label><input id="logSupply" type="number" step="5000" value="0"></div>
+        </div>
+        <div class="toolbar-row">
+          <button id="btnAddLogistics" type="button" class="btn btn-primary">➕ Ghi chấm công / cơm</button>
+          <button id="btnExportLogisticsCsv" type="button" class="btn btn-accent">📊 Xuất Excel CSV Kế toán</button>
+        </div>
+        <div id="logisticsSummary" class="metric-bar">Chưa có dòng chấm công nào.</div>
+        <div class="otc-table-wrap">
+          <table class="otc-table">
+            <thead><tr><th>Ngày</th><th>Thành viên</th><th>Công</th><th>Suất ăn</th><th>Tổng (đ)</th><th>Xóa</th></tr></thead>
+            <tbody id="logisticsTableBody"><tr><td colspan="6" style="text-align:center;">Chưa có bản ghi.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="cloud_title">Đồng bộ Đám mây Miễn phí (Google Drive / Sheets Webhook)</h2>
+        <div class="field"><label for="cloudWebhookInput">URL Google Apps Script Webhook (tự chạy trên Drive của bạn — 0đ VPS):</label><input id="cloudWebhookInput" type="text" placeholder="https://script.google.com/macros/s/.../exec"></div>
+        <div class="toolbar-row">
+          <button id="btnSaveWebhook" type="button" class="btn btn-primary">💾 Lưu Webhook</button>
+          <button id="btnFlushCloudQueue" type="button" class="btn btn-accent">☁️ Đẩy hàng đợi đồng bộ</button>
+          <button id="btnCopyAppsScript" type="button" class="btn">📋 Copy mã Apps Script</button>
+        </div>
+        <div id="cloudSyncStatus" class="data-card-meta">Hàng đợi hiện có: 0 mục chờ đồng bộ khi có sóng.</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETTINGS, VN-2000, 4 LANGUAGES, QGIS PLUGIN & ANDROID APK -->
     <section id="panel-settings" role="tabpanel" hidden>
       <div class="card">
-        <h2>Hệ tọa độ VN-2000 (7&nbsp;tham&nbsp;số QĐ&nbsp;05/2007/QĐ-BTNMT)</h2>
+        <h2 data-i18n="lang_label">Ngôn ngữ giao diện (4 thứ tiếng)</h2>
+        <div class="toolbar-row">
+          <button type="button" class="btn lang-btn" data-lang="vi">🇻🇳 Tiếng Việt</button>
+          <button type="button" class="btn lang-btn" data-lang="en">🇬🇧 English</button>
+          <button type="button" class="btn lang-btn" data-lang="lo">🇱🇦 ພາສາລາວ</button>
+          <button type="button" class="btn lang-btn" data-lang="id">🇮🇩 Bahasa ID</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Hệ tọa độ VN-2000 (7&nbsp;tham&nbsp;số QĐ&nbsp;05/2007)</h2>
         <div class="form-grid">
           <div class="field">
             <label for="provinceGroupSelect">Danh mục tỉnh thành</label>
@@ -433,26 +466,18 @@
               <option value="34">34 tỉnh thành sau sáp nhập (Quảng Trị mới 106°00′)</option>
             </select>
           </div>
-          <div class="field">
-            <label for="provinceSearchInput">Tìm tỉnh (không dấu)</label>
-            <input id="provinceSearchInput" type="search" placeholder="VD: quang tri, da nang, ha noi…">
-          </div>
-          <div class="field field-full">
-            <label for="provinceSelect">Tỉnh / Kinh tuyến trục đang áp dụng (múi 3°, k0 = 0.9999)</label>
-            <select id="provinceSelect"></select>
-          </div>
+          <div class="field"><label for="provinceSearchInput">Tìm tỉnh (không dấu)</label><input id="provinceSearchInput" type="search" placeholder="VD: quang tri, da nang…"></div>
+          <div class="field field-full"><label for="provinceSelect">Tỉnh / Kinh tuyến trục (múi 3°, k0 = 0.9999)</label><select id="provinceSelect"></select></div>
         </div>
-
-        <h2 style="margin-top:14px;">Chuyển đổi nhanh WGS-84 ↔&nbsp;VN-2000</h2>
-        <div class="form-grid">
-          <div class="field"><label for="convLat">Vĩ độ WGS-84 (Lat)</label><input id="convLat" type="number" step="0.000001" value="16.805500"></div>
-          <div class="field"><label for="convLon">Kinh độ WGS-84 (Lon)</label><input id="convLon" type="number" step="0.000001" value="106.982500"></div>
-          <div class="field"><label for="convX">VN-2000 — X Bắc (Northing, m)</label><input id="convX" type="number" step="0.01" placeholder="VD: 1858851.82"></div>
-          <div class="field"><label for="convY">VN-2000 — Y Đông (Easting, m)</label><input id="convY" type="number" step="0.01" placeholder="VD: 577879.12"></div>
+        <div class="form-grid" style="margin-top:10px;">
+          <div class="field"><label for="convLat">Lat WGS-84</label><input id="convLat" type="number" step="0.000001" value="16.805500"></div>
+          <div class="field"><label for="convLon">Lon WGS-84</label><input id="convLon" type="number" step="0.000001" value="106.982500"></div>
+          <div class="field"><label for="convX">VN-2000 X Bắc</label><input id="convX" type="number" step="0.01"></div>
+          <div class="field"><label for="convY">VN-2000 Y Đông</label><input id="convY" type="number" step="0.01"></div>
         </div>
         <div class="toolbar-row">
           <button id="btnConvertW2V" type="button" class="btn btn-primary">WGS-84 → VN-2000</button>
-          <button id="btnConvertV2W" type="button" class="btn btn-accent">VN-2000 → WGS-84 &amp; Xem bản đồ</button>
+          <button id="btnConvertV2W" type="button" class="btn btn-accent">VN-2000 → WGS-84</button>
         </div>
         <div id="convResult" class="metric-bar">Mặc định: Cam Lộ, Quảng Trị (16.805500, 106.982500).</div>
       </div>
@@ -467,23 +492,29 @@
       </div>
 
       <div class="card">
+        <h2>Plugin QGIS Desktop &amp; Bản Native Android (.APK &lt; 15 MB)</h2>
+        <p style="margin:4px 0 8px;">
+          • <strong>QGIS 3.22+:</strong> Tải tệp ZIP cài qua <em>Plugins → Install from ZIP</em> (tự nạp GeoJSON + .qml + VN-2000 + Sentinel-2 EUDR).<br>
+          • <strong>Android Native Foreground GPS:</strong> Thư mục <code>native_capacitor\</code> đã kèm <code>ForegroundGpsService.java</code> chạy ngầm 8+ giờ tắt màn hình, build đám mây qua GitHub Actions (0 MB cài lên ổ <code>C:\</code>).
+        </p>
+        <div class="toolbar-row">
+          <a class="btn btn-primary" href="./tools/LPN_Field_QGIS_Bridge.zip" download style="text-decoration:none;">🔌 Tải Plugin QGIS (.zip)</a>
+        </div>
+      </div>
+
+      <div class="card">
         <h2>Kết nối AI bảo mật &amp;&nbsp;Giao&nbsp;diện</h2>
-        <p style="margin:4px 0 8px;">Trạng thái AI hiện tại: <strong id="aiModeStatus">Đang kiểm tra…</strong></p>
+        <p style="margin:4px 0 8px;">Trạng thái AI: <strong id="aiModeStatus">Đang kiểm tra…</strong></p>
         <form id="byokKeyForm" autocomplete="new-password">
-          <div class="field">
-            <label for="byokKeyInput">Khóa Gemini cá nhân (chỉ lưu cục bộ trong <code>localStorage</code> trình duyệt, để trống để xóa):</label>
-            <input id="byokKeyInput" type="password" autocomplete="new-password" placeholder="Nhập khóa Gemini cá nhân nếu dùng trên web tĩnh">
-          </div>
-          <div class="toolbar-row">
-            <button type="submit" class="btn btn-primary">Lưu / Cập nhật khóa cục bộ</button>
-          </div>
+          <div class="field"><label for="byokKeyInput">Khóa Gemini cá nhân (chỉ lưu cục bộ <code>localStorage</code>):</label><input id="byokKeyInput" type="password" autocomplete="new-password" placeholder="Nhập khóa Gemini cá nhân nếu dùng web tĩnh"></div>
+          <div class="toolbar-row"><button type="submit" class="btn btn-primary">Lưu / Cập nhật khóa</button></div>
         </form>
         <div class="field" style="max-width:340px;">
           <label for="settingTheme">Chủ đề hiển thị ngoài trời</label>
           <select id="settingTheme">
-            <option value="sunlight">Nắng Gắt AAA (Tương phản cao)</option>
-            <option value="warm-sepia">Giấy Dó Dịu Mắt (Trung niên / Cao tuổi)</option>
-            <option value="dark">Đêm Rừng (Tiết kiệm pin OLED)</option>
+            <option value="sunlight">Nắng Gắt AAA</option>
+            <option value="warm-sepia">Giấy Dó Dịu Mắt</option>
+            <option value="dark">Đêm Rừng OLED</option>
           </select>
         </div>
       </div>
@@ -491,14 +522,15 @@
   </main>
 
   <footer class="app-footer">
-    <strong>LPN Field AI V03</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
+    <strong>LPN Field AI V11</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
   </footer>
 
-  <!-- OLED Pocket Tracker Overlay (98% Black, Anti-pocket-touch slider) -->
+  <!-- OLED Pocket Tracker Overlay -->
   <div id="oledPocketOverlay" class="oled-overlay" hidden aria-hidden="true">
     <div class="oled-inner">
-      <div class="oled-title">LPN FIELD AI • ĐANG GHI GPS NGẦM</div>
+      <div class="oled-title">LPN FIELD AI V11 • ĐANG GHI GPS NGẦM</div>
       <div id="oledWakeStatus" class="oled-sub">Wake Lock: ĐANG GIỮ SÁNG</div>
+      <div id="oledPowerSave" class="oled-sub" style="color:#fcd34d;">Chế độ thích ứng: Đang dò tốc độ…</div>
       <div class="oled-stats">
         <div class="oled-stat"><span class="oled-lbl">Điểm đã ghi</span><strong id="oledPoints">0</strong></div>
         <div class="oled-stat"><span class="oled-lbl">Quãng đường</span><strong id="oledDistance">0 m</strong></div>
@@ -513,11 +545,22 @@
     </div>
   </div>
 
-  <!-- Offline QR Share Modal -->
+  <!-- Evolution Drawer -->
+  <div id="evolutionModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h2>Nhật ký Tự Tiến Hóa — LPN Field AI</h2>
+      <div id="evolutionList" class="evo-list"></div>
+      <div class="toolbar-row">
+        <button id="btnForceUpdateApp" type="button" class="btn btn-primary">🔄 Tải bản mới nhất</button>
+        <button id="btnCloseEvolution" type="button" class="btn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Share Modal -->
   <div id="qrShareModal" class="modal-backdrop" hidden>
     <div class="modal-card" style="text-align:center;">
-      <h2 id="qrShareTitle">Chia sẻ nhanh 01 lô rừng bằng Mã QR</h2>
-      <p style="margin:0 0 8px;font-size:0.88rem;">Không cần mạng — máy kia mở Camera mặc định hoặc nút <b>Quét / Nhập QR</b> để nhận ngay ranh lô.</p>
+      <h2 id="qrShareTitle">Chia sẻ 01 lô rừng bằng Mã QR</h2>
       <div class="qr-canvas-wrap"><canvas id="qrCanvas" width="260" height="260"></canvas></div>
       <textarea id="qrShareCode" readonly style="min-height:66px;font-family:monospace;font-size:0.78rem;margin-top:8px;"></textarea>
       <div class="toolbar-row" style="justify-content:center;">
@@ -527,42 +570,28 @@
     </div>
   </div>
 
-  <!-- Offline QR Import / Scan Modal -->
+  <!-- QR Import Modal -->
   <div id="qrImportModal" class="modal-backdrop" hidden>
     <div class="modal-card">
-      <h2>Quét hoặc Nhập Mã QR nhận lô rừng</h2>
+      <h2>Quét / Nhập Mã QR nhận lô rừng</h2>
       <video id="qrScanVideo" class="qr-video" playsinline muted hidden></video>
-      <div id="qrScanStatus" class="data-card-meta" style="margin-bottom:8px;">Bấm "Bật Camera quét" hoặc dán trực tiếp chuỗi <code>LPN3:...</code> bên dưới.</div>
+      <div id="qrScanStatus" class="data-card-meta" style="margin-bottom:8px;">Bấm "Bật Camera quét" hoặc dán chuỗi <code>LPN3:...</code></div>
       <div class="toolbar-row" style="margin:0 0 8px;">
         <button id="btnQrStartScan" type="button" class="btn btn-accent">📷 Bật Camera quét</button>
         <button id="btnQrStopScan" type="button" class="btn">⏹ Tắt Camera</button>
       </div>
-      <textarea id="qrImportInput" placeholder="Dán chuỗi LPN3:... hoặc link https://lephucnhat.vn/field-ai/#share=LPN3:..." style="min-height:84px;font-family:monospace;font-size:0.82rem;"></textarea>
+      <textarea id="qrImportInput" placeholder="Dán chuỗi LPN3:... hoặc link #share=LPN3:..." style="min-height:80px;font-family:monospace;font-size:0.82rem;"></textarea>
       <div class="toolbar-row">
-        <button id="btnQrImportApply" type="button" class="btn btn-primary">➕ Nhận lô vào bản đồ</button>
+        <button id="btnQrImportApply" type="button" class="btn btn-primary">➕ Nhận lô</button>
         <button id="btnQrImportClose" type="button" class="btn">Đóng</button>
       </div>
     </div>
   </div>
 
-  <!-- Evolution Drawer / Modal -->
-  <div id="evolutionModal" class="modal-backdrop" hidden>
-    <div class="modal-card">
-      <h2>Nhật ký Tự Tiến Hóa — LPN Field AI</h2>
-      <p style="margin:0 0 8px;font-size:0.9rem;">Hiển thị 10 bản nâng cấp tự động gần nhất trên hệ thống.</p>
-      <div id="evolutionList" class="evo-list"></div>
-      <div class="toolbar-row">
-        <button id="btnForceUpdateApp" type="button" class="btn btn-primary">🔄 Tải bản mới nhất</button>
-        <button id="btnCloseEvolution" type="button" class="btn">Đóng</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Zalo / Fallback Safe Export Modal -->
+  <!-- Zalo Export Modal -->
   <div id="zaloExportModal" class="modal-backdrop" hidden>
     <div class="modal-card">
       <h2 id="zaloExportTitle">Xuất tệp an toàn</h2>
-      <p style="margin:0 0 8px;font-size:0.9rem;">Bấm "Sao chép" rồi dán vào Ghi chú, Zalo hoặc Email nếu trình duyệt chặn tải tệp trực tiếp.</p>
       <textarea id="zaloExportContent" style="min-height:220px;font-family:monospace;font-size:0.82rem;"></textarea>
       <div class="toolbar-row">
         <button id="btnZaloCopy" type="button" class="btn btn-primary">📋 Sao chép toàn bộ</button>
@@ -592,6 +621,12 @@
   <script src="./assets/js/backup-shield.js"></script>
   <script src="./assets/js/qr-share.js"></script>
   <script src="./assets/js/field-tools.js"></script>
+  <script src="./assets/js/mbtiles-reader.js"></script>
+  <script src="./assets/js/dem-geotiff.js"></script>
+  <script src="./assets/js/cad-print.js"></script>
+  <script src="./assets/js/team-logistics.js"></script>
+  <script src="./assets/js/cloud-sync.js"></script>
+  <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/camera-watermark.js"></script>
   <script src="./assets/js/exporters.js"></script>
   <script src="./assets/js/ai-copilot.js"></script>

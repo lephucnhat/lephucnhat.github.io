@@ -213,6 +213,9 @@
     var elBat = document.getElementById('oledBattery');
     var elWk = document.getElementById('oledWakeStatus');
     var elAlert = document.getElementById('oledAlertLine');
+    var elSave = document.getElementById('oledPowerSave');
+
+    if (elSave && s.powerSaveLabel) elSave.textContent = s.powerSaveLabel;
 
     if (elPts) elPts.textContent = String(s.points || 0);
     if (elDist) {
@@ -279,7 +282,44 @@
     return storageDb.clearActiveTrack();
   }
 
+  // ===== U10: Adaptive GPS Battery Throttle + 1D Kalman Smoothing =====
+  function computeAdaptiveSampling(speedMps, stationaryMs, batteryPct) {
+    var sp = Math.max(0, Number(speedMps || 0));
+    var stMs = Math.max(0, Number(stationaryMs || 0));
+    var bat = (typeof batteryPct === 'number' && !isNaN(batteryPct)) ? batteryPct : 100;
+    if (bat <= 20) return { intervalMs: 15000, mode: 'Pin yếu', estSavingPct: 55 };
+    if (stMs >= 15000 || sp < 0.25) return { intervalMs: 12000, mode: 'Đứng yên', estSavingPct: 42 };
+    if (sp < 1.8) return { intervalMs: 4000, mode: 'Đi bộ', estSavingPct: 22 };
+    return { intervalMs: 1500, mode: 'Di chuyển nhanh', estSavingPct: 0 };
+  }
+
+  function createKalmanFilter(qMeters, rMeters) {
+    var q = Number(qMeters || 1.5);
+    var r = Number(rMeters || 6.0);
+    var estLat = null, estLon = null, pLat = 10, pLon = 10;
+    return {
+      update: function (lat, lon, accuracyM) {
+        var measR = Math.max(1.5, Number(accuracyM || r));
+        if (estLat === null) {
+          estLat = lat; estLon = lon; pLat = measR; pLon = measR;
+          return { lat: lat, lon: lon };
+        }
+        pLat += q; pLon += q;
+        var kLat = pLat / (pLat + measR);
+        var kLon = pLon / (pLon + measR);
+        estLat = estLat + kLat * (lat - estLat);
+        estLon = estLon + kLon * (lon - estLon);
+        pLat = (1 - kLat) * pLat;
+        pLon = (1 - kLon) * pLon;
+        return { lat: Number(estLat.toFixed(7)), lon: Number(estLon.toFixed(7)) };
+      },
+      reset: function () { estLat = null; estLon = null; pLat = 10; pLon = 10; }
+    };
+  }
+
   return {
+    computeAdaptiveSampling: computeAdaptiveSampling,
+    createKalmanFilter: createKalmanFilter,
     GPS_DROPOUT_MS: GPS_DROPOUT_MS,
     GPS_MAX_ACCURACY_M: GPS_MAX_ACCURACY_M,
     UNLOCK_THRESHOLD: UNLOCK_THRESHOLD,

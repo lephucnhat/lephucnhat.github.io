@@ -1,8 +1,15 @@
 {
-  "current_version": "V10",
-  "build": 10,
-  "updated_at": "24/12 22:15",
+  "current_version": "V11",
+  "build": 11,
+  "updated_at": "24/12 22:50",
   "history": [
+    {
+      "version": "V11",
+      "ts": "24/12 22:50",
+      "model": "system-upgrade+deepseek-verified",
+      "title": "Đột phá toàn diện 12/12 trục vượt trội LVTField & Gọt UX Mobile 390px",
+      "detail": "Tích hợp đọc trực tiếp .mbtiles thuần JS, GeoTIFF DEM thật (Horn 3×3/mặt cắt), EUDR CCW RFC 7946, xuất AutoCAD .dxf & bản đồ in A4–A0 SVG/PDF, Plugin QGIS (LPN_Field_QGIS_Bridge.zip + Sentinel-2), GPS thích ứng Kalman U10, Foreground GPS Android (native_capacitor), Tổ đội & Sổ Chấm công/Chấm cơm CSV BOM, Đồng bộ Google Apps Script Webhook, 4 ngôn ngữ VI/EN/LO/ID, Header >=44px, map<=8/data<=7 nút cốt lõi, đồng bộ động <title>."
+    },
     {
       "version": "V10",
       "ts": "24/12 22:15",
