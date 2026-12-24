@@ -1,10 +1,10 @@
 {
   "app": "LPN Field AI",
   "version": "V11",
-  "sw_cache_name": "lpn-field-ai-v11-4263e06d",
-  "packaged_at": "2026-12-24T23:31:19",
+  "sw_cache_name": "lpn-field-ai-v11-85df59fe",
+  "packaged_at": "2026-12-24T23:51:51",
   "file_count": 38,
-  "total_bytes": 1851347,
+  "total_bytes": 1892128,
   "files": [
     {
       "path": "assets/css/lpn-field.css",
@@ -28,8 +28,8 @@
     },
     {
       "path": "assets/js/app.js",
-      "bytes": 100193,
-      "sha256": "c244890d8c36c688143df281da02a1e4689576c958ce207cb3cf4f921d5ed50a"
+      "bytes": 110369,
+      "sha256": "6510fb8d19505d31b2636ae340ac95e64f879e5af036464b2b9a3120b973d668"
     },
     {
       "path": "assets/js/backup-shield.js",
@@ -68,8 +68,8 @@
     },
     {
       "path": "assets/js/gis-engine.js",
-      "bytes": 19790,
-      "sha256": "1146b29b0ca33011e84dc29bdd80763db6e56791013eecdfa0ca38e1dc5fae64"
+      "bytes": 23832,
+      "sha256": "9e3d3cda9d5cd85a329a06b72e214739878614dd2d1dde695f05b57ea6a2e491"
     },
     {
       "path": "assets/js/i18n.js",
@@ -78,8 +78,8 @@
     },
     {
       "path": "assets/js/mbtiles-reader.js",
-      "bytes": 11984,
-      "sha256": "45ebfd56efef428ee7aa7f1fbd694a23366efb454f2fa770dd6bf645ee885e34"
+      "bytes": 37428,
+      "sha256": "8b25cd34ddf15e141121a58f54822d31f88edfb13afedd1326daa899c157b8e6"
     },
     {
       "path": "assets/js/offline-tiles.js",
@@ -113,8 +113,8 @@
     },
     {
       "path": "assets/js/storage-idb.js",
-      "bytes": 8494,
-      "sha256": "0e9608f183cba074efb42c804197d8991cf5f4e8a794575318b0c39be706906b"
+      "bytes": 9613,
+      "sha256": "464cf58050a8c9693395c9671b11da3883b2b04ba64f3a70ec244ff75d6c9188"
     },
     {
       "path": "assets/js/team-logistics.js",
@@ -189,7 +189,7 @@
     {
       "path": "sw.js",
       "bytes": 3866,
-      "sha256": "f9881ed643f7d8ea240cb9cb4cf76adf8620cba1bb7024d5ec4fa3536888e429"
+      "sha256": "f493391c78797ef05cbc88fa763be990084c7d8e5dbf2424361d5ce1ba97e901"
     },
     {
       "path": "tools/LPN_Field_QGIS_Bridge.zip",

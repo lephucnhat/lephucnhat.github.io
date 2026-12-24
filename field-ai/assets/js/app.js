@@ -16,6 +16,9 @@
     baseLayers: {},
     activeBaseKey: 'satellite',
     featureLayerGroup: null,
+    canvasBatchLayer: null,
+    dataListVisibleLimit: 80,
+    lastMbtilesHandle: null,
     draftLayerGroup: null,
     offlineOverlayGroup: null,
     gpsMarker: null,
@@ -176,6 +179,7 @@
     state.offlineOverlayGroup = L.layerGroup().addTo(state.map);
     state.featureLayerGroup = L.layerGroup().addTo(state.map);
     state.draftLayerGroup = L.layerGroup().addTo(state.map);
+    state.canvasBatchLayer = createCanvasBatchLayer();
 
     // Initialize Leaflet-Geoman (Draw, Edit vertices, Drag, Cut/Split, Snap, Delete)
     if (state.map.pm) {
@@ -555,22 +559,192 @@
     });
   }
 
+  function pointInRing(lon, lat, ring) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = ring[i][0], yi = ring[i][1];
+      var xj = ring[j][0], yj = ring[j][1];
+      var intersect = ((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function buildFeaturePopupHtml(f) {
+    var p = f.properties || {};
+    var m = p.metrics || {};
+    var vn = p.vn2000 || {};
+    var hasErr = Array.isArray(p.topologyIssues) && p.topologyIssues.length > 0;
+    return '<strong>' + escapeHtml(p.name || 'Không tên') + '</strong><br/>' +
+      'Nhóm: ' + escapeHtml(p.category || '—') + '<br/>' +
+      (p.species ? ('Loài: ' + escapeHtml(p.species) + '<br/>') : '') +
+      (m.areaHa ? ('Diện tích: <b>' + Number(m.areaHa).toFixed(4) + ' ha</b><br/>') : '') +
+      (m.lengthM ? ('Chiều dài: <b>' + Number(m.lengthM).toFixed(1) + ' m</b><br/>') : '') +
+      (vn.xNorth !== undefined ? ('VN-2000: X=' + Number(vn.xNorth).toFixed(1) + ', Y=' + Number(vn.yEast).toFixed(1) + '<br/>') : '') +
+      (hasErr ? ('<span style="color:#dc2626;font-weight:bold">⚠️ ' + escapeHtml(p.topologyIssues[0]) + '</span><br/>') : '') +
+      escapeHtml(p.notes || '');
+  }
+
+  function createCanvasBatchLayer() {
+    var BatchLayer = L.Layer.extend({
+      onAdd: function (map) {
+        this._map = map;
+        var canvas = document.createElement('canvas');
+        canvas.className = 'lpn-canvas-batch-layer';
+        canvas.style.position = 'absolute';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '420';
+        this._canvas = canvas;
+        this._pad = 0.25;
+        this._rafPending = false;
+        this._drawn = false;
+        map.getPane('overlayPane').appendChild(canvas);
+        // Redraw ONLY on moveend/zoomend/viewreset/resize so dragging rides GPU CSS translate3d at 60 FPS!
+        map.on('moveend zoomend viewreset resize', this._reset, this);
+        this._reset();
+      },
+      onRemove: function (map) {
+        map.off('moveend zoomend viewreset resize', this._reset, this);
+        if (this._canvas && this._canvas.parentNode) this._canvas.parentNode.removeChild(this._canvas);
+        this._canvas = null;
+        this._map = null;
+      },
+      _reset: function () {
+        if (!this._map || !this._canvas) return;
+        var selfLayer = this;
+        if (this._rafPending) return;
+        this._rafPending = true;
+        requestAnimationFrame(function () {
+          selfLayer._rafPending = false;
+          selfLayer._doResetAndDraw();
+        });
+      },
+      _doResetAndDraw: function () {
+        if (!this._map || !this._canvas) return;
+        var size = this._map.getSize();
+        var padX = Math.round(size.x * this._pad);
+        var padY = Math.round(size.y * this._pad);
+        var drawW = size.x + padX * 2;
+        var drawH = size.y + padY * 2;
+        var topLeft = this._map.containerPointToLayerPoint([-padX, -padY]);
+        L.DomUtil.setPosition(this._canvas, topLeft);
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var tw = Math.max(1, Math.round(drawW * dpr));
+        var th = Math.max(1, Math.round(drawH * dpr));
+        if (this._canvas.width !== tw || this._canvas.height !== th) {
+          this._canvas.width = tw;
+          this._canvas.height = th;
+          this._canvas.style.width = drawW + 'px';
+          this._canvas.style.height = drawH + 'px';
+        }
+        this._dpr = dpr;
+        this._padX = padX;
+        this._padY = padY;
+        this._drawW = drawW;
+        this._drawH = drawH;
+        this.redraw();
+      },
+      redraw: function () {
+        if (!this._map || !this._canvas) return;
+        if (!this._drawW) { this._doResetAndDraw(); return; }
+        var ctx = this._canvas.getContext('2d');
+        var dpr = this._dpr || 1;
+        var drawW = this._drawW;
+        var drawH = this._drawH;
+        var padX = this._padX || 0;
+        var padY = this._padY || 0;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, drawW, drawH);
+
+        var list = state.features;
+        if (!list.length) return;
+
+        // Compute linear Mercator-like transform across the padded canvas ONCE (50x faster than latLngToContainerPoint per vertex)
+        var size = this._map.getSize();
+        var nw = this._map.containerPointToLatLng([-padX, -padY]);
+        var se = this._map.containerPointToLatLng([size.x + padX, size.y + padY]);
+        var west = nw.lng, east = se.lng, north = nw.lat, south = se.lat;
+        var lonSpan = (east - west) || 1e-9;
+        var latSpan = (north - south) || 1e-9;
+        var sx = drawW / lonSpan;
+        var sy = drawH / latSpan;
+        var zoom = this._map.getZoom();
+        var drawStroke = zoom >= 12 || list.length <= 1500;
+
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
+        ctx.beginPath();
+        var polyCount = 0;
+        var tinyRects = [];
+        for (var i = 0; i < list.length; i++) {
+          var f = list[i];
+          if (!f || !f.geometry) continue;
+          var bb = f._bbox || (window.LPN_GIS && window.LPN_GIS.fastBbox ? (f._bbox = window.LPN_GIS.fastBbox(f)) : null);
+          if (bb && (bb[2] < west || bb[0] > east || bb[3] < south || bb[1] > north)) continue;
+          var g = f.geometry;
+          if (g.type === 'Polygon') {
+            if (bb) {
+              var pw = (bb[2] - bb[0]) * sx;
+              var ph = (bb[3] - bb[1]) * sy;
+              if (pw < 3 && ph < 3) {
+                tinyRects.push((bb[0] - west) * sx, (north - bb[3]) * sy, Math.max(1.5, pw), Math.max(1.5, ph));
+                continue;
+              }
+            }
+            var ring = g.coordinates && g.coordinates[0];
+            if (!ring || ring.length < 3) continue;
+            for (var k = 0; k < ring.length; k++) {
+              var px = (ring[k][0] - west) * sx;
+              var py = (north - ring[k][1]) * sy;
+              if (k === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            polyCount++;
+          } else if (g.type === 'Point') {
+            var ppx = (g.coordinates[0] - west) * sx;
+            var ppy = (north - g.coordinates[1]) * sy;
+            ctx.moveTo(ppx + 4, ppy);
+            ctx.arc(ppx, ppy, 4, 0, Math.PI * 2);
+            polyCount++;
+          }
+        }
+        if (polyCount > 0) {
+          ctx.fill();
+          if (drawStroke && polyCount <= 2500) {
+            ctx.strokeStyle = '#047857';
+            ctx.lineWidth = zoom >= 14 ? 1.5 : 0.8;
+            ctx.stroke();
+          }
+        }
+        if (tinyRects.length > 0) {
+          ctx.fillStyle = 'rgba(4, 120, 87, 0.45)';
+          for (var ti = 0; ti < tinyRects.length; ti += 4) {
+            ctx.fillRect(tinyRects[ti], tinyRects[ti + 1], tinyRects[ti + 2], tinyRects[ti + 3]);
+          }
+        }
+      }
+    });
+    return new BatchLayer();
+  }
+
   function renderFeaturesOnMap() {
     if (!state.featureLayerGroup) return;
+    if (state.features.length > 250 && state.canvasBatchLayer && state.map) {
+      // High-performance viewport-culled single <canvas> renderer for large datasets (> 250 lots)
+      state.featureLayerGroup.clearLayers();
+      if (!state.map.hasLayer(state.canvasBatchLayer)) state.canvasBatchLayer.addTo(state.map);
+      state.canvasBatchLayer.redraw();
+      updateStatsCounters();
+      return;
+    }
+    if (state.canvasBatchLayer && state.map && state.map.hasLayer(state.canvasBatchLayer)) {
+      state.map.removeLayer(state.canvasBatchLayer);
+    }
     state.featureLayerGroup.clearLayers();
     state.features.forEach(function (f) {
       var p = f.properties || {};
-      var m = p.metrics || {};
-      var vn = p.vn2000 || {};
       var hasErr = Array.isArray(p.topologyIssues) && p.topologyIssues.length > 0;
-      var popupHtml = '<strong>' + escapeHtml(p.name || 'Không tên') + '</strong><br/>' +
-        'Nhóm: ' + escapeHtml(p.category || '—') + '<br/>' +
-        (p.species ? ('Loài: ' + escapeHtml(p.species) + '<br/>') : '') +
-        (m.areaHa ? ('Diện tích: <b>' + Number(m.areaHa).toFixed(4) + ' ha</b><br/>') : '') +
-        (m.lengthM ? ('Chiều dài: <b>' + Number(m.lengthM).toFixed(1) + ' m</b><br/>') : '') +
-        (vn.xNorth !== undefined ? ('VN-2000: X=' + Number(vn.xNorth).toFixed(1) + ', Y=' + Number(vn.yEast).toFixed(1) + '<br/>') : '') +
-        (hasErr ? ('<span style="color:#dc2626;font-weight:bold">⚠️ ' + escapeHtml(p.topologyIssues[0]) + '</span><br/>') : '') +
-        escapeHtml(p.notes || '');
+      var popupHtml = buildFeaturePopupHtml(f);
       var g = f.geometry;
       if (g.type === 'Point') {
         L.circleMarker([g.coordinates[1], g.coordinates[0]], { radius: 8, color: '#fff', weight: 2, fillColor: p.severity === 'Cao' ? '#dc2626' : '#059669', fillOpacity: 0.95 }).bindPopup(popupHtml).addTo(state.featureLayerGroup);
@@ -587,6 +761,10 @@
   }
 
   function recomputeAllTopology() {
+    if (state.features.length > 200 && window.LPN_GIS && window.LPN_GIS.recomputeTopologyBulk) {
+      window.LPN_GIS.recomputeTopologyBulk(state.features, window.LPN_VN2000, state.lon0, state.k0);
+      return;
+    }
     state.features.forEach(function (f) {
       if (!f || !f.geometry) return;
       var m = window.LPN_GIS.analyzeGeometry(f, state.features);
@@ -858,8 +1036,11 @@
       box.innerHTML = '<div class="empty-state">Chưa có dữ liệu. Hãy đo trên bản đồ, nạp Shapefile .zip, hoặc bấm <b>"Nạp dữ liệu mẫu"</b>.</div>';
       return;
     }
+    var limit = state.dataListVisibleLimit || 80;
+    var slice = filtered.slice(0, limit);
+    var frag = document.createDocumentFragment();
     box.innerHTML = '';
-    filtered.forEach(function (f) {
+    slice.forEach(function (f) {
       var p = f.properties || {}; var m = p.metrics || {}; var vn = p.vn2000 || {};
       var card = document.createElement('div');
       card.className = 'data-card' + ((p.topologyIssues && p.topologyIssues.length) ? ' has-error' : '');
@@ -872,15 +1053,30 @@
         '<div class="data-card-actions"><button type="button" class="btn-mini" data-zoom="1">Xem bản đồ</button><button type="button" class="btn-mini" data-qr="1">📱 QR chia sẻ</button><button type="button" class="btn-mini btn-danger-outline" data-del="1">Xóa</button></div>';
       card.querySelector('[data-zoom]').addEventListener('click', function () {
         switchTab('map');
-        try { var b = window.turf.bbox(f); state.map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 18, padding: [30, 30] }); } catch (_e) {}
+        try { var b = f._bbox || window.turf.bbox(f); state.map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 18, padding: [30, 30] }); } catch (_e) {}
       });
       card.querySelector('[data-qr]').addEventListener('click', function () { openQrShareModal(f); });
       card.querySelector('[data-del]').addEventListener('click', function () {
         state.features = state.features.filter(function (x) { return x.id !== f.id; });
         window.LPN_DB.deleteFeature(f.id).then(function () { recomputeAllTopology(); renderFeaturesOnMap(); renderDataList(); });
       });
-      box.appendChild(card);
+      frag.appendChild(card);
     });
+    if (filtered.length > limit) {
+      var moreWrap = document.createElement('div');
+      moreWrap.style.cssText = 'text-align:center;padding:12px 0;';
+      var moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'btn';
+      moreBtn.textContent = 'Hiển thị thêm (' + limit + '/' + filtered.length + ' lô)';
+      moreBtn.addEventListener('click', function () {
+        state.dataListVisibleLimit = limit + 80;
+        renderDataList();
+      });
+      moreWrap.appendChild(moreBtn);
+      frag.appendChild(moreWrap);
+    }
+    box.appendChild(frag);
   }
 
   function loadDemoData() {
@@ -965,20 +1161,34 @@
     var name = file.name.toLowerCase();
 
     if (name.endsWith('.mbtiles')) {
-      var frMb = new FileReader();
-      frMb.onload = function (e) {
-        try {
-          if (!window.LPN_MBTILES) throw new Error('Thiếu module mbtiles-reader.js');
-          var mb = window.LPN_MBTILES.openMbTiles(e.target.result);
+      if (window.LPN_MBTILES && typeof window.LPN_MBTILES.openMbTilesFile === 'function') {
+        window.LPN_MBTILES.openMbTilesFile(file).then(function (mb) {
+          state.lastMbtilesHandle = mb;
+          window.__lpnMbtilesStats = mb.getCacheStats ? mb.getCacheStats() : { mode: mb.mode };
           var layer = mb.createLeafletLayer(window.L);
           layer.addTo(state.offlineOverlayGroup);
           if (mb.bounds && state.map) {
             state.map.fitBounds([[mb.bounds[1], mb.bounds[0]], [mb.bounds[3], mb.bounds[2]]], { maxZoom: mb.maxZoom });
           }
-          toast('Đã nạp MBTiles offline: ' + mb.name + ' (' + mb.tileCount + ' tile, z' + mb.minZoom + '–' + mb.maxZoom + ')!', 'ok');
-        } catch (err) { toast('Lỗi đọc MBTiles: ' + err.message, 'warn'); }
-      };
-      frMb.readAsArrayBuffer(file);
+          var modeLabel = mb.indexed ? 'phân trang B-tree File.slice()' : 'con trỏ File.slice()';
+          toast('Đã nạp MBTiles offline (' + modeLabel + '): ' + mb.name + ' (z' + mb.minZoom + '–' + mb.maxZoom + ')!', 'ok');
+        }).catch(function (err) { toast('Lỗi đọc MBTiles: ' + err.message, 'warn'); });
+      } else {
+        var frMb = new FileReader();
+        frMb.onload = function (e) {
+          try {
+            if (!window.LPN_MBTILES) throw new Error('Thiếu module mbtiles-reader.js');
+            var mb = window.LPN_MBTILES.openMbTiles(e.target.result);
+            var layer = mb.createLeafletLayer(window.L);
+            layer.addTo(state.offlineOverlayGroup);
+            if (mb.bounds && state.map) {
+              state.map.fitBounds([[mb.bounds[1], mb.bounds[0]], [mb.bounds[3], mb.bounds[2]]], { maxZoom: mb.maxZoom });
+            }
+            toast('Đã nạp MBTiles offline: ' + mb.name + ' (' + mb.tileCount + ' tile, z' + mb.minZoom + '–' + mb.maxZoom + ')!', 'ok');
+          } catch (err) { toast('Lỗi đọc MBTiles: ' + err.message, 'warn'); }
+        };
+        frMb.readAsArrayBuffer(file);
+      }
       ev.target.value = '';
       return;
     }
@@ -1065,18 +1275,43 @@
         else if (name.endsWith('.gpx')) fc = window.LPN_GIS.parseGpxToGeoJson(text);
       } catch (err) { toast('Tệp lỗi: ' + err.message, 'warn'); return; }
       if (fc && Array.isArray(fc.features) && fc.features.length) {
-        var saves = [];
-        fc.features.forEach(function (feat, i) {
-          if (!feat.geometry) return;
-          feat.id = feat.id || ('imp_' + Date.now() + '_' + i);
-          feat.properties = feat.properties || {}; feat.properties.id = feat.id;
-          feat.properties.createdAt = feat.properties.createdAt || new Date().toISOString();
-          state.features.unshift(feat); saves.push(window.LPN_DB.saveFeature(feat));
-        });
-        Promise.all(saves).then(function () {
-          recomputeAllTopology(); renderFeaturesOnMap(); renderDataList();
-          try { var b = window.turf.bbox(fc); state.map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 17 }); } catch (_e) {}
-          toast('Đã nhập ' + fc.features.length + ' đối tượng từ ' + file.name, 'ok');
+        var imported = [];
+        var nowIso = new Date().toISOString();
+        var stamp = Date.now();
+        for (var i = 0; i < fc.features.length; i++) {
+          var feat = fc.features[i];
+          if (!feat || !feat.geometry) continue;
+          feat.id = feat.id || ('imp_' + stamp + '_' + i);
+          feat.properties = feat.properties || {};
+          feat.properties.id = feat.id;
+          feat.properties.createdAt = feat.properties.createdAt || nowIso;
+          imported.push(feat);
+        }
+        state.features = imported.concat(state.features);
+        var savePromise = (window.LPN_DB.saveFeaturesBulk && imported.length > 20)
+          ? window.LPN_DB.saveFeaturesBulk(imported)
+          : Promise.all(imported.map(function (it) { return window.LPN_DB.saveFeature(it); }));
+        savePromise.then(function () {
+          state.dataListVisibleLimit = 80;
+          recomputeAllTopology();
+          renderFeaturesOnMap();
+          // Skip building 5,000 hidden cards when user is currently on Map tab
+          var dataPanel = $('panel-data');
+          if (dataPanel && !dataPanel.hidden) renderDataList();
+          else updateStatsCounters();
+          try {
+            var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (var bi = 0; bi < imported.length; bi++) {
+              var bb = imported[bi]._bbox;
+              if (!bb) continue;
+              if (bb[0] < minX) minX = bb[0];
+              if (bb[1] < minY) minY = bb[1];
+              if (bb[2] > maxX) maxX = bb[2];
+              if (bb[3] > maxY) maxY = bb[3];
+            }
+            if (isFinite(minX) && state.map) state.map.fitBounds([[minY, minX], [maxY, maxX]], { maxZoom: 17 });
+          } catch (_e) {}
+          toast('Đã nhập ' + imported.length + ' đối tượng từ ' + file.name, 'ok');
         });
       }
     };
