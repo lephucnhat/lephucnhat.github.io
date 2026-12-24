@@ -401,7 +401,10 @@
     var distM = window.LPN_POCKET.calculateTrackDistanceM(state.trackPoints);
     var wkActive = window.LPN_POCKET.isWakeLockActive();
     if ($('wakeLockMiniStatus')) {
-      $('wakeLockMiniStatus').textContent = wkActive ? 'Wake Lock: Đang giữ sáng' : 'Wake Lock: Chờ bật';
+      var nativeFg = window.LPN_POCKET.isNativeForegroundActive && window.LPN_POCKET.isNativeForegroundActive();
+      $('wakeLockMiniStatus').textContent = nativeFg
+        ? 'Android GPS ngầm: Đang bật'
+        : (wkActive ? 'Wake Lock: Đang giữ sáng' : 'Wake Lock: Chờ bật');
     }
     window.LPN_POCKET.updateOledStats({
       points: state.trackPoints.length,
@@ -448,6 +451,12 @@
     $('btnTrackStart').disabled = true; $('btnTrackStop').disabled = false;
     if (window.LPN_POCKET) {
       window.LPN_POCKET.requestWakeLock().then(function () { checkAndUpdatePocketStatus(); });
+      if (window.LPN_POCKET.startNativeForegroundGps) {
+        window.LPN_POCKET.startNativeForegroundGps({
+          title: 'LPN Field AI đang ghi vết GPS',
+          text: 'Đang bảo vệ tuyến khảo sát rừng (tắt màn hình OK)'
+        }).then(function () { checkAndUpdatePocketStatus(); });
+      }
     }
     startGpsHealthLoop();
     startGpsWatch();
@@ -459,6 +468,9 @@
     $('btnTrackStart').disabled = false; $('btnTrackStop').disabled = true;
     if (window.LPN_POCKET) {
       window.LPN_POCKET.releaseWakeLock();
+      if (window.LPN_POCKET.stopNativeForegroundGps) {
+        window.LPN_POCKET.stopNativeForegroundGps();
+      }
       if (window.LPN_POCKET.isOledActive()) window.LPN_POCKET.exitOledMode();
     }
     if (convertToPoly && state.trackPoints.length >= 3) {
@@ -1696,6 +1708,18 @@
       toast(val ? 'Đã lưu khóa Gemini cục bộ trên trình duyệt.' : 'Đã xóa khóa API.', 'ok');
     });
 
+    if ($('btnCopyApkSha256')) {
+      $('btnCopyApkSha256').addEventListener('click', function () {
+        var sha = $('btnCopyApkSha256').getAttribute('data-sha') || '';
+        if (!sha) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sha).then(function () { toast('Đã sao chép mã SHA-256 đầy đủ!', 'ok'); });
+        } else {
+          showZaloExportModal('SHA-256_LPN-Field-AI-V11.apk', sha);
+        }
+      });
+    }
+
     $('btnZaloClose').addEventListener('click', function () { $('zaloExportModal').hidden = true; });
     $('btnZaloCopy').addEventListener('click', function () {
       var ta = $('zaloExportContent'); ta.select();
@@ -1806,6 +1830,14 @@
       checkCrashTrackRecovery();
       checkShareHashOnBoot();
     });
+
+    if (window.LPN_QR && $('apkDownloadQrCanvas')) {
+      try {
+        var apkUrl = ($('btnDownloadAndroidApk') && $('btnDownloadAndroidApk').href)
+          || 'https://github.com/lephucnhat/lpn-field-ai-android/releases/latest/download/LPN-Field-AI-Android.apk';
+        window.LPN_QR.renderQrToCanvas($('apkDownloadQrCanvas'), apkUrl, 3);
+      } catch (_eApkQr) { /* ignore QR render error */ }
+    }
 
     if (window.LPN_AI) {
       window.LPN_AI.detectBackend().then(function () {

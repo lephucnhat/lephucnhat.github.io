@@ -22,6 +22,7 @@
   var UNLOCK_THRESHOLD = 92;
 
   var _wakeLock = null;
+  var _nativeFgActive = false;
   var _oledActive = false;
   var _isTrackingFn = function () { return false; };
   var _lastAlertTs = 0;
@@ -229,7 +230,11 @@
     }
     if (elWk) {
       var active = s.wakeLockActive !== undefined ? s.wakeLockActive : !!_wakeLock;
-      elWk.textContent = active ? 'Wake Lock: ĐANG GIỮ SÁNG' : 'Wake Lock: Tự động dự phòng';
+      if (_nativeFgActive) {
+        elWk.textContent = 'Android Native GPS: ĐANG CHẠY NGẦM (Tắt màn hình OK)';
+      } else {
+        elWk.textContent = active ? 'Wake Lock: ĐANG GIỮ SÁNG' : 'Wake Lock: Tự động dự phòng';
+      }
     }
     if (elAlert) {
       if (s.alertMsg) {
@@ -317,7 +322,74 @@
     };
   }
 
+  // ===== Native Capacitor Android Foreground GPS Bridge (0-error Web-PWA fallback) =====
+  function isNativeAndroid() {
+    try {
+      return typeof window !== 'undefined' &&
+        window.Capacitor &&
+        typeof window.Capacitor.isNativePlatform === 'function' &&
+        window.Capacitor.isNativePlatform() &&
+        typeof window.Capacitor.getPlatform === 'function' &&
+        window.Capacitor.getPlatform() === 'android';
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function startNativeForegroundGps(opts) {
+    if (!isNativeAndroid()) {
+      _nativeFgActive = false;
+      return Promise.resolve({ native: false, active: false });
+    }
+    try {
+      var plugin = window.Capacitor.Plugins && window.Capacitor.Plugins.ForegroundGps;
+      if (!plugin || typeof plugin.start !== 'function') {
+        _nativeFgActive = false;
+        return Promise.resolve({ native: true, active: false, error: 'PLUGIN_MISSING' });
+      }
+      var payload = {
+        title: (opts && opts.title) || 'LPN Field AI đang ghi vết GPS',
+        text: (opts && opts.text) || 'Đang bảo vệ tuyến khảo sát rừng (tắt màn hình vẫn ghi)'
+      };
+      return Promise.resolve(plugin.start(payload)).then(function (res) {
+        _nativeFgActive = !!(res && res.active);
+        return { native: true, active: _nativeFgActive, raw: res };
+      }).catch(function () {
+        _nativeFgActive = false;
+        return { native: true, active: false };
+      });
+    } catch (_e) {
+      _nativeFgActive = false;
+      return Promise.resolve({ native: true, active: false });
+    }
+  }
+
+  function stopNativeForegroundGps() {
+    var wasActive = _nativeFgActive;
+    _nativeFgActive = false;
+    if (!isNativeAndroid()) {
+      return Promise.resolve({ native: false, active: false });
+    }
+    try {
+      var plugin = window.Capacitor.Plugins && window.Capacitor.Plugins.ForegroundGps;
+      if (!plugin || typeof plugin.stop !== 'function') {
+        return Promise.resolve({ native: true, active: false });
+      }
+      return Promise.resolve(plugin.stop()).then(function () {
+        return { native: true, active: false, wasActive: wasActive };
+      }).catch(function () {
+        return { native: true, active: false };
+      });
+    } catch (_e) {
+      return Promise.resolve({ native: true, active: false });
+    }
+  }
+
   return {
+    isNativeAndroid: isNativeAndroid,
+    startNativeForegroundGps: startNativeForegroundGps,
+    stopNativeForegroundGps: stopNativeForegroundGps,
+    isNativeForegroundActive: function () { return _nativeFgActive; },
     computeAdaptiveSampling: computeAdaptiveSampling,
     createKalmanFilter: createKalmanFilter,
     GPS_DROPOUT_MS: GPS_DROPOUT_MS,

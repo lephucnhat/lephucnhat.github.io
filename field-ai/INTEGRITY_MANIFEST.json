@@ -1,15 +1,15 @@
 {
   "app": "LPN Field AI",
   "version": "V11",
-  "sw_cache_name": "lpn-field-ai-v11-fb1531d0",
-  "packaged_at": "2026-12-24T22:44:19",
+  "sw_cache_name": "lpn-field-ai-v11-4263e06d",
+  "packaged_at": "2026-12-24T23:31:19",
   "file_count": 38,
-  "total_bytes": 1844186,
+  "total_bytes": 1851347,
   "files": [
     {
       "path": "assets/css/lpn-field.css",
-      "bytes": 19220,
-      "sha256": "52aa1fc7670cf5188e09b12f70bd9023a21f2b356430ec4fb8b76b6036501f4e"
+      "bytes": 20274,
+      "sha256": "f7112882261b135c64b451e5b1c33044c2c0ee0964ab27e136af1bd3c7bfddb9"
     },
     {
       "path": "assets/icon-192.png",
@@ -28,8 +28,8 @@
     },
     {
       "path": "assets/js/app.js",
-      "bytes": 98637,
-      "sha256": "513def518f680bd9cb204eded944f3b77d88bc3c126d3f6fdc963d9d704f8d97"
+      "bytes": 100193,
+      "sha256": "c244890d8c36c688143df281da02a1e4689576c958ce207cb3cf4f921d5ed50a"
     },
     {
       "path": "assets/js/backup-shield.js",
@@ -93,8 +93,8 @@
     },
     {
       "path": "assets/js/pocket-tracker.js",
-      "bytes": 12705,
-      "sha256": "70e7d59adcc136a33743aa5e135c2164205723d71b059f2286404bc0f07caa82"
+      "bytes": 15448,
+      "sha256": "b86671a31fa7ef4e5a151b6b9c7896b342a32f41dc4789f68a8dd68ec5e89170"
     },
     {
       "path": "assets/js/qr-share.js",
@@ -178,8 +178,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 42789,
-      "sha256": "bbdebae90f8a256022794255cc2d5a589ccabd5fcd8d1dbad7caf89a087630e0"
+      "bytes": 44597,
+      "sha256": "16c3b9df4b9a7c2503d2d34d9ecb00ced5c48d8e3c58ceb09a5a048c6c59a127"
     },
     {
       "path": "manifest.webmanifest",
@@ -189,7 +189,7 @@
     {
       "path": "sw.js",
       "bytes": 3866,
-      "sha256": "230d28004100ff0c76b23fdbc3186faa819fa6e272052f3ca68f59760f1bd55b"
+      "sha256": "f9881ed643f7d8ea240cb9cb4cf76adf8620cba1bb7024d5ec4fa3536888e429"
     },
     {
       "path": "tools/LPN_Field_QGIS_Bridge.zip",

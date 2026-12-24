@@ -1018,4 +1018,66 @@ body.oled-locked {
   flex-wrap: wrap;
 }
 
+.apk-download-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.apk-info-col {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.apk-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.apk-sha-line {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.apk-qr-box {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid var(--brand);
+  border-radius: 12px;
+  max-width: 100%;
+}
+
+.apk-qr-box canvas {
+  display: block;
+  width: 148px;
+  height: 148px;
+  max-width: 100%;
+}
+
+.apk-qr-caption {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  max-width: 156px;
+  line-height: 1.3;
+}
+
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #f5c542; outline-offset: 2px; }
