@@ -118,11 +118,18 @@
     badge.className = 'status-pill ' + (online ? 'pill-online' : 'pill-offline');
   }
 
+  function refreshThemeToggleLabel() {
+    var btn = $('btnThemeToggle');
+    if (!btn) return;
+    var key = state.theme === 'sunlight' ? 'theme_sunlight' : (state.theme === 'warm-sepia' ? 'theme_sepia' : 'theme_dark');
+    var fallback = state.theme === 'sunlight' ? 'Nắng gắt' : (state.theme === 'warm-sepia' ? 'Giấy Dó' : 'Đêm rừng');
+    btn.textContent = (window.LPN_I18N && window.LPN_I18N.t) ? window.LPN_I18N.t(key, state.lang) : fallback;
+  }
+
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
-    var lbl = theme === 'sunlight' ? 'Nắng gắt' : (theme === 'warm-sepia' ? 'Giấy Dó' : 'Đêm rừng');
-    if ($('btnThemeToggle')) $('btnThemeToggle').textContent = lbl;
+    refreshThemeToggleLabel();
     if ($('settingTheme')) $('settingTheme').value = theme;
     if (window.LPN_DB) window.LPN_DB.setSetting('theme', theme);
     if (window.LPN_OTC) renderOtcView();
@@ -208,7 +215,14 @@
   }
 
   function attachGeomanControls() {
-    if (!state.map || !state.map.pm || state.map._lpnGeomanAttached) return;
+    if (!state.map || state.map._lpnGeomanAttached) return;
+    // Lazy-loaded geoman.min.js registers L.Map.addInitHook after L.map() already ran,
+    // so explicitly instantiate L.PM.Map on the existing map instance.
+    if (!state.map.pm && window.L && window.L.PM && window.L.PM.Map) {
+      state.map.pm = new window.L.PM.Map(state.map);
+      state.map.pm.setGlobalOptions({});
+    }
+    if (!state.map.pm) return;
     state.map._lpnGeomanAttached = true;
     state.map.pm.addControls({
       position: 'topleft',
@@ -403,7 +417,7 @@
         $('gpsAccuracyBadge').textContent = '±' + accuracy.toFixed(1) + ' m';
         $('gpsAccuracyBadge').className = 'acc-badge ' + (accuracy <= 5 ? 'acc-good' : (accuracy <= 15 ? 'acc-mid' : 'acc-bad'));
       } else {
-        $('gpsAccuracyBadge').textContent = 'Chọn tay';
+        $('gpsAccuracyBadge').textContent = (window.LPN_I18N && window.LPN_I18N.t) ? window.LPN_I18N.t('acc_manual', state.lang) : 'Chọn tay';
         $('gpsAccuracyBadge').className = 'acc-badge acc-mid';
       }
     }
@@ -1619,6 +1633,7 @@
   function applyAppLanguage(lang) {
     state.lang = lang || 'vi';
     if (window.LPN_I18N) window.LPN_I18N.applyLanguage(state.lang);
+    refreshThemeToggleLabel();
     document.querySelectorAll('.lang-btn').forEach(function (b) {
       b.classList.toggle('btn-primary', b.getAttribute('data-lang') === state.lang);
     });
@@ -1817,6 +1832,7 @@
           }
           var prof = window.LPN_TOOLS.buildElevationProfile(srcPts);
           var horn = window.LPN_TOOLS.calcHornSlopeAspect(demSample, cellM);
+          if ($('elevProfileCanvas')) $('elevProfileCanvas').hidden = false;
           window.LPN_TOOLS.renderElevationChart($('elevProfileCanvas'), prof, state.theme);
           $('terrainSummary').textContent =
             demTag +
@@ -2100,7 +2116,8 @@
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         applyAppLanguage(btn.getAttribute('data-lang'));
-        toast('Đã chuyển ngôn ngữ: ' + btn.textContent.trim(), 'ok');
+        var prefix = (window.LPN_I18N && window.LPN_I18N.t) ? window.LPN_I18N.t('toast_lang_switched', state.lang) : 'Đã chuyển ngôn ngữ';
+        toast(prefix + ': ' + btn.textContent.trim(), 'ok');
       });
     });
     if ($('btnCacheStatsQuick')) $('btnCacheStatsQuick').addEventListener('click', function () { switchTab('settings'); refreshTileCacheStats(); });
